@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUp, RotateCcw, Square, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { ArrowUp, RotateCcw, Square, ThumbsDown, ThumbsUp, TriangleAlert } from 'lucide-react';
 import { useAuth } from '@/components/auth-provider';
 import Blocks from '@/components/tools/rebornai-blocks';
 import RichText from '@/components/tools/rebornai-text';
@@ -300,6 +300,7 @@ export default function RebornAi() {
 
         {error ? (
           <div className="ai-error" role="alert">
+            <TriangleAlert className="notice-icon" aria-hidden="true" />
             <span>{error.message}</span>
             <button className="ai-error__retry" type="button" onClick={retry}>
               <RotateCcw aria-hidden="true" />

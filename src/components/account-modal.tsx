@@ -2,12 +2,12 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { MessageCircle, Pencil, Power, Trash2, X } from 'lucide-react';
+import { MessageCircle, Pencil } from 'lucide-react';
 import { useAuth } from '@/components/auth-provider';
 import { ScreenReaderLoading, Skeleton } from '@/components/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { DialogClose, DialogTitle } from '@/components/ui/dialog';
+import { DialogTitle } from '@/components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,7 +15,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { HubDialog, HubDialogContent } from '@/components/ui/hub-dialog';
+import { HubDialog, HubDialogBody, HubDialogClose, HubDialogContent, HubDialogHeader } from '@/components/ui/hub-dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { images } from '@/lib/assets';
 import { discordAvatar } from '@/lib/discord';
@@ -233,6 +233,7 @@ export default function AccountModal({ onClose }: AccountModalProps) {
     }}>
       <HubDialogContent
         className="account-dialog"
+        size="md"
         aria-describedby={undefined}
         onCloseAutoFocus={refocus(() => opener)}
         onInteractOutside={(event) => {
@@ -240,12 +241,10 @@ export default function AccountModal({ onClose }: AccountModalProps) {
         }}
       >
         <DialogTitle className="sr-only">{discord ? 'Account' : 'Log in'}</DialogTitle>
-        <div className="account-banner" aria-hidden="true" />
-        <DialogClose asChild>
-          <button className="account-close" type="button" aria-label="Close">
-            <X aria-hidden="true" />
-          </button>
-        </DialogClose>
+        <div className="hub-modal__head hub-modal__head--bare" aria-hidden="true" />
+        <div className="hub-modal__actions">
+          <HubDialogClose />
+        </div>
 
         <div className="account-main" aria-busy={loading || busy}>
           {loading ? <ScreenReaderLoading>Checking login...</ScreenReaderLoading> : null}
@@ -325,41 +324,34 @@ export default function AccountModal({ onClose }: AccountModalProps) {
     </HubDialog>
     {confirm ? (
       <HubDialog onOpenChange={(next) => { if (!next && !busy) setConfirm(null); }}>
-        <HubDialogContent className="account-dialog account-confirm" aria-describedby="account-confirm-text" onCloseAutoFocus={refocus(() => confirmFrom.current)}>
-          <div className="account-confirm__head">
-            <span className={`account-confirm__icon${confirm === 'delete' ? ' is-risk' : ''}`} aria-hidden="true">
-              {confirm === 'delete' ? <Trash2 /> : <Power />}
-            </span>
-            <DialogTitle asChild>
-              <h2>{confirm === 'delete' ? 'Delete account?' : 'Deactivate account?'}</h2>
-            </DialogTitle>
-            <DialogClose asChild>
-              <button className="account-icon-btn" type="button" aria-label="Close" disabled={busy}>
-                <X aria-hidden="true" />
+        <HubDialogContent className="account-confirm" size="sm" aria-describedby="account-confirm-text" onCloseAutoFocus={refocus(() => confirmFrom.current)}>
+          <HubDialogHeader
+            title={confirm === 'delete' ? 'Delete account?' : 'Deactivate account?'}
+            close={{ disabled: busy }}
+          />
+          <HubDialogBody>
+            <p id="account-confirm-text" className="account-confirm__text">
+              {confirm === 'delete' ? 'Your account, saves and scores are deleted. This can’t be undone.' : 'You’re logged out. Log in again to reactivate.'}
+            </p>
+            {confirm === 'delete' ? (
+              <label className="account-field">
+                <span>Type DELETE</span>
+                <input value={typed} onChange={(event) => setTyped(event.target.value)} autoComplete="off" autoFocus />
+              </label>
+            ) : null}
+            {actionError ? <p className="account-error" role="alert">{actionError}</p> : null}
+            <div className="account-confirm__actions">
+              <button className="account-btn" type="button" disabled={busy} onClick={() => setConfirm(null)}>Cancel</button>
+              <button
+                className={`account-btn ${confirm === 'delete' ? 'account-btn--risk' : 'account-btn--go'}`}
+                type="button"
+                disabled={busy || (confirm === 'delete' && typed !== 'DELETE')}
+                onClick={() => void finishAction()}
+              >
+                {confirm === 'delete' ? 'Delete' : 'Deactivate'}
               </button>
-            </DialogClose>
-          </div>
-          <p id="account-confirm-text" className="account-confirm__text">
-            {confirm === 'delete' ? 'Your account, saves and scores are deleted. This can’t be undone.' : 'You’re logged out. Log in again to reactivate.'}
-          </p>
-          {confirm === 'delete' ? (
-            <label className="account-field">
-              <span>Type DELETE</span>
-              <input value={typed} onChange={(event) => setTyped(event.target.value)} autoComplete="off" autoFocus />
-            </label>
-          ) : null}
-          {actionError ? <p className="account-error" role="alert">{actionError}</p> : null}
-          <div className="account-confirm__actions">
-            <button className="account-btn" type="button" disabled={busy} onClick={() => setConfirm(null)}>Cancel</button>
-            <button
-              className={`account-btn ${confirm === 'delete' ? 'account-btn--risk' : 'account-btn--go'}`}
-              type="button"
-              disabled={busy || (confirm === 'delete' && typed !== 'DELETE')}
-              onClick={() => void finishAction()}
-            >
-              {confirm === 'delete' ? 'Delete' : 'Deactivate'}
-            </button>
-          </div>
+            </div>
+          </HubDialogBody>
         </HubDialogContent>
       </HubDialog>
     ) : null}

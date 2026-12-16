@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { VideoOff } from 'lucide-react';
 import { ScreenReaderLoading, Skeleton } from '@/components/skeleton';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { DialogClose, DialogTitle } from '@/components/ui/dialog';
-import { HubDialog, HubDialogContent } from '@/components/ui/hub-dialog';
+import { HubDialog, HubDialogBody, HubDialogContent, HubDialogHeader } from '@/components/ui/hub-dialog';
+import { Notice } from '@/components/ui/notice';
 import { images } from '@/lib/assets';
 import { fetchTimeTrials, fetchWorldRecords, trialKey, wrVideoURL } from '@/lib/pages/timetrials';
 import type { TimeTrial, WorldRecord } from '@/lib/pages/timetrials';
@@ -47,7 +48,7 @@ const isTimeCell = (target: EventTarget | null) => target instanceof HTMLElement
 const rowSkeletons = Array.from({ length: 24 });
 
 function EmbedVideo({ url }: { url: string }) {
-  if (!url) return <div className="tt-empty">No video yet</div>;
+  if (!url) return <Notice className="tt-empty" icon={VideoOff}>No video yet</Notice>;
 
   return (
     <iframe
@@ -60,7 +61,7 @@ function EmbedVideo({ url }: { url: string }) {
 }
 
 function RecordVideo({ url }: { url: string }) {
-  if (!url) return <div className="tt-empty">No WR video yet</div>;
+  if (!url) return <Notice className="tt-empty" icon={VideoOff}>No WR video yet</Notice>;
   return <video src={url} controls playsInline />;
 }
 
@@ -81,19 +82,10 @@ function TrialModal({ trial, wr, onClose }: { trial: TimeTrial; wr?: WorldRecord
     <HubDialog onOpenChange={(next) => {
       if (!next) onClose();
     }}>
-      <HubDialogContent className="tt-dialog tt-trial-dialog" aria-label={`${trial.name} route videos`}>
-        <header className="tt-dialog__head">
-          <DialogTitle asChild>
-            <h2>{trial.name}</h2>
-          </DialogTitle>
-          <DialogClose asChild>
-            <Button className="tt-close" type="button" aria-label="Close">
-              <span className="tt-close__icon" />
-            </Button>
-          </DialogClose>
-        </header>
+      <HubDialogContent className="tt-trial-dialog" size="xl" banner={images.backgrounds.tools.timetrialhub} aria-label={`${trial.name} route videos`}>
+        <HubDialogHeader title={trial.name} />
 
-        <div className="tt-dialog__body">
+        <HubDialogBody>
           <div className="tt-meta">
             <span>{trial.district}</span>
             <span>{trial.difficulty}</span>
@@ -133,7 +125,7 @@ function TrialModal({ trial, wr, onClose }: { trial: TimeTrial; wr?: WorldRecord
               <strong>{wr ? formatTime(wr.time) : 'N/A'}</strong>
             </Card>
           </footer>
-        </div>
+        </HubDialogBody>
       </HubDialogContent>
     </HubDialog>
   );
@@ -207,8 +199,8 @@ export default function TimeTrialHub() {
         </Card>
       </section>
 
-      {recordsError ? <div className="tt-note">{recordsError}</div> : null}
-      {trialsError ? <div className="tt-note tt-note--bad">{trialsError}</div> : null}
+      {recordsError ? <Notice tone="info">{recordsError}</Notice> : null}
+      {trialsError ? <Notice tone="error">{trialsError}</Notice> : null}
 
       <section className="tt-panel" aria-busy={trialsLoading || recordsLoading}>
         <div className="tt-table">
@@ -222,7 +214,7 @@ export default function TimeTrialHub() {
           {trialsLoading ? <ScreenReaderLoading>Loading trials...</ScreenReaderLoading> : null}
           {recordsLoading ? <ScreenReaderLoading>Loading world records...</ScreenReaderLoading> : null}
           {trialsLoading ? <TrialRowsSkeleton /> : null}
-          {!trialsLoading && !trials.length && !trialsError ? <div className="tt-state">No trials found yet.</div> : null}
+          {!trialsLoading && !trials.length && !trialsError ? <Notice>No trials found yet.</Notice> : null}
 
           {trials.map((trial) => {
             const wr = records[trialKey(trial.name)];
@@ -231,7 +223,11 @@ export default function TimeTrialHub() {
             const invalid = invalidTime(trial, value);
             const waitingForWr = recordsLoading && !wr && (parseTime(value) ?? 0) > 0 && !invalid;
             const openRow = (event: React.MouseEvent<HTMLButtonElement>) => {
-              if (rowPress.current !== trial.name || isTimeCell(event.target)) return;
+              if (isTimeCell(event.target)) return;
+              // Enter/Space fire a click with detail 0 and no pointer press; only
+              // pointer clicks must have started on this row (not in the time cell).
+              const fromKeyboard = event.detail === 0;
+              if (!fromKeyboard && rowPress.current !== trial.name) return;
               setSelected(trial);
             };
 

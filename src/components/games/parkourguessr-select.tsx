@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Check, Crosshair, MapPin, Play, ScanEye, SprayCan, Users } from 'lucide-react';
+import { Check, Crosshair, MapPin, Play, ScanEye, SprayCan, TriangleAlert, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { GuessrConfig, GuessrDifficulty, GuessrMode } from '@/lib/guessr';
 import { guessrDifficulties } from '@/lib/guessr';
@@ -68,7 +68,7 @@ export default function ParkourGuessrSelect({ notice }: { notice: string }) {
 
   return (
     <section className="guessr-select" aria-label="Parkour Guessr game setup">
-      {(notice || error) && <p className="guessr-select__notice" role="status">{error || notice}</p>}
+      {(notice || error) && <p className="guessr-select__notice" role="status"><TriangleAlert className="notice-icon" aria-hidden="true" />{error || notice}</p>}
 
       <fieldset className="guessr-select__section">
         <legend>Mode</legend>

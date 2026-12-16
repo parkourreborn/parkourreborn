@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Clock, Expand, Flag, Minus, Plus, RotateCcw, Shrink, Trophy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, Expand, Flag, Minus, Plus, RotateCcw, Shrink, TriangleAlert, Trophy } from 'lucide-react';
 import { MapCanvas } from '@/components/community/mapview';
 import type { MapCanvasHandle } from '@/components/community/mapview';
 import ParkourGuessrMap from '@/components/games/parkourguessr-map';
@@ -270,7 +270,7 @@ export default function ParkourGuessrGame({ mode, difficulty }: { mode: GuessrMo
         </div>
       )}
 
-      {submitError && phase === 'playing' && <p className="guessr-game__error" role="alert">{submitError}</p>}
+      {submitError && phase === 'playing' && <p className="guessr-game__error" role="alert"><TriangleAlert className="notice-icon" aria-hidden="true" />{submitError}</p>}
 
       {config && game && phase !== 'finished' && phase !== 'error' && (
         <ParkourGuessrMap

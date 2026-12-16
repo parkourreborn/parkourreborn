@@ -6,8 +6,9 @@ import { ChevronDown, Info, ToggleLeft, ToggleRight } from 'lucide-react';
 import { CardSkeleton, ScreenReaderLoading, Skeleton } from '@/components/skeleton';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { DialogClose, DialogTitle } from '@/components/ui/dialog';
-import { HubDialog, HubDialogContent } from '@/components/ui/hub-dialog';
+import { HubDialog, HubDialogBody, HubDialogContent, HubDialogHeader } from '@/components/ui/hub-dialog';
+import { Notice } from '@/components/ui/notice';
+import { images } from '@/lib/assets';
 import {
   endingChoices,
   endingLabels,
@@ -187,7 +188,9 @@ function TechModal({ entry, entries, onClose, onPick }: { entry: MovementEntry; 
       if (!next) onClose();
     }}>
       <HubDialogContent
-        className="tt-dialog tech-dialog"
+        className="tech-dialog"
+        size="lg"
+        banner={images.backgrounds.tools.techlist}
         aria-label={entry.name}
         onEscapeKeyDown={(event) => {
           if (!endingOpen) return;
@@ -195,13 +198,12 @@ function TechModal({ entry, entries, onClose, onPick }: { entry: MovementEntry; 
           setEndingOpen(false);
         }}
       >
-        <header className="tt-dialog__head">
-          <DialogTitle asChild>
-            <h2>{entry.name}</h2>
-          </DialogTitle>
-          <div className="tech-head-actions">
-            <Button
-              className={`tt-copy tech-advanced-toggle${advanced ? ' is-on' : ''}`}
+        <HubDialogHeader
+          title={entry.name}
+          close={{ autoFocus: true }}
+          actions={(
+            <button
+              className={`hub-icon-btn tech-advanced-toggle${advanced ? ' is-on' : ''}`}
               type="button"
               aria-label={advanced ? 'Hide additions' : 'Show additions'}
               aria-pressed={advanced}
@@ -211,17 +213,12 @@ function TechModal({ entry, entries, onClose, onPick }: { entry: MovementEntry; 
                 setTip(null);
               }}
             >
-              {advanced ? <ToggleRight /> : <ToggleLeft />}
-            </Button>
-            <DialogClose asChild>
-              <Button className="tt-close" type="button" aria-label="Close" autoFocus>
-                <span className="tt-close__icon" />
-              </Button>
-            </DialogClose>
-          </div>
-        </header>
+              {advanced ? <ToggleRight aria-hidden="true" /> : <ToggleLeft aria-hidden="true" />}
+            </button>
+          )}
+        />
 
-        <div className="tt-dialog__body">
+        <HubDialogBody>
           <div className="tt-meta">
             <span>{kindLabels[entry.kind]}</span>
             <span className="tech-info-wrap" onMouseEnter={showTip(aliases)} onMouseMove={showTip(aliases)} onMouseLeave={() => setTip(null)}>
@@ -291,7 +288,7 @@ function TechModal({ entry, entries, onClose, onPick }: { entry: MovementEntry; 
               />
             </div>
           ) : null}
-        </div>
+        </HubDialogBody>
       </HubDialogContent>
       {tip && typeof document !== 'undefined' ? createPortal(
         <div
@@ -356,14 +353,14 @@ export default function TechList() {
         </div>
       </section>
 
-      {error ? <div className="tt-note tt-note--bad">{error}</div> : null}
+      {error ? <Notice tone="error">{error}</Notice> : null}
 
       <section className="tech-results" aria-live="polite" aria-busy={loading || shown.revealing}>
         {loading ? <ScreenReaderLoading>Loading movement entries...</ScreenReaderLoading> : null}
         {shown.revealing ? <ScreenReaderLoading>Loading more movement entries...</ScreenReaderLoading> : null}
         {loading ? skeletons.map((_, index) => <CardSkeleton className="tech-card" key={index} />) : null}
-        {!loading && !entries.length && !error ? <div className="tt-state">No movement entries found.</div> : null}
-        {!loading && entries.length > 0 && !results.length ? <div className="tt-state">No entries matched your search.</div> : null}
+        {!loading && !entries.length && !error ? <Notice>No movement entries found.</Notice> : null}
+        {!loading && entries.length > 0 && !results.length ? <Notice>No entries matched your search.</Notice> : null}
 
         {!loading ? shown.visibleItems.map(({entry, matchedAlias}) => (
           <Button className="tech-card" type="button" key={entry.name} onClick={() => setSelected(entry)}>

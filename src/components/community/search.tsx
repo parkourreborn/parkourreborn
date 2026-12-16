@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CardSkeleton, ScreenReaderLoading, Skeleton } from '@/components/skeleton';
 import { Button } from '@/components/ui/button';
-import { DialogClose, DialogTitle } from '@/components/ui/dialog';
-import { HubDialog, HubDialogContent } from '@/components/ui/hub-dialog';
+import { HubDialog, HubDialogBody, HubDialogContent, HubDialogHeader } from '@/components/ui/hub-dialog';
+import { Notice } from '@/components/ui/notice';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { images } from '@/lib/assets';
 import { fetchCommunityResources } from '@/lib/pages/search';
 import type { CommunityResource, CommunityResourceType } from '@/lib/pages/search';
 import { useProgressiveList } from '@/lib/use-progressive-list';
@@ -35,7 +36,7 @@ const labels: Record<CommunityResourceType, string> = {
 const sortType = { gif: 0, file: 1, link: 2 } satisfies Record<CommunityResourceType, number>;
 
 const CopyIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M8 8V5.8C8 4.8 8.8 4 9.8 4h8.4c1 0 1.8.8 1.8 1.8v8.4c0 1-.8 1.8-1.8 1.8H16" />
     <path d="M5.8 8h8.4c1 0 1.8.8 1.8 1.8v8.4c0 1-.8 1.8-1.8 1.8H5.8c-1 0-1.8-.8-1.8-1.8V9.8C4 8.8 4.8 8 5.8 8z" />
   </svg>
@@ -77,7 +78,9 @@ function ResourceModal({ item, onClose }: ResourceModalProps) {
       if (!next) onClose();
     }}>
       <HubDialogContent
-        className={`tt-dialog search-dialog search-dialog--${item.type}`}
+        className={`search-dialog search-dialog--${item.type}`}
+        size={item.type === 'gif' ? 'lg' : 'md'}
+        banner={images.backgrounds.community.search}
         aria-label={item.name}
         onOpenAutoFocus={(event) => {
           // Focus the dialog itself rather than its first button, so the copy
@@ -86,24 +89,19 @@ function ResourceModal({ item, onClose }: ResourceModalProps) {
           (event.currentTarget as HTMLElement | null)?.focus();
         }}
       >
-        <header className="tt-dialog__head">
-          <DialogTitle asChild><h2>{item.name}</h2></DialogTitle>
-          <div className="search-head-actions">
-            {item.type === 'gif' ? (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button className="tt-copy" type="button" aria-label="Copy GIF link" onClick={() => void copyURL(openURL)}><CopyIcon /></Button>
-                </TooltipTrigger>
-                <TooltipContent>Copy GIF link</TooltipContent>
-              </Tooltip>
-            ) : null}
-            <DialogClose asChild>
-              <Button className="tt-close" type="button" aria-label="Close"><span className="tt-close__icon" /></Button>
-            </DialogClose>
-          </div>
-        </header>
+        <HubDialogHeader
+          title={item.name}
+          actions={item.type === 'gif' ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button className="hub-icon-btn" type="button" aria-label="Copy GIF link" onClick={() => void copyURL(openURL)}><CopyIcon /></button>
+              </TooltipTrigger>
+              <TooltipContent>Copy GIF link</TooltipContent>
+            </Tooltip>
+          ) : null}
+        />
 
-        <div className="tt-dialog__body">
+        <HubDialogBody>
           <div className="tt-meta"><span>{labels[item.type]}</span></div>
 
           {item.type === 'gif' ? (
@@ -125,7 +123,7 @@ function ResourceModal({ item, onClose }: ResourceModalProps) {
               ) : null}
             </div>
           )}
-        </div>
+        </HubDialogBody>
       </HubDialogContent>
     </HubDialog>
   );
@@ -195,14 +193,14 @@ export default function CommunitySearch() {
         </div>
       </section>
 
-      {error ? <div className="tt-note tt-note--bad">{error}</div> : null}
+      {error ? <Notice tone="error">{error}</Notice> : null}
 
       <section className="search-results" aria-live="polite" aria-busy={loading || shown.revealing}>
         {loading ? <ScreenReaderLoading>Loading resources...</ScreenReaderLoading> : null}
         {shown.revealing ? <ScreenReaderLoading>Loading more resources...</ScreenReaderLoading> : null}
         {loading ? skeletons.map((_, index) => <CardSkeleton className="search-card" media={type === 'gif'} key={index} />) : null}
-        {!loading && !items.length && !error ? <div className="tt-state">No resources found yet.</div> : null}
-        {!loading && items.length > 0 && !filtered.length ? <div className="tt-state">No matches found.</div> : null}
+        {!loading && !items.length && !error ? <Notice>No resources found yet.</Notice> : null}
+        {!loading && items.length > 0 && !filtered.length ? <Notice>No matches found.</Notice> : null}
 
         {!loading ? shown.visibleItems.map((item) => <ResourceCard item={item} key={item.id} onSelect={setSelected} />) : null}
         {!loading && shown.revealing ? skeletons.slice(0, 6).map((_, index) => <CardSkeleton className="search-card" media={type === 'gif'} key={`more-${index}`} />) : null}

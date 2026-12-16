@@ -162,7 +162,14 @@ export default function Menu() {
                   {section.items.map((item) => {
                     const tile = (
                       <>
-                        <Image className="pause-menu__img" src={item.image} alt="" fill sizes="(max-width: 760px) 50vw, 260px" />
+                        <Image
+                          className="pause-menu__img"
+                          src={item.image}
+                          alt=""
+                          fill
+                          sizes="(max-width: 760px) 50vw, 260px"
+                          onLoad={(event) => { event.currentTarget.dataset.loaded = ''; }}
+                        />
                         <span className="pause-menu__name">
                           {item.title}
                           {item.external ? <ArrowUpRight aria-hidden="true" /> : null}
