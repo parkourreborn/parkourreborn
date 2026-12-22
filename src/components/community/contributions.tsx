@@ -271,7 +271,10 @@ export default function Contributions() {
               </label>
             ) : null}
             {kind === 'guessr' && map ? (
-              <MapCanvas className="contribute-map" image={map.url} width={map.width} height={map.height} padding={0} value={point} valueLabel="Where the picture was taken" inputLabel="Map. Drag to pan and click where the picture was taken." onChange={setPoint} />
+              <div className="xp-field">
+                <span>Click where you took it</span>
+                <MapCanvas className="contribute-map" image={map.url} width={map.width} height={map.height} padding={0} value={point} valueLabel="Where the picture was taken" inputLabel="Map. Drag to pan and click where the picture was taken." onChange={setPoint} />
+              </div>
             ) : null}
             <button className={`xp-toggle ${allowed ? 'is-on' : ''}`} type="button" aria-pressed={allowed} onClick={() => setAllowed(!allowed)}>
               <span />
