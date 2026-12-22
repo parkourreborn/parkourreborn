@@ -157,7 +157,7 @@ It is an industrial district with a rustic factory-like atmosphere. It contains 
 Important Stack facts:
 * Type: District
 * Location: North of Downtown
-* NPCs: 0
+* NPCs: 3, all in Foundry (Hilda, Xavier224 and ???)
 * Biggest district in the game as of alpha 1.7
 * Has the least checkpoints: 31 as of alpha 1.7
 * Most sparsely checkpointed district due to its size
@@ -169,4 +169,5 @@ Important Stack facts:
 * Has two videos dedicated to it on the A Mongoose Studio YouTube channel
 
 Important Stack sites and areas:
+* Foundry, the challenge tower, finished in Beta 1.0
 * Stack Hideout

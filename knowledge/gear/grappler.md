@@ -36,21 +36,43 @@ Skins
 
 The Grappler is an augment gear that appears as a small device situated on the left arm. When equipped, it allows the user to pull themselves towards any object or wall it is fired at; it also allows the user to swing in a pendulum motion on ziplines and grapple/swing points, which are flying white drones.
 
-There are enough resources to craft two Grapplers. One can be upgraded towards the yank path (up to level 2), and the other towards the swing path (up to level 2). Each Grappler can only follow one upgrade path, which cannot be changed once crafted. Each level 3 upgrade will release in beta.
+The Grappler has two upgrade paths, Yank and Swing. Each Grappler can only follow one upgrade path, which cannot be changed once crafted. As of Beta 1.0, all Grappler upgrades are obtainable, including Swing III and Yank III.
 
-The base version can be crafted with resources found throughout Downtown, Dirwik, Fragment, and bought from vendors:
+## Obtainment
 
-1 Winch Mount (middle)
+* Base: Crafting
 
-3 Fittings (sides)
+* Yank I: Crafting
 
-1 Nanotube Cable (sides)
+* Yank II: Crafting
 
-1 Micro Pulse Driver (sides)
+* Yank III: NPC (read below)
 
-1 Magnetized Alloy Hook (sides)
+* Swing I: Crafting
 
-It can also be bought from the store, with the Base Grappler costing 400, Yank I/Swing I costing 530, and Yank II/Swing II costing 675.
+* Swing II: Crafting
+
+* Swing III: NPC (read below)
+
+There are enough resources to create 2 base Grapplers, meaning it's possible to get both yank and swing.
+
+### Yank III and Swing III - NPC
+
+Swing Grappler III and Yank Grappler III were made obtainable in Beta 1.0. Both are temporarily obtainable from an NPC whose name is displayed as '???', located inside one of the prison cells within Foundry in Stack. Players should be at least rank 25 and have the second tier of the Grappler they wish to upgrade.
+
+* Traverse Foundry until you reach The Prison checkpoint. It's a large area with generators, four at each corner of the space.
+
+* Turn off the generators, making sure that their respective lines are no longer lit.
+
+* Head back down to the door at the bottom of the area, which opens upon turning off the generators.
+
+* Enter the room behind the door, and talk to the NPC at the very back of the prison cell.
+
+* Select the gear you wish to upgrade. The NPC will take the gear you trade in, as well as the respective amount of credits or tokens, and give you its third tier.
+
+* Swing Grappler III: Swing Grappler II + 29,000 credits or 125 tokens
+
+* Yank Grappler III: Yank Grappler II + 25,000 credits or 125 tokens
 
 ## Upgrades
 
@@ -62,27 +84,17 @@ Each upgrade includes the benefits of the base and all previous tiers.
 
 * Level 1: +25% pull strength & +1 ammo.
 
-* Level 2: +100% windup speed & +100% throw speed
+* Level 2: +100% windup speed & +100% throw speed.
 
-* Level 3 (UNOBTAINABLE): +25% (total +50%) pull strength & can reset while in use
+* Level 3: +25% (total +50%) pull strength, can reset ammo while in use, & can swing on other players.
 
-* SWING: Longer rope length, ammo resets whenever swinging on grapple points or ziplines, and allows the user to swing on any surface. Swing II can swing on players.
+* SWING: Longer rope length, ammo resets whenever swinging on grapple points or ziplines, and allows the user to swing on any surface.
 
 * Level 1: +35% rope length & swing points reset ammo.
 
 * Level 2: Swing on any surface.
 
-* Level 3 (UNOBTAINABLE): +15% (total +50%) rope length & +1 ammo (total of 2)
-
-The above swing information reflects the changes in alpha 1.72.
-
-Changes prior to alpha 1.72 [ExpandCollapse]
-
-* Level 1: +50% rope length
-
-* Level 2: +1 ammo & swing points reset ammo
-
-* Level 3 (UNOBTAINABLE): swing on any surface
+* Level 3: +15% (total +50%) rope length & +1 ammo.
 
 ## Usage
 
@@ -203,9 +215,10 @@ Level 2:
 * +100% windup speed,
 * +100% throw speed.
 
-Level 3, unobtainable:
+Level 3, rank 25, sold by the ??? NPC in Foundry for 25,000 credits or 125 tokens plus your level 2:
 * +25% pull strength, +50% total,
-* can reset while in use.
+* can reset while in use,
+* can swing on other players.
 
 ### Swing Grappler
 Focus: longer swing and more swing freedom.
@@ -217,7 +230,7 @@ Level 1:
 Level 2:
 * swing on any surface.
 
-Level 3, unobtainable:
+Level 3, rank 25, sold by the ??? NPC in Foundry for 29,000 credits or 125 tokens plus your level 2:
 * +15% rope length, +50% total,
 * +1 ammo.
 

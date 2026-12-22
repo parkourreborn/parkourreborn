@@ -65,13 +65,13 @@ On a tower towards the southern part of Fragment
 
 On top of Zephyr
 
+On top of Polaris
+
+On top of Polaris
+
 ### Stack
 
-Northwest corner of the district
-
-Currently outdated due to an error with the climbable pipe being missing. For now, please view the alternatives below. They lead to the Stack Grip Tape location, which is located right below the transceiver:
- Swing 2 Alternative
- Gearless Alternative
+Inside Foundry, in the room right after the doors open from activating the core meltdown
 
 Eastern corner of the district
 

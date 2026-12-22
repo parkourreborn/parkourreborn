@@ -14,13 +14,17 @@ tags:
   - progression
 ---
 
-| Quest | NPC | Description | Task |
+Beta 1.0 reworked the quests and reset all quest progress. Players kept their gear.
+
+| Quest | Starts with | What you do | Reward |
 | :---- | :---- | :---- | :---- |
-| Welcome to Verna | Julian | A mysterious person under the tree near Tutorial has something to say. | Talk to mysterious person |
-| Julian’s Test | Julian | Julian wants proof before training. | Reach level 3 |
-| Julian’s Offer | Julian | After level 3, talk to Julian again. | Talk to Julian |
-| Find Derek | Julian | Julian tells player to buy a phone from Derek near Solar. | Buy a phone from Derek |
-| Initiation | Julian | After getting hacked phone, Julian gives a card. | Talk to Julian |
-| Petra’s Demand | Petra | Petra requires rank 3 before trading. | Reach Rank 3 |
-| Petra | Petra | Return to Petra with card. | Talk to Petra |
-| Petra’s Shop | Petra | Petra will trade after rank 3. | Talk to Petra |
+| Welcome to Verna | Julian | Deliver a parcel to the Penthouse, do the four quests below, then get the Runner Phone from Derek | 1,500 credits, Runner Phone |
+| Gym Training | Brokowski | Learn Dash near Downtown Athletics | |
+| First Medal | Chaiya | Earn a medal on the Crystal time trial | 40 XP |
+| First Gear | Charlie, then Solana | Buy a Glove or Zipline Hook in the Quartz Hideout and equip it | The gear you bought |
+| Long Jump Training | Julian | Finish the A Longer Jump ability trial | Long Jump |
+| The Brokowski Program | Brokowski | Learn Powerslide, Dropdown and Coil, reporting back after each | 120 XP |
+| Meet Petra | Petra | Show Petra your runner card | |
+| Obtain Springhook | Connor | Find a Hook Latch and a Frame Extension Unit in Dirwik, then pay 9,000 credits or 240 tokens | Springhook |
+| First Springhook Upgrade | Connor | Ask around the Dirwik Café, then bring a Tension Compressor | Powered Springhook I |
+| Climb Vertigo | | Climb Vertigo | Binoculars |

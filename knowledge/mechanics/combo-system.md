@@ -49,6 +49,8 @@ The combo UI has several numbers:
 
 Only the total score affects XP gained at the end of a combo.
 
+Beta 1.0 raised the most raw score you can get from one coverage circle from 8 to 12, and x10000 now needs about 50% more covered area.
+
 ## Combo to XP Formula
 
 Base conversion:

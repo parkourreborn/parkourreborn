@@ -24,7 +24,7 @@ wiki_aliases:
 
 ## Overview
 
-Zephyr is Fragment's challenge tower located in the Highrise sector. It's the tallest tower in Fragment, and currently the tallest in the map. It's primarily composed of white cement and blue glass, along with a blue and green color scheme. Its name and logo can be found moving vertically on billboards placed on the exterior, as well as on the wall directly in front of the entrance. Zephyr's name is displayed in both English and Greek (ζεΦυρ) letters.
+Zephyr is Fragment's challenge tower located in the Highrise sector. It's the tallest tower in Fragment, and currently the tallest in the map in terms of height. It's primarily composed of white cement and blue glass, along with a blue and green color scheme. Its name and logo can be found moving vertically on billboards placed on the exterior, as well as on the wall directly in front of the entrance. Zephyr's name is displayed in both English and Greek (ζεΦυρ) letters.
 
 On the inside, Zephyr follows the same modern design and color scheme, with white concrete and light blue-tinted glass throughout. The interior is decorated with tables and chairs, plants, lighting, and waterfalls. Players must climb some parts of the exterior in order to reach the main entrance.
 

@@ -6,7 +6,9 @@ aliases:
   - magrail
   - rail
   - launch rail
-  - charge rail
+  - bounce rail
+  - bounce rail i
+  - launch rail iii
   - mag bounce
 tags:
   - gear
@@ -29,44 +31,54 @@ Skins
 * Type: Augment
 * Source: Crafting
 * Base Recipe: Aluminum Casing [x1], Magnetic Coil [x2], Pulse Generator [x3], Rail Trigger [x1]
-* Store cost: Mag Rail: 400, Launch Rail I: 530, Launch Rail II: 675
+* Store cost: Mag Rail: 400, Launch Rail I: 530, Launch Rail II: 675, Bounce Rail I: 530, Bounce Rail II: 675
 * Audio: Launch:, https://parkourreborn.wiki/wiki/File:Mag_Rail_Audio.mp3 Scale:, https://parkourreborn.wiki/wiki/File:Mag_Rail_Scale.mp3
 
 ## Overview
 
-The Mag Rail is an augment gear situated on the left arm. When equipped, it allows the user to bounce off walls, slide up climbable props, and depending on the upgrade path, bounce toward drones.
+The Mag Rail is an augment gear situated on the left arm. When equipped, it allows the user to launch off walls and slide up climbable props. It has two upgrade paths: the Launch Rail and the Bounce Rail.
 
-There are enough resources to craft two Mag Rails. One of them can be upgraded toward the launch path (up to level 2).
+The Launch Rail provides greater control over launch angles, while the Bounce Rail allows the user to bounce off walls and drones, launch out of slides, and glide up pipes.
 
-The Mag Rail can be crafted with resources found at Harper's shop and a few scattered around the map:
+## Obtainment
 
-* 1 Aluminum Casing (middle)
+* Base: Crafting
 
-* 2 Magnetic Coils (sides)
+* Launch I: Crafting
 
-* 3 Pulse Generators (sides)
+* Launch II: Crafting
 
-* 1 Rail Trigger (sides)
+* Launch III: Harper (rank 20) - Launch Rail II + 20,000 credits or 125 tokens
 
-It can also be bought from the store, with the base Mag Rail costing 400, Launch Rail I costing 530, and Launch Rail II costing 675.
+* Bounce I: Harper (rank 20) - Base Mag Rail + 11,000 credits or 130 tokens
+
+* Bounce II: Harper (rank 22) - Bounce Rail I + 15,500 credits or 145 tokens
+
+* Bounce III: Harper (rank 22) - Bounce Rail II + 25,000 credits or 125 tokens
+
+The base Mag Rail, Launch Rail I and Launch Rail II are obtained through crafting. Launch Rail III and all three levels of the Bounce Rail are obtained through Harper in Fragment. Upon meeting the respective rank requirement and having the necessary gear, players can ask Harper to upgrade it.
 
 ## Upgrades
 
 Each upgrade includes the benefits of the base and all previous tiers.
 
-* BASE: Launches the user forwards in the direction they're looking while wall running, can slide up climbable props.
+* BASE: Launches the user forwards in the direction they're looking while wall running and allows them to slide up climbable props.
 
-* LAUNCH RAIL: Increases launch strength, gives the ability to bounce upwards and redirect velocity along walls, more ammo, and the ability to pull yourself toward drones with magnetization.
+* LAUNCH RAIL: Improves launch strength and provides greater control over vertical and horizontal launch angles.
 
-* Level 1: +5% launch strength, can launch outwards at 45°, can bounce upwards and redirect near walls, & can magnetize toward drones.
+* Level 1: Can aim 25° upwards or 17.5° downwards, launch 90° horizontally, and resets the wallrun angle on launch.
 
-* Level 2: +5% launch strength (10% total), can launch outwards at 90°, can bounce upwards and redirect near walls, +1 ammo, refresh 1 wall run on use, +70% magnetize range, +25% magnetize power.
+* Level 2: +14% power, +1 ammo, can aim 40° upwards or 23° downwards, and restores wallrun ammo on launch.
 
-* Level 3: TBD
+* Level 3: +9% power (+23% total), can aim 50° upwards or 30° downwards.
 
-* CHARGE RAIL: TBD
+* BOUNCE RAIL: Allows the user to bounce off walls and drones, launch out of slides, and glide up pipes.
 
-Information on unreleased upgrades are subject to change.
+* Level 1: 40° charged bounce angle.
+
+* Level 2: 50° charged bounce angle and +2 ammo.
+
+* Level 3: 60° charged bounce angle, +1 ammo (+3 ammo total), and can launch out of slides without using ammo.
 
 ## Usage
 
@@ -126,37 +138,34 @@ Mag Dash
 
 ## Quick Facts
 
-Mag Rail is an augment gear on the left arm.
-
-It lets the player bounce off walls, slide up climbable props, and depending on upgrade path, bounce toward drones.
-
-There are enough resources to craft two Mag Rails. One can currently be upgraded toward Launch Rail up to level 2.
-
-### Base Mag Rail
-Effects:
-* launches user forward in the direction they are looking while wallrunning,
-* can slide up climbable props.
+Mag Rail is an augment gear on the left arm. Beta 1.0 reworked the Launch Rail and added a second path, the Bounce Rail.
 
 ### Launch Rail
-Focus: stronger launches, wall redirection, more ammo, drone magnetization.
+Focus: stronger launches off walls and more control over the angle.
 
-Level 1:
-* +5% launch strength,
-* can launch outward at 45°,
-* can bounce upward and redirect near walls,
-* can magnetize toward drones.
+* Level 1: aim 25° up or 17.5° down, launch 90° to the side, resets the wallrun angle.
+* Level 2: +14% power, +1 ammo, aim 40° up or 23° down, restores wallrun ammo.
+* Level 3: +9% power (+23% total), aim 50° up or 30° down.
 
-Level 2:
-* +5% launch strength, 10% total,
-* can launch outward at 90°,
-* can bounce upward and redirect near walls,
-* +1 ammo,
-* refresh 1 wallrun on use,
-* +70% magnetize range,
-* +25% magnetize power.
+### Bounce Rail
+Focus: bouncing off walls and drones, launching out of slides, gliding up pipes.
 
-Level 3:
-* TBD
+* Level 1: 40° charged bounce angle.
+* Level 2: 50° charged bounce angle, +2 ammo.
+* Level 3: 60° charged bounce angle, +1 ammo (+3 total), slide launches cost no ammo.
 
-### Charge Rail
-TBD.
+### How to get the upgrades
+
+| Upgrade | Needs | Rank | Price |
+| :---- | :---- | ----: | :---- |
+| Launch Rail I and II | Crafting | | |
+| Launch Rail III | Launch Rail II | 20 | 20,000 credits or 125 tokens |
+| Bounce Rail I | Base Mag Rail | 20 | 11,000 credits or 130 tokens |
+| Bounce Rail II | Bounce Rail I | 22 | 15,500 credits or 145 tokens |
+| Bounce Rail III | Bounce Rail II | 22 | 25,000 credits or 125 tokens |
+
+Harper in Fragment sells the last four. She takes the lower tier in trade. The developers call this way of getting them temporary.
+
+### Unconfirmed
+
+Before Beta 1.0 the Launch Rail could bounce off walls and pull toward drones. Those abilities are now listed under the Bounce Rail, and it is not confirmed whether the Launch Rail still has them.

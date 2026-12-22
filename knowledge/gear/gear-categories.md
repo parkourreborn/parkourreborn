@@ -27,19 +27,25 @@ The Marketplace offers items with unique functionality. Many are sold by vendors
 * Springhook
   * Springhook
   * Powered Springhook I
-  * Powered Springhook II
+  * Powered Springhook II (not obtainable yet)
 
 ## Augment
 * Grappler
   * Grappler
   * Yank Grappler I
   * Yank Grappler II
+  * Yank Grappler III
   * Swing Grappler I
   * Swing Grappler II
+  * Swing Grappler III
 * Mag Rail
   * Mag Rail
   * Launch Rail I
   * Launch Rail II
+  * Launch Rail III
+  * Bounce Rail I
+  * Bounce Rail II
+  * Bounce Rail III
 * Glaive
   * Unreleased / vaulted
 

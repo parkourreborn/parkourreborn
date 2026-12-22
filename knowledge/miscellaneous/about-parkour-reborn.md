@@ -19,13 +19,15 @@ wiki_aliases:
 
 ## PARKOUR Reborn
 
-* Icon 9 [Halloween (Alpha)]
+* Icon 12 [Beta 1.0]
 
 * Icon 11 [Alpha 1.73]
 
 * Icon 10 [Stack (Alpha)]
 
 * Icon 7 [Highrise (Alpha)]
+
+* Icon 9 [Halloween (Alpha)]
 
 * Icon 8 [Springhook (Alpha)]
 
@@ -35,11 +37,11 @@ wiki_aliases:
 
 | Developer | Engine | Version |
 | --- | --- | --- |
-| A Mongoose Studio | ROBLOX | Alpha 1.731 |
+| A Mongoose Studio | ROBLOX | Beta 1.0 |
 
 ### Visits
 
-30,716,234
+31,175,648
 
 ### Platform
 
@@ -104,6 +106,12 @@ Reborn's main thumbnail, introduced in alpha 1.5 (3/5)
 Reborn's main thumbnail, introduced in alpha 1.5 (4/5)
 
 Reborn's main thumbnail, introduced in alpha 1.7 (5/5)
+
+Reborn's main thumbnail, introduced in beta 1.0
+
+Reborn's main thumbnail, introduced in beta 1.0
+
+Reborn's main thumbnail, introduced in beta 1.0
 
 Reborn's Main Thumbnail
 

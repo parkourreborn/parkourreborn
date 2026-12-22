@@ -30,21 +30,43 @@ Skins
 
 ## Overview
 
-The Springhook is a core gear situated on the right arm. When equipped, it enhances ledge grabs by increasing both the distance and speed at which they can be initiated, while also allowing the user to launch from them. The Springhook and first level of Powered Springhook are both obtainable.
+The Springhook is a core gear situated on the right arm. When equipped, it enhances ledge grabs by increasing both the distance and speed at which they can be initiated, while also allowing the user to launch from them. The Base Springhook and first level of Powered Springhook are obtainable. As of Beta 1.0, both are acquired through questlines involving Connor.
 
-There are enough resources to craft two Springhooks. One can be upgraded towards the Powered Springhook path (up to level 1).
+## Obtainment
 
-The base Springhook can be crafted with resources found at Connor's shop and a few scattered around the map:
+* Base: Base & Springhook
 
-* 1 Springhook Chassis
+* Springhook I: Base & Springhook
 
-* 1 Frame Extension Unit
+### Base - Quest
+
+Obtain Springhook: After obtaining their Runner Card and reaching rank 5, players can begin the Obtain Springhook quest by speaking to Connor in his Workshop in Dirwik. Connor's workshop can be accessed through the elevator near the Celsius time trial.
+
+Connor introduces the player to the Springhook, a gear he has been developing, and offers to put one together if the player can find the two missing parts:
 
 * 1 Hook Latch
 
-* 2 Steel Extension Springs
+* 1 Frame Extension Unit
 
-It can also be bought from the store, with the Base Springhook costing 225 and Powered Springhook I costing 325
+Both parts can be found around Dirwik near walls displaying Connor's symbol (the same one seen behind him in his Workshop). If the player already has both parts, they can give them to Connor during the initial interaction.
+
+### Powered Springhook I - Quest
+
+First Springhook Upgrade: After obtaining the Base Springhook and being above rank (?), Connor contacts the player about helping him upgrade it.
+
+The First Springhook Upgrade quest requires the player to help Connor find a larger spring:
+
+* Return to Connor and agree to help him.
+
+* Visit the Dirwik Café and speak to Casey about finding a large spring.
+
+* Enter the café hideout through the bookshelf with the pink tarp, and speak to Ibu, who suggests using a Tension Compressor instead. The player can also ask Chuck about the big spring, who will suggest talking to Ibu.
+
+* Obtain 1 Tension Compressor if one has not already been collected.
+
+* Return to Connor and show him the Tension Compressor.
+
+Connor then upgrades your Springhook to Springhook.
 
 ## Upgrades
 
@@ -65,6 +87,8 @@ Information on unreleased upgrades are subject to change.
 Springhook's primary purpose is to amplify ledge grabs. With this gear equipped, players can grab on to a ledge from farther away and while falling at higher speeds, depending on the upgrade level. Holding ASCEND allows the user to launch from the ledge. The Powered Springhook further improves this by increasing the ledge grab max fall speed and distance, while also transferring vertical velocity into horizontal. This makes it useful for recovering from falls and chaining ledge grabs.
 
 ## Trivia
+
+* The Springhook acquisition and upgrade process was reworked into quests in Beta 1.0.
 
 * The Springhook was added in alpha 1.52.
 
@@ -115,7 +139,13 @@ It enhances ledge grabs by increasing distance and speed, and allows launching f
 
 The Springhook and Powered Springhook I are obtainable.
 
-There are enough resources to craft two Springhooks. One can be upgraded toward Powered Springhook.
+Since Beta 1.0 both come from Connor's quests in Dirwik:
+* Springhook: rank 5, bring him 1 Hook Latch and 1 Frame Extension Unit, then pay 9,000 credits or 240 tokens.
+* Powered Springhook I: above rank 8, bring him 1 Tension Compressor.
+
+Beta 1.0 also changed how it feels: launching after a grab is quicker, the launch without a direction goes slightly forward and slightly lower, it works with mantle and allows coyote time, and it no longer grabs from farther away while you move up.
+
+A second upgrade path next to Powered Springhook is not confirmed. Nothing official says what it is or does.
 
 ### Base Springhook
 Effects:

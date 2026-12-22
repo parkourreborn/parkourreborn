@@ -18,10 +18,6 @@ wiki_aliases:
   - alpha 1.0 patch notes
   - alpha 1.0
   - 1.0 alpha
-  - update 1.0
-  - 1.0 update
-  - 1.0 patch notes
-  - 1.0 changelog
 ---
 
 <!-- wiki:start page="Update Logs" (synced from parkourreborn.wiki by npm run kb:wiki; text between these markers is replaced on every sync) -->

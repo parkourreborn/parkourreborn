@@ -17,6 +17,8 @@ tags:
   - store
 ---
 
+Since Beta 1.0 most bags can only be bought with tokens. The credit prices below are from before that update. Beta 1.0 also added the Network Bag; its price is not listed here.
+
 | Bag | Credit Cost | Token Cost | Notes |
 | :---- | ----: | ----: | :---- |
 | Starter Bag | 45,000 Credits | 30 Tokens | Basic starter cosmetics |

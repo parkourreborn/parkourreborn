@@ -131,10 +131,15 @@ tags:
 * [Artemis](locations/artemis.md)
 * [Checkpoints](locations/checkpoints.md)
 * [Crest](locations/crest.md)
+* [Dirwik Café](locations/dirwik-cafe.md)
+* [Downtown Athletics](locations/downtown-athletics.md)
+* [Foundry](locations/foundry.md)
 * [Legacy Foundation](locations/legacy-foundation.md)
 * [Main Spawn](locations/main-spawn.md)
 * [Nimbus](locations/nimbus.md)
+* [Polaris](locations/polaris.md)
 * [PRK Tech](locations/prk-tech.md)
+* [Quartz Hideout](locations/quartz-hideout.md)
 * [Transitional Buildings](locations/transitional-buildings.md)
 * [Tutorial](locations/tutorial.md)
 * [Vertigo](locations/vertigo.md)
@@ -196,6 +201,7 @@ tags:
 * [Derek Questline](missions/derek-questline.md)
 * [Dirwik Challenges](missions/dirwik-challenges.md)
 * [Downtown Challenges](missions/downtown-challenges.md)
+* [Fragment Challenges](missions/fragment-challenges.md)
 * [Main Missions](missions/main-missions.md)
 * [Missions Guide](missions/missions-guide.md)
 * [NPC Quests](missions/npc-quests.md)
@@ -203,15 +209,26 @@ tags:
 
 ## Npcs
 
+* [Brokowski](npcs/brokowski.md)
+* [Casey](npcs/casey.md)
+* [Chaiya](npcs/chaiya.md)
+* [Charlie](npcs/charlie.md)
+* [Chuck](npcs/chuck.md)
 * [Connor](npcs/connor.md)
 * [Derek](npcs/derek.md)
 * [Harper](npcs/harper.md)
+* [Hilda](npcs/hilda.md)
+* [Ibu](npcs/ibu.md)
 * [Julian](npcs/julian.md)
 * [Mantra](npcs/mantra.md)
 * [Marcel](npcs/marcel.md)
 * [Mike](npcs/mike.md)
+* [NPC List](npcs/npc-list.md)
 * [NPC Overview](npcs/npc-overview.md)
 * [Petra](npcs/petra.md)
+* [Solana](npcs/solana.md)
+* [The ??? NPC in Foundry](npcs/foundry-prisoner.md)
+* [Xavier224](npcs/xavier224.md)
 
 ## Players
 
@@ -285,9 +302,11 @@ tags:
 * [Time Trial Trivia](time-trials/time-trial-trivia.md)
 * [Time Trials Overview](time-trials/time-trials-overview.md)
 * [Unreleased Time Trials](time-trials/unreleased-time-trials.md)
+* [Weekly Races](time-trials/weekly-races.md)
 
 ## Updates
 
+* [Beta 1.0 Patch Notes](updates/beta-1-0.md)
 * [Alpha 1.0 Patch Notes](updates/alpha-1-0.md)
 * [Alpha 1.01 Patch Notes](updates/alpha-1-01.md)
 * [Alpha 1.1 Patch Notes](updates/alpha-1-1.md)

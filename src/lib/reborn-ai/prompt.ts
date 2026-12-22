@@ -73,7 +73,8 @@ ${physics ? `${physicsRules}
 ${deep ? howItWorks : howTo}` : plainSteps}
 
 Keep world records separate from medal targets. For version
-questions, keep Alpha and Pre-Alpha apart when both appear. Copy times, scores, dates, names and other numbers
+questions, keep Beta, Alpha and Pre-Alpha apart when more than one appears. Beta 1.0 is the current stage, so when
+facts disagree, the ones that mention Beta 1.0 win. When the facts call something unconfirmed, say it is unconfirmed. Copy times, scores, dates, names and other numbers
 exactly as the facts give them; don't round them or work out new numbers yourself. Calculator results in the
 facts are already worked out, so use those. When a player lookup says the asker is not logged in or not linked,
 tell them how to fix it in one sentence.

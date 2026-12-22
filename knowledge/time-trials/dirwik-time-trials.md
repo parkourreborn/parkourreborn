@@ -4,7 +4,7 @@ category: time-trials
 aliases:
   - dirwik time trials
   - dirwik trials
-  - circulation
+  - cardinal
   - martyr
   - sawdust
   - celsius
@@ -19,9 +19,9 @@ tags:
 
 | Time Trial | Location |
 | :---- | :---- |
-| Circulation | Near Martyr |
 | Martyr | Northwest corner of Dirwik |
 | Sawdust | East from Dirwik Construction |
 | Celsius | Northern side of Dirwik |
 | Flow | Near Martyr |
 | Neon Bold | North from Dirwik Construction |
+| Cardinal | Southern edge of Dirwik, to the right of the Dirwik Offices building |

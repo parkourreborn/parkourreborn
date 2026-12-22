@@ -28,7 +28,10 @@ Checkpoints
 
 ## Overview
 
-Dirwik is a district within the map of the game. It is the second one to be added overall, as well as during the pre-alpha stage. Dirwik is dominated by large buildings with a darker color-palette than most other districts, and has a unique futuristic atmosphere; this is especially true during the night, when Dirwik becomes notably more dim while being lit up by the neon blue lights scattered throughout the district.
+Dirwik is a district within the map of the game. It is the second one to be added overall, as well as during the pre-alpha stage. Dirwik is dominated by large buildings with a darker colour-palette than most other districts, and has a unique futuristic atmosphere; this is especially true during the night, when Dirwik becomes notably more dim while being lit up by the neon blue lights scattered throughout the district. It also contains the second largest climbable tower in the game as of alpha 1.731.
+
+Artemis is the challenge tower contained inside of Dirwik. It is the second one to be added overall, as well as the second one during the pre-alpha stage. It takes a considerably longer amount of time to climb than Vertigo, and is harder than it's Downtown counterpart. It's entrance is commonly accessed via climbing The Highpoint, which is located north of Artemis itself.
+More information regarding Artemis can be found on the article linked in this paragraph.
 
 ## Sites
 

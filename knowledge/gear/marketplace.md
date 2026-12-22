@@ -16,7 +16,6 @@ wiki_aliases:
   - marketplace
   - gear
   - consumables
-  - npcs
   - npc
   - vendors
 ---
@@ -25,7 +24,7 @@ wiki_aliases:
 
 The Marketplace offers different kinds of items with unique functionalities, many of which are sold by vendors around the city, or obtainable via crafting.
 
-GEARCONSUMABLESKEY ITEMSNPCs
+GEARCONSUMABLESKEY ITEMSNPC Vendors
 
 ## Core
 
@@ -67,36 +66,20 @@ GEARCONSUMABLESKEY ITEMSNPCs
 
  RUNNER PHONE
 
-NPCs (Non-Playable Characters) can be interacted with and found around the city. Some NPCs are vendors, and will sell items primarily for credits, with tokens being a secondary option. Others give out quests by talking to them, and a few are simply casual.
+For all NPCs and not just vendors, view NPCs.
 
-## Downtown
-
- Julian
-quest
+NPCs (Non-Playable Characters) can be interacted with and found around the city. The ones listed below are vendors that sells items primarily for credits, with tokens being a secondary option.
 
  Derek
 vendor
 
- Mike
-tbd
-
- Mantra
-tbd
-
-## Dirwik
-
  Petra
 vendor
-
- Connor
-vendor
-
-## Fragment
 
  Harper
 vendor
 
- Marcel
-tbd
+ ???
+vendor
 
 <!-- wiki:end -->

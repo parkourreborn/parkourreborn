@@ -25,17 +25,11 @@ wiki_aliases:
   - 1.731 patch notes
   - 1.731 changelog
   - halloween 2026 update
-  - latest update
-  - newest update
-  - new update
-  - current version
-  - latest patch notes
-  - what is new
 ---
 
 <!-- wiki:start page="Update Logs" (synced from parkourreborn.wiki by npm run kb:wiki; text between these markers is replaced on every sync) -->
 
-Alpha 1.731 was released on October 17, 2026 (build 290). It was the Halloween 2026 seasonal update. It is the newest update of PARKOUR Reborn.
+Alpha 1.731 was released on October 17, 2026 (build 290). It was the Halloween 2026 seasonal update.
 
 ## Halloween
 Our yearly Halloween event is now enabled! Happy Halloween everyone!

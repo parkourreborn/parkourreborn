@@ -31,13 +31,13 @@ Petra is the second vendor that players will likely encounter. By interacting wi
 
 | ITEM | TYPE | STOCK | PRICE (CREDITS OR TOKENS) |
 | --- | --- | --- | --- |
-| Override Module | Component | 1 | 15,000 OR 70 |
-| Winch Mount | Core Component | 1 | 21,000 OR 100 |
-| Nanotube Cable | Component | 1 | 4,000 OR 90 |
-| Magnetized Alloy Hook | Component | 1 | 5,000 OR 10 |
-| Micro Pulse Driver | Component | 1 | 6,500 OR 10 |
-| Fittings | Component | 3 | 3,000 OR 30 |
-| Cable Glider | Gear | 1 | 15,000 OR 200 |
+| Override Module | Component | 1 | 15,000 credits or 70 tokens |
+| Winch Mount | Core Component | 1 | 21,000 credits or 100 tokens |
+| Nanotube Cable | Component | 1 | 4,000 credits or 90 tokens |
+| Magnetized Alloy Hook | Component | 1 | 5,000 credits or 10 tokens |
+| Micro Pulse Driver | Component | 1 | 6,500 credits or 10 tokens |
+| Fittings | Component | 3 | 3,000 credits or 30 tokens |
+| Cable Glider | Gear | 1 | 15,000 credits or 200 tokens |
 
 ## Dialogue
 

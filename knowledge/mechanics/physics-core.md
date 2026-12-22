@@ -143,6 +143,7 @@ Grapple pull, wall kick, mag bounce and zip release use: result speed = max(your
 
 ## C18. Gear essentials
 
+- **Beta 1.0:** Beta 1.0 reworked the Launch Rail, added the Bounce Rail and changed the Springhook. The Mag Rail and Springhook numbers here were measured before that update and are not confirmed for the current version. Say so when you use them.
 - **Grapple pull:** after a 0.2 s windup plus hook travel (300 studs per second), augment toward the point with 35 (43.75 Yank I, 52.5 Yank III). Range 90. From the ground going up it sets Jumping (ledge grace still allows a jump); in the air it sets Falling.
 - **Mag bounce (Launch Rail):** in the air near geometry (a 7 × 5 × 7 box touches something), up speed above −100: your whole 3D speed is pointed in your look direction, then up speed = max(40, your up speed before). While rising this increases your total speed. State unchanged. A press up to 0.15 s early is buffered.
 - **Mag launch / slap:** only during a wallrun: about 75 (to 86 with upgrades) along your facing, or your flat speed if higher, with up to about 11 up.
@@ -175,4 +176,4 @@ The grounding check, state changes, gravity, the jump float and the jump release
 - Never add, drop, merge or reorder a tech's steps.
 - Do not state numbers that are not in the reference or this turn's facts.
 - **Unconfirmed (say so if relevant):** afterboost in mid-air multiplying a launch; the exact FPS threshold of Dropdown Trimp (players report 100+ FPS).
-- **Not in the game yet:** unreleased gear (for example the Boost Belt and the Charge Rail) has no confirmed movement behaviour. Do not describe how it works.
+- **Not in the game yet:** the Boost Belt, the Charge Rail and any Springhook path other than Powered Springhook have no confirmed movement behaviour. Do not describe how they work; say it is not confirmed.

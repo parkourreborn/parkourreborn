@@ -23,7 +23,7 @@ wiki_aliases:
 
 <!-- wiki:start page="Movement" (synced from parkourreborn.wiki by npm run kb:wiki; text between these markers is replaced on every sync) -->
 
-There are various types of movements mechanics within the game. Abilities are unlocked by finding and completing challenges scattered around the map. Each one has its own strengths in different situations. Additionally, there is a multitude of community-made movement techniques, which utilize a combination of abilities. There are also many tips & tricks made to aid you in traversing around the map.
+There are various types of movements mechanics within the game. Each one has its own strengths in different situations. Abilities are unlocked by completing ability trials scattered around the map, with players being guided towards them through questlines and missions. Additionally, there is a multitude of community-made movement techniques, which utilize a combination of abilities. There are also many tips & tricks made to aid you in traversing around the map.
 
 ## Mechanics
 
@@ -55,47 +55,47 @@ There are various types of movements mechanics within the game. Abilities are un
 ## Abilities
 
 Not to be confused with combat abilities.
- Obtained via books and challenges.
+ Obtained primarily through ability trials.
 
 ### Coil
 * Input: DESCEND (Midair)
 * Raises your hitbox slightly, allowing you to clear obstacles and slightly increasing your upwards reach.
-Obtained at Level 2.
+* How to get it: Ability Trial: Even Higher In a building south of Derek's building.
 
 ### Dash
 * Input: DASH TAP or HOLD (Keybind)
 * Increases acceleration and grants bonus Momentum for up to 2 seconds. Jumping off a ledge while dashing will increase jump distance and speed. Performing a precise landing while Dash is on cooldown instantly resets it.
-* How to get it: Challenge: Dash Training Located northeast of the Riser time trial, towards the edge of Downtown.
+* How to get it: Ability Trial: Dash Training Northeast of the Riser time trial.
 
 ### Powerslide
 * Input: DESCEND Hold (Preserves Chain)
 * Boosts speed momentarily. Powersliding towards a low obstacle will cause you to slide underneath it.
-* How to get it: Challenge: The Art of Powerslide South of the building where Solar time trial is found
+* How to get it: Ability Trial: The Art of Powerslide West from the Solar time trial.
 
 ### Dropdown
 * Input: DESCEND (Preserves Chain)
 * Powersliding towards a ledge will activate Dropdown. Slightly reduces fall damage, increasing maximum fall distance. Powersliding off a ledge at high speeds will not activate Dropdown.
-* How to get it: Challenge: Dropper North of Apollo
+* How to get it: Ability Trial: Dropper North of Apollo. Requires Powerslide.
 
 ### Afterboost
 * Input: DASH Hold to charge ➜ RELEASE ➜ DASH TAP
 * Afterboost allows you to access long jump, but can be useful on its own. To activate Afterboost, charge your dash until it's full. When you release your dash, your dash bar will turn red. While it's red, if you press dash down again, you will get a minor velocity boost, and activate Afterboost for a short moment. While Afterboost is active, jumping off a ledge will cause you to long jump. Activating Afterboost gives you a boost in momentum, represented by the orange section of your momentum bar. This bonus momentum will persist until you touch the ground again.
-* How to get it: Challenge: A Longer Jump South of The Art of Powerslide starting point
+* How to get it: Ability Trial: A Longer Jump West from The Art of Powerslide. Requires Dash.
 
 ### Wall Boost
 * Input: [ AIR DASH ] ➜ ASCEND x2 DOUBLE TAP
 * Holding Dash midair will activate "air dash". While air dashing, look upwards and double-tap Ascend against a wall to activate Wall Boost. Grants significant upwards velocity, allowing for greater speed and efficiency than a regular wall climb.
-* How to get it: Challenge: Wall Climb Boost Southwest from Advancement Beta
+* How to get it: Ability Trial: Wall Climb Boost Southwest from Advancement Beta. Requires rank 3.
 
 ### Wall Kick
 * Input: [ AIR DASH ] ➜ ASCEND (Back against an object + Midair)
 * Holding Dash midair will activate "air dash". While air dashing, face your back to a wall and tap Ascend. Kicks off the wall, redirecting you towards the direction you are looking.
-* How to get it: Challenge: Leg Day On the roof of Nimbus
+* How to get it: Ability Trial: Leg Day On the roof of Nimbus. Requires rank 3.
 
 ### Chain
 * Input: ASCEND TAP or HOLD
 * Long Jump to begin a chain, indicated by the red outline around your momentum bar. While a chain is active, landing and quickly jumping off another ledge will cause you to Long Jump once more, continuing the chain. Speed and distance increases with each subsequent chain jump. Moves like powerslide and dropdown preserve your chain.
-* How to get it: At the top of Vertigo
+* How to get it: Ability Trial: Mastering Long Jump Located in Fragment. Requires Afterboost.
 
 ## Combat
 
@@ -143,7 +143,7 @@ Obtained at Level 10.
 
 ### Slide Not To Be Confused With Powerslide
 * Input: DESCEND Hold
-* A slide happens when you hold DESCEND on a slope, while under an object, or walk on a very steep slope.You can also perform a slide by landing while coiling.
+* A slide happens when you hold DESCEND on a slope, while under an object, or walk on a very steep slope.You can also perform a slide by landing while coiling. While sliding down a slope, you can slightly angle yourself to change your direction.
 
 ### Air Dash
 * Input: DASH TAP or HOLD (Midair)

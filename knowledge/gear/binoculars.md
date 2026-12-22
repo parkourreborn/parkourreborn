@@ -72,6 +72,6 @@ Binoculars are a utility gear equipped on the hip.
 
 They allow players to view distant objects.
 
-Obtained by completing Derek’s questline at minimum rank 5.
+Since Beta 1.0 they come from the Climb Vertigo questline. Before that, Derek gave them for his landmarks questline at rank 5.
 
 They are useful for spotting far-away objects and do not take up a major movement gear slot.
