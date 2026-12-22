@@ -10,6 +10,7 @@ import { HubDialog, HubDialogBody, HubDialogContent, HubDialogHeader } from '@/c
 import { Notice } from '@/components/ui/notice';
 import { images } from '@/lib/assets';
 import {
+  clipStill,
   endingChoices,
   endingLabels,
   fetchTechs,
@@ -22,7 +23,7 @@ import {
   youtubeEmbedUrl,
 } from '@/lib/pages/techlist';
 import type { Ending, EndingChoice, MovementEntry, TechFilter } from '@/lib/pages/techlist';
-import { useInView, useProgressiveList } from '@/lib/use-progressive-list';
+import { useInView } from '@/lib/use-progressive-list';
 
 type Tab = 'overview' | 'tutorial';
 type Tip = { text: string; x: number; y: number; arrow: number };
@@ -32,21 +33,35 @@ const skeletons = Array.from({ length: 18 });
 
 function Preview({ name, url }: { name: string; url: string }) {
   const kind = previewKind(url);
+  const still = clipStill(url);
+  const [loaded, setLoaded] = useState(false);
   if (kind === 'none') return null;
 
   return (
     <div className="tech-preview">
-      {kind === 'video' ? <video src={url} autoPlay muted loop playsInline /> : <img src={url} alt={`${name} preview`} />}
+      {still ? <img src={still} alt="" /> : !loaded ? <Skeleton className="card-media-skeleton" /> : null}
+      {kind === 'video'
+        ? <video src={url} autoPlay muted loop playsInline onLoadedData={() => setLoaded(true)} onError={() => setLoaded(true)} />
+        : <img src={url} alt={`${name} preview`} onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} />}
     </div>
   );
 }
 
-function CardPreview({ entry }: { entry: MovementEntry }) {
-  const kind = previewKind(entry.videoUrl);
+// The GIFs are up to 25 MB each, so a card shows a still and plays its GIF only
+// while pointed at. Videos, and GIFs without a still, load once on screen.
+function CardPreview({ url, playing }: { url: string; playing: boolean }) {
+  const kind = previewKind(url);
+  const stillRef = useRef<HTMLImageElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [wrapRef, inView] = useInView<HTMLSpanElement>();
+  const [still, setStill] = useState(clipStill(url));
   const [loaded, setLoaded] = useState(false);
-  const active = kind === 'image' || inView || loaded;
+  const active = still ? playing : inView || loaded;
+
+  // The still may have failed before React was listening.
+  useEffect(() => {
+    if (stillRef.current?.complete && !stillRef.current.naturalWidth) setStill('');
+  }, []);
 
   useEffect(() => {
     if (kind !== 'video' || !videoRef.current) return;
@@ -61,13 +76,55 @@ function CardPreview({ entry }: { entry: MovementEntry }) {
   if (kind === 'none') return null;
 
   return (
-    <span className={`tech-card__preview${loaded ? ' is-loaded' : ''}`} ref={wrapRef}>
-      {!loaded ? <Skeleton className="card-media-skeleton" /> : null}
-      {kind === 'video' && active ? (
-        <video ref={videoRef} src={entry.videoUrl} muted loop playsInline preload={inView ? 'metadata' : 'none'} onLoadedData={() => setLoaded(true)} onError={() => setLoaded(true)} />
+    <span className={`tech-card__preview${still || loaded ? ' is-loaded' : ''}`} ref={wrapRef}>
+      {!still && !loaded ? <Skeleton className="card-media-skeleton" /> : null}
+      {still ? <img src={still} alt="" loading="lazy" ref={stillRef} onError={() => setStill('')} /> : null}
+      {active && kind === 'video' ? (
+        <video ref={videoRef} src={url} muted loop playsInline preload="metadata" onLoadedData={() => setLoaded(true)} onError={() => setLoaded(true)} />
       ) : null}
-      {kind === 'image' ? <img src={entry.videoUrl} alt="" loading="lazy" onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} /> : null}
+      {active && kind === 'image' ? <img src={url} alt="" onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} /> : null}
     </span>
+  );
+}
+
+function TechCard({ entry, title, onOpen }: { entry: MovementEntry; title: string; onOpen: () => void }) {
+  const [playing, setPlaying] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  // A short wait, so moving across the list does not start every GIF.
+  const play = () => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setPlaying(true), 150);
+  };
+  const stop = () => {
+    window.clearTimeout(timer.current);
+    setPlaying(false);
+  };
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  return (
+    <Button
+      className="tech-card"
+      type="button"
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') play();
+      }}
+      onPointerLeave={stop}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(':focus-visible')) play();
+      }}
+      onBlur={stop}
+      onClick={() => {
+        stop();
+        onOpen();
+      }}
+    >
+      <CardPreview url={entry.videoUrl} playing={playing} key={entry.videoUrl} />
+      <span className="tech-card__body">
+        <strong>{title}</strong>
+      </span>
+    </Button>
   );
 }
 
@@ -307,17 +364,18 @@ function TechModal({ entry, entries, onClose, onPick }: { entry: MovementEntry; 
   );
 }
 
-export default function TechList() {
-  const [entries, setEntries] = useState<MovementEntry[]>([]);
+export default function TechList({ initial }: { initial: MovementEntry[] | null }) {
+  const [entries, setEntries] = useState<MovementEntry[]>(initial ?? []);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<TechFilter>('all');
   const [selected, setSelected] = useState<MovementEntry | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initial);
   const [error, setError] = useState('');
   const results = useMemo(() => searchTechs(entries, query, filter), [entries, filter, query]);
-  const shown = useProgressiveList(results, `${query.trim().toLowerCase()}-${filter}-${entries.length}`);
 
+  // The page comes with the list. This only runs when the server had none.
   useEffect(() => {
+    if (initial) return;
     let alive = true;
 
     fetchTechs()
@@ -334,7 +392,7 @@ export default function TechList() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [initial]);
 
   return (
     <div className="tech-page">
@@ -355,23 +413,15 @@ export default function TechList() {
 
       {error ? <Notice tone="error">{error}</Notice> : null}
 
-      <section className="tech-results" aria-live="polite" aria-busy={loading || shown.revealing}>
+      <section className="tech-results" aria-live="polite" aria-busy={loading}>
         {loading ? <ScreenReaderLoading>Loading movement entries...</ScreenReaderLoading> : null}
-        {shown.revealing ? <ScreenReaderLoading>Loading more movement entries...</ScreenReaderLoading> : null}
         {loading ? skeletons.map((_, index) => <CardSkeleton className="tech-card" key={index} />) : null}
         {!loading && !entries.length && !error ? <Notice>No movement entries found.</Notice> : null}
         {!loading && entries.length > 0 && !results.length ? <Notice>No entries matched your search.</Notice> : null}
 
-        {!loading ? shown.visibleItems.map(({entry, matchedAlias}) => (
-          <Button className="tech-card" type="button" key={entry.name} onClick={() => setSelected(entry)}>
-            <CardPreview entry={entry} />
-            <span className="tech-card__body">
-              <strong>{matchedAlias || entry.name}{matchedAlias ? '*' : ''}</strong>
-            </span>
-          </Button>
-        )) : null}
-        {!loading && shown.revealing ? skeletons.slice(0, 6).map((_, index) => <CardSkeleton className="tech-card" key={`more-${index}`} />) : null}
-        {!loading && shown.hasMore ? <div className="skeleton-sentinel" ref={shown.sentinelRef} aria-hidden="true" /> : null}
+        {results.map(({ entry, matchedAlias }) => (
+          <TechCard entry={entry} title={matchedAlias ? `${matchedAlias}*` : entry.name} key={entry.name} onOpen={() => setSelected(entry)} />
+        ))}
       </section>
 
       {selected ? <TechModal entry={selected} entries={entries} key={selected.name} onClose={() => setSelected(null)} onPick={setSelected} /> : null}

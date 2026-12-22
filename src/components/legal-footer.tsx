@@ -68,8 +68,9 @@ export default function LegalFooter() {
   return (
     <>
       <footer className="legal-footer">
-        <span>Parkour Reborn Hub by <a href="https://discord.com/users/1020704620722528256" target="_blank" rel="noopener noreferrer">ElkkuT</a></span>
-        <nav aria-label="Legal links">
+        <span>Parkour Reborn Hub</span>
+        <nav aria-label="Footer links">
+          <Link href="/credits">Credits</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy</Link>
           <button type="button" ref={settingsRef} onClick={() => setSettings(true)}>Analytics settings</button>

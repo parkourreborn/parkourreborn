@@ -7,10 +7,10 @@ import { LocateFixed, Minus, Plus, Settings2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogPortal, DialogTitle } from '@/components/ui/dialog';
 import { mapDistance, metersPerStud } from '@/lib/guessr-score';
-import type { MapPoint } from '@/lib/guessr';
+import type { GuessrMap, MapPoint } from '@/lib/guessr';
 
 type MapViewerProps = {
-  image: string;
+  map: GuessrMap;
   open: boolean;
   onClose: () => void;
 };
@@ -331,7 +331,7 @@ export function MapCanvas({
   );
 }
 
-export default function MapViewer({ image, open, onClose }: MapViewerProps) {
+export default function MapViewer({ map, open, onClose }: MapViewerProps) {
   const mapRef = useRef<MapCanvasHandle>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(1);
@@ -339,9 +339,8 @@ export default function MapViewer({ image, open, onClose }: MapViewerProps) {
   const [measuring, setMeasuring] = useState(false);
   const [points, setPoints] = useState<MapPoint[]>([]);
   const [cursor, setCursor] = useState<MapPoint | null>(null);
-  const [mapSize, setMapSize] = useState({ width: 0, height: 0 });
   const [ready, setReady] = useState(false);
-  const total = points.reduce((sum, point, index) => index ? sum + mapDistance(points[index - 1], point, mapSize.width, mapSize.height) : sum, 0);
+  const total = points.reduce((sum, point, index) => index ? sum + mapDistance(points[index - 1], point, map.width, map.height, map.metersPerPixel) : sum, 0);
 
   const toggleMeasure = () => {
     setMeasuring((current) => !current);
@@ -407,10 +406,7 @@ export default function MapViewer({ image, open, onClose }: MapViewerProps) {
                 y: Math.min(1, Math.max(0, current.y + (event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0))),
               });
             }}>
-              <MapCanvas ref={mapRef} image={image} value={cursor} valueLabel="Measure cursor" points={measuring ? points : undefined} disabled={!measuring} inputLabel="Parkour Reborn measure map. Drag to pan and tap to add a point." onChange={measuring ? addPoint : undefined} onRemove={measuring ? removePoint : undefined} onZoomChange={setZoom} onLoad={(width, height) => {
-                setMapSize({ width, height });
-                setReady(true);
-              }} onError={() => setReady(false)} />
+              <MapCanvas ref={mapRef} image={map.url} width={map.width} height={map.height} value={cursor} valueLabel="Measure cursor" points={measuring ? points : undefined} disabled={!measuring} inputLabel="Parkour Reborn measure map. Drag to pan and tap to add a point." onChange={measuring ? addPoint : undefined} onRemove={measuring ? removePoint : undefined} onZoomChange={setZoom} onLoad={() => setReady(true)} onError={() => setReady(false)} />
             </div>
             {optionsOpen && (
               <aside id="map-options" className="map-options" aria-label="Map options">

@@ -15,6 +15,7 @@ const pages = [
   '/map',
   '/search',
   '/contributions',
+  '/credits',
   '/terms',
   '/privacy',
 ];

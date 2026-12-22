@@ -44,6 +44,7 @@ export async function POST(request: NextRequest) {
       mapVersionId: map.id,
       mapWidth: map.width,
       mapHeight: map.height,
+      metersPerPixel: map.metersPerPixel,
       roundCount,
       rounds: rounds.map((round) => round.id),
       currentRound: 0,

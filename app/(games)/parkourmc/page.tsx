@@ -5,7 +5,7 @@ import { images } from '@/lib/assets';
 
 export const metadata: Metadata = {
   title: 'Parkour MC',
-  description: 'Join the Parkour Reborn Minecraft server.',
+  description: 'Get the Parkour Reborn mod and map for Minecraft.',
   alternates: { canonical: '/parkourmc' },
 };
 

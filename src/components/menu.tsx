@@ -27,6 +27,9 @@ const nothingFocused = () => {
   return !active || active === document.body || active === document.documentElement;
 };
 
+// With many pages the tiles get smaller, so the whole site stays in view.
+const dense = menuSections.reduce((sum, section) => sum + section.items.length, 0) > 16;
+
 export default function Menu() {
   const [open, setOpen] = useState(false);
   // Tiles and their images are only rendered once the menu has been opened.
@@ -147,7 +150,7 @@ export default function Menu() {
         }}
       >
         {open || seen ? (
-          <div className="pause-menu__inner">
+          <div className={`pause-menu__inner${dense ? ' is-dense' : ''}`}>
             <div className="pause-menu__head">
               <Link href="/" className="pause-menu__brand" aria-current={pathname === '/' ? 'page' : undefined} onClick={() => setOpen(false)}>
                 <Image src={images.logo.main} alt="" width={34} height={34} />

@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
-import ComingSoon from '@/components/coming-soon';
+import Contributions from '@/components/community/contributions';
 import HubPage from '@/components/hub-page';
 import { images } from '@/lib/assets';
 
 export const metadata: Metadata = {
   title: 'Contributions',
-  description: 'Parkour Reborn Hub contributions.',
+  description: 'Send techs, GIFs, files, links and Guessr spots to Parkour Reborn Hub.',
   alternates: { canonical: '/contributions' },
 };
 
 export default function Page() {
   return (
     <HubPage title="Contributions" image={images.backgrounds.community.contributions}>
-      <ComingSoon />
+      <Contributions />
     </HubPage>
   );
 }

@@ -3,6 +3,7 @@ import 'server-only';
 import { FieldPath, FieldValue } from 'firebase-admin/firestore';
 import type { DocumentData, QueryDocumentSnapshot } from 'firebase-admin/firestore';
 import { getAdminAuth, getAdminDb } from '@/lib/server/firebase-admin';
+import { deleteSubmissionsOf } from '@/lib/server/submissions';
 
 const gone = 'Deleted account';
 const size = 250;
@@ -35,6 +36,8 @@ export async function finishAccountDeletion(uid: string, discordId: string) {
 
   await changeRows('trialStats', 'discordId', discordId, () => null);
   await db.recursiveDelete(db.collection('saves').doc(discordId));
+  await deleteSubmissionsOf(uid);
+  await changeRows('submissions', 'reviewedBy', uid, () => ({ reviewedBy: gone }));
   await changeRows('discordLogins', 'uid', uid, () => null);
   await changeRows('adminLoginSessions', 'uid', uid, () => null);
   await changeRows('rateLimits', 'uid', uid, () => null);
@@ -49,7 +52,7 @@ export async function finishAccountDeletion(uid: string, discordId: string) {
   }
 
   // gifs: the admin dashboard records who added each GIF in createdBy.
-  const content = ['movement', 'timetrials', 'links', 'files', 'gifs', 'announcements', 'guessrImages', 'admins'];
+  const content = ['movement', 'timetrials', 'links', 'files', 'gifs', 'announcements', 'guessrImages', 'guessrMaps', 'admins'];
   for (const collection of content) {
     await changeRows(collection, 'createdBy', uid, () => ({
       createdBy: gone,

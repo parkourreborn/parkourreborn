@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <HubPage title="Time Trial Hub" image={images.backgrounds.tools.timetrialhub} link={{ href: 'https://wasans.tully.sh', label: 'Official Scoring Website' }}>
+    <HubPage title="Time Trial Hub" image={images.backgrounds.tools.timetrialhub} link={{ href: 'https://wasans.tully.sh', label: 'Official Scoring Website', image: images.backgrounds.community.credits }}>
       <TimeTrialHub />
     </HubPage>
   );

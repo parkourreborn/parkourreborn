@@ -22,19 +22,19 @@ export const images = {
       incrementalparkour: '/backgrounds/games/incrementalparkour.webp',
       bagopensimulator: '/backgrounds/games/bagopensimulator.webp',
       parkourmc: '/backgrounds/games/parkourmc.webp',
+      parkourmcMod: '/backgrounds/games/parkourmc-mod.webp',
     },
     community: {
-      bg: '/backgrounds/community/bg.webp',
       map: '/backgrounds/community/map.webp',
       contributions: '/backgrounds/community/contributions.webp',
       search: '/backgrounds/community/search.webp',
+      credits: '/backgrounds/community/credits.webp',
+      interactivemap: '/backgrounds/community/interactivemap.webp',
     },
     links: {
       discord: '/backgrounds/links/discord.webp',
       gamepage: '/backgrounds/links/gamepage.webp',
-      roblox: '/backgrounds/links/roblox.webp',
       wiki: '/backgrounds/links/wiki.webp',
-      youtube: '/backgrounds/links/youtube.webp',
     },
   },
   elements: {
