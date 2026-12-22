@@ -209,7 +209,7 @@ function RaceCard({ race }: { race: WeeklyRace }) {
   return (
     <a className="search-card" href={weeklyRacesUrl} target="_blank" rel="noopener noreferrer">
       <span className="search-card__preview is-loaded">
-        {race.image && !broken ? <Image src={race.image} alt="" fill sizes="(max-width: 720px) 100vw, 400px" onError={() => setBroken(true)} /> : null}
+        {race.image && !broken ? <Image src={race.image} alt="" fill unoptimized onError={() => setBroken(true)} /> : null}
       </span>
       <span className="search-card__body">
         <small>{[race.district, race.difficulty].filter(Boolean).join(' · ')}</small>
