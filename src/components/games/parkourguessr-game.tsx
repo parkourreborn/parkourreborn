@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/page-link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Clock, Expand, Flag, Minus, Plus, RotateCcw, Shrink, TriangleAlert, Trophy } from 'lucide-react';
 import { MapCanvas } from '@/components/community/mapview';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/page-link';
 import type { ReactNode } from 'react';
 import ImageCard from '@/components/image-card';
 import { Button } from '@/components/ui/button';

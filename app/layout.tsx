@@ -86,8 +86,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <TooltipProvider>
             <Menu />
-            {/* The analytics notice renders here so it follows the menu button in the tab order. */}
-            <div id="consent-root" />
             <Announcements />
             {children}
           </TooltipProvider>

@@ -15,12 +15,12 @@ const toolbar = process.env.VERCEL_ENV === 'preview';
 //   it loads on some mobile browsers.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://apis.google.com https://va.vercel-scripts.com${toolbar ? ' https://vercel.live' : ''}${dev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://apis.google.com${toolbar ? ' https://vercel.live' : ''}${dev ? " 'unsafe-eval'" : ''}`,
   `style-src 'self' 'unsafe-inline'${toolbar ? ' https://vercel.live' : ''}`,
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
   `font-src 'self' data:${toolbar ? ' https://vercel.live https://assets.vercel.com' : ''}`,
-  `connect-src 'self' blob: data: https://*.googleapis.com https://*.r2.cloudflarestorage.com https://va.vercel-scripts.com${toolbar ? ' https://vercel.live wss://ws-us3.pusher.com' : ''}${dev ? ' ws:' : ''}`,
+  `connect-src 'self' blob: data: https://*.googleapis.com https://*.r2.cloudflarestorage.com${toolbar ? ' https://vercel.live wss://ws-us3.pusher.com' : ''}${dev ? ' ws:' : ''}`,
   `frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://*.firebaseapp.com${toolbar ? ' https://vercel.live' : ''}`,
   "worker-src 'self' blob:",
   "object-src 'none'",
