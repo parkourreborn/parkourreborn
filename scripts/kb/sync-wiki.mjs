@@ -87,9 +87,9 @@ function decode(text) {
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
-// Rewards name their unit only with an icon, before (credits) or after the number.
+// Rewards name their unit only with an icon, before (credits, tokens) or after the number.
 const iconUnits = (html) => html
-  .replace(/<img[^>]*\/Credit\.png[^>]*>((?:\s*<[^>]+>)*\s*)([\d,]+)/g, '$1$2 credits')
+  .replace(/<img[^>]*\/(Credit|Token_Icon_1)\.png[^>]*>((?:\s*<[^>]+>)*\s*)([\d,]+)/g, (_, name, tags, amount) => `${tags}${amount} ${name === 'Credit' ? 'credits' : 'tokens'}`)
   .replace(/<img[^>]*\/(XP|Credit|Token|Rank[ _]Star)(?:_Icon_1)?\.png[^>]*>/g, (_, name) => ` ${{ XP: 'XP', Credit: 'credits', Token: 'tokens' }[name] ?? 'rank stars'} `);
 
 function htmlToText(html) {

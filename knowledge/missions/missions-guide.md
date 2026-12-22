@@ -142,7 +142,7 @@ Quests are a form of mission initiated by talking to an NPC. A questline can con
 | Connor | Julian mentioned meeting someone in Dirwik, and left you coordinates to his workshop. | Find and talk to Connor | |
 | Connor | | | |
 | Connor | Give Connor the two Springhook parts that you found. | Give Connor the parts | |
-| Connor | | Pay 9,000 credits or tokens 240 | Springhook |
+| Connor | | Pay 9,000 credits or 240 tokens | Springhook |
 
 ### First Springhook Upgrade
 
