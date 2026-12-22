@@ -16,6 +16,9 @@ aliases:
   - coil trimp
   - trimp
   - wavedash
+  - mag wavedash
+  - dropdash
+  - mag fall cancel
 tags:
   - mechanics
   - physics
@@ -76,8 +79,6 @@ With mostly flat speed and little up speed, a powerslide keeps you low and fast 
 
 **Grapple Wavedash** — Grapple → Wall Run → Wall Bounce → Coyote Time, ending with a Slide Jump. As Wavedash, using the grapple to bring more speed into the wallrun.
 
-**Mag Wavedash** — Wall Run → Mag Launch → Mag Bounce → Wall Bounce → Coyote Time, ending with a Slide Jump. A mag launch (75 or more) off the wallrun, then a mag bounce (40 up, speed aimed at the next wall), then the bounce. The launch and the bounce are on different Mag Rail paths in Beta 1.0; with the Bounce Rail, bounce off the wallrun instead of launching.
-
 **Pogo** — Wall Run → Coyote Time, ending with a Jump. End the wallrun near the ground with a jump-out (26 up, wallrun speed horizontally, Falling). Either the jump-out happens on the frame you would touch the floor (landing-frame rule, one frame), or the wallrun has already put you on the floor and you jump out within the 0.1 s before it ends (this works at any frame rate). Either way you are grounded while rising at 26 and jump (up to 42), or use another ending.
 
 **Kogo** — Wall Kick → Coyote Time, ending with a Powerslide. Wall kick on the exact frame you would land. The kick keeps your state (Falling), so the game grounds you and then applies the kick (28 up plus the facing push): coyote time off the floor. It is a one-frame window (16.7 ms at 60 FPS, 6.9 ms at 144 FPS), which is why it is easier at low FPS.
@@ -94,17 +95,17 @@ With mostly flat speed and little up speed, a powerslide keeps you low and fast 
 
 ### Mag Rail family
 
-Bouncing needs the Bounce Rail, and launching off a wallrun or pulling to a drone needs the Launch Rail (the base Mag Rail also launches). Only one can be equipped, so a tech that uses both a mag launch or mag pull and a mag bounce cannot be done the original way in Beta 1.0. With the Bounce Rail, bounce off the wall you are wallrunning on in place of the launch.
+Bouncing needs the Bounce Rail, and launching off a wallrun or pulling to a drone needs the Launch Rail (the base Mag Rail also launches). Only one can be equipped, so no tech can use both.
 
 **Mag Pogo (Mogo) / Speedvault** — Mag Bounce → Coyote Time → (Powerslide → Jump). A mag bounce next to a ledge sets at least 40 up and aims your speed where you look. The state is unchanged (Falling), so you rise past the ledge and catch coyote time. The bank is roughly sqrt(flat² + up²), so this is a reliable way to bank 40 or more of upward speed.
-
-**Dropdash (Speedvault)** — Mag Bounce → Wall Run → Mag Launch → Mag Bounce → Powerslide. Aim a mag bounce into a wall for a fast wallrun (the entry keeps your full speed along the wall), mag launch off it (75 or more), mag bounce again near the ground or a ledge to aim everything forward (plus 40 up), then powerslide to bank it. The launch and the bounces are on different Mag Rail paths in Beta 1.0; with the Bounce Rail, bounce off the wallrun instead of launching.
 
 **Crossdash** — Mag Bounce → Wall Run. Mag bounce aimed at a wall at an angle: the bounce turns your speed along your look, and the wallrun entry keeps all of it along the wall.
 
 **Mag Kick** — Mag Bounce → Wall Kick. Mag bounce, then kick off the wall behind you (augment keeps the speed and turns it toward your facing direction; up becomes 28).
 
-**Mag Fall Cancel** — Mag Pull → Mag Bounce. Mag pull toward a swing point (75 or more), then mag bounce near it: up speed is set to at least 40, cancelling the fall. In Beta 1.0 the pull is on the Launch Rail and the bounce on the Bounce Rail, but the Bounce Rail does the same alone: it bounces off a drone within 32 studs and refills your charges.
+### Mag Wavedash, Dropdash and Mag Fall Cancel (no longer possible)
+
+You can't do these anymore since Beta 1.0. Mag Wavedash and Dropdash used a mag launch and a mag bounce together, and Mag Fall Cancel a mag pull and a mag bounce. Those moves are now on different Mag Rail paths and only one can be equipped, so these techs are no longer on the tech list. The closest things with the Bounce Rail: Mag Boing for a bounce off a wall into coyote time, Crossdash for speed along a wall, and bouncing off a drone within 32 studs to stop a fall.
 
 ### Grappler family
 

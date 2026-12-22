@@ -310,7 +310,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Speed:** the larger of your flat speed and 75 / 80 / 86.25 (Launch Rail I / II / III).
 - **State after:** Falling
 - **Vertical after:** varies
-- **Leads into:** Coyote Time, Wall Run. A Mag Bounce near the point (Mag Fall Cancel) needs the other Mag Rail path; the Bounce Rail alone can bounce off the drone instead.
+- **Leads into:** Coyote Time, Wall Run. Mag Bounce is on the other Mag Rail path, so the two cannot be combined.
 - **Rules:** C18
 
 ## Mantle
