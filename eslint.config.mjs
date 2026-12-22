@@ -23,7 +23,9 @@ const eslintConfig = defineConfig([
     },
   },
   globalIgnores([
+    '.claude/**',
     '.next/**',
+    'docs/**',
     'out/**',
     'build/**',
     'public/**',

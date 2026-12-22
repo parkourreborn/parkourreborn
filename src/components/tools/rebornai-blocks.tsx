@@ -105,7 +105,7 @@ function RecordBlock({ block }: { block: Extract<AssistantBlock, { type: 'world_
           <strong>{block.time}</strong>
           <small>{block.player}</small>
         </div>
-        {block.wasansScore ? <span className="ai-wr__score">{block.wasansScore}<small>Wasans</small></span> : null}
+        {block.wasansScore ? <span className="ai-wr__score">{block.wasansScore}<small>Overall score</small></span> : null}
       </div>
 
       {block.videoUrl ? <div className="ai-media"><Media url={block.videoUrl} title={`${block.trial} world record`} /></div> : null}

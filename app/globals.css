@@ -23,7 +23,6 @@
   --danger-text: oklch(0.765 0.14 20.8);
   --danger-soft: oklch(0.85 0.08 20);
   --on-danger: oklch(0.15 0.04 20);
-  --danger-surface: oklch(0.155 0.03 12);
   --amber: oklch(var(--amber-lch));
   --amber-dim: oklch(0.72 0.09 58);
   --success: oklch(0.83 0.14 157);
@@ -82,7 +81,6 @@
   --dur-fast: 140ms;
   --dur: 200ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
 
   /* Scanlines and vignette for hero images, feature cards and modal banners */
   --scanlines:
@@ -109,14 +107,11 @@
   --hub-border-strong: var(--line-soft);
   --hub-game-line: var(--line);
   --hub-game-line-strong: var(--line-strong);
-  --hub-game-rail: var(--focus);
   --hub-highlight: rgba(255, 255, 255, 0.035);
   --hub-skeleton: rgba(72, 78, 86, 0.42);
   --hub-skeleton-shine: rgba(145, 153, 162, 0.18);
   --hub-scrollbar: rgba(130, 152, 170, 0.35);
   --hub-scrollbar-hover: rgba(130, 152, 170, 0.55);
-  --hub-scrim: rgba(0, 0, 0, 0.46);
-  --hub-scrim-strong: oklch(var(--void-lch) / 0.86);
   --hub-icon: oklch(0.923 0.014 241 / 0.88);
   --hub-icon-strong: oklch(0.97 0.007 233.6);
   --hub-panel-bg: oklch(0.158 0.016 261.3 / 0.82);
@@ -130,9 +125,7 @@
   --hub-field-soft-bg: oklch(var(--void-lch) / 0.38);
   --hub-media-bg: oklch(var(--void-lch) / 0.5);
   --hub-accent-bg: var(--tint-1);
-  --hub-accent-bg-soft: var(--tint-1);
   --hub-accent-bg-muted: var(--tint-2);
-  --hub-accent-bg-strong: var(--tint-2);
   --hub-accent-bg-hot: var(--tint-3);
   --hub-accent-line: var(--line);
   --hub-accent-line-soft: var(--line-dim);
@@ -143,7 +136,6 @@
   --hub-shadow-panel: var(--shadow-1);
   --hub-shadow-popover: var(--shadow-2);
   --hub-shadow-modal: var(--shadow-3);
-  --hub-modal-bg: oklch(0.153 0.015 257.6 / 0.98);
   --hub-bar-bg: var(--surface-accent);
   --hub-danger: var(--danger-text);
   --hub-danger-line: oklch(var(--danger-lch) / 0.28);
@@ -151,17 +143,14 @@
 
   /* in-game HUD language: hairline rails, // labels, one loud primary */
   --hud-panel-bg: var(--surface-1);
-  --hud-panel-line: var(--line-dim);
   --hud-panel-line-hot: var(--line-strong);
   --hud-rail: var(--line);
   --hud-hairline: var(--line-hair);
-  --hud-hairline-soft: oklch(var(--mist-lch) / 0.22);
   --hud-field-bg: var(--hub-field-bg);
   --hud-tile-bg: var(--hub-field-soft-bg);
   --hud-tile-line: var(--line-dim);
   --hud-hover-bg: var(--tint-3);
   --hud-active-bg: var(--tint-2);
-  --hud-nav-bg: var(--tint-3);
   --hud-dim: var(--text-dim);
   --hud-dim-soft: var(--text-dim);
   --hud-glyph: oklch(0.671 0.028 242.9);
@@ -169,7 +158,6 @@
   --hud-row: oklch(0.867 0.019 243);
   --hud-value: oklch(0.946 0.011 243.7);
   --hud-on-accent: var(--on-cyan);
-  --hud-danger-text: oklch(var(--danger-lch) / 0.75);
 }
 
 * {

@@ -165,7 +165,7 @@ function isHandling(value: unknown): value is RouteHandling {
 }
 
 function deepFrom(message: string) {
-  return /(why|how (?:does|do|did|is|are) (?:S+ ){0,5}work|physics|mechanic(?:s|ally)|technical(?:ly)?|in depth|in detail|detailed|under the hood|fps|frame ?rates?|velocity|formula|math)/i.test(message);
+  return /(why|how (?:does|do|did|is|are) (?:\S+ ){0,5}work|physics|mechanic(?:s|ally)|technical(?:ly)?|in depth|in detail|detailed|under the hood|fps|frame ?rates?|velocity|formula|math)/i.test(message);
 }
 
 function styleFrom(value: number | undefined, message: string): AnswerStyle {
