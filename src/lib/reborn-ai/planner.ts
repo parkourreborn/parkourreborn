@@ -26,6 +26,7 @@ export type ToolName =
   | 'explain_sequence'
   | 'search_community'
   | 'get_time_trials'
+  | 'get_weekly_races'
   | 'get_world_records'
   | 'get_wr_history'
   | 'get_trial_leaderboard'
@@ -51,6 +52,8 @@ export function plainConversation(message: string) {
   return /^(?:hi|hey|hello|yo|sup|thanks|thank you|thx|ty|lol|lmao|nice|cool|ok|okay|bye|gn|gm)[!?.\s]*$/i.test(message.trim());
 }
 
+const weekly = /\bweekl(?:y|ies)\b|\braces?\b.*\bthis week\b|\bthis week'?s?\b.*\braces?\b|\bqualif(?:y|ying)\b/;
+
 // Keyword routing. It is the whole router when Jev is unavailable and a
 // floor under it when Jev is there: a route found here is never dropped.
 export function ruleRoutes(message: string, entities: Entities): { routes: RouteName[]; handling: RouteHandling } {
@@ -60,6 +63,7 @@ export function ruleRoutes(message: string, entities: Entities): { routes: Route
   const routes = new Set<RouteName>();
   if (/\b(world records?|wrs?|record holders?|fastest (?:run|time|ever)|holds? the record)\b/.test(text)) routes.add('records');
   if (/\b(time ?trials?|tts?|bronze|silver|gold|platinum|plat|medals?|trial route)\b/.test(text) && !/\b(leaderboard|lb)\b/.test(text)) routes.add('trials');
+  if (weekly.test(text)) routes.add('trials');
   if (/\b(leaderboards?|lb|top \d+|top players?|rankings?|ranked|placing|place on|position on|number one|#1|best players?|who'?s (?:first|best|top))\b/.test(text)) routes.add('leaderboards');
   // "who is the best parkour reborn player": the only player ranking is the
   // Wasans time-trial leaderboard.
@@ -134,7 +138,12 @@ export function planTools({ routes, entities, message, query, maxKnowledge, sequ
       }
     }
 
-    if (route === 'trials') add(route, 'get_time_trials', { query, limit: 4 });
+    if (route === 'trials') {
+      if (has(weekly, message)) add(route, 'get_weekly_races');
+      // The whole list only when the question is about the trials themselves.
+      if (has(/\b(how many|all|every|list|which|new|removed|current|active)\b/, message) && !entities.trials.length && !has(weekly, message)) add(route, 'get_time_trials', { limit: 25 });
+      else if (entities.trials.length || !has(weekly, message)) add(route, 'get_time_trials', { query, limit: 4 });
+    }
 
     if (route === 'leaderboards') {
       if (entities.combo || has(/\bcombos?\b/, message)) {

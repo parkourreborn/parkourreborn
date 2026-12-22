@@ -1,19 +1,22 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import Image from 'next/image';
 import { VideoOff } from 'lucide-react';
-import { ScreenReaderLoading, Skeleton } from '@/components/skeleton';
+import { CardSkeleton, ScreenReaderLoading, Skeleton } from '@/components/skeleton';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { HubDialog, HubDialogBody, HubDialogContent, HubDialogHeader } from '@/components/ui/hub-dialog';
 import { Notice } from '@/components/ui/notice';
 import { images } from '@/lib/assets';
-import { fetchTimeTrials, fetchWorldRecords, trialKey, wrVideoURL } from '@/lib/pages/timetrials';
-import type { TimeTrial, WorldRecord } from '@/lib/pages/timetrials';
+import { fetchProfileTimes, fetchTimeTrials, fetchWeeklyRaces, fetchWorldRecords, trialKey, weeklyRacesUrl, wrVideoURL } from '@/lib/pages/timetrials';
+import type { TimeTrial, WeeklyRace, WorldRecord } from '@/lib/pages/timetrials';
 import { youtubeEmbedUrl } from '@/lib/pages/techlist';
 import { cleanTimeInput, formatTime, parseTime } from '@/lib/pages/time';
-import { calculateWasansScore, formatWasansScore } from '@/lib/pages/wasans';
+import { averageScore, formatWasansScore, isWasansTrial, wasansBronze, wasansScore } from '@/lib/wasans-data';
 
+type Tab = 'trials' | 'weekly';
 type VideoMode = 'plat1' | 'plat2' | 'wr';
 type Pbs = Record<string, string>;
 
@@ -25,19 +28,16 @@ const medals = [
   [images.elements.timetrials.platinum, 'Plat', 'platinumTime'],
 ] as const;
 
+// null = Wasans doesn't score this trial yet.
 function rowScore(trial: TimeTrial, wr: WorldRecord | undefined, value: string) {
-  const playerTime = parseTime(value);
-  const bronzeTime = parseTime(trial.bronzeTime);
-  const platinumTime = parseTime(trial.platinumTime);
-  if (playerTime === null || playerTime === 0 || bronzeTime === null || platinumTime === null || !wr) return 0;
-  if (playerTime >= bronzeTime) return 0;
-  return calculateWasansScore({ playerTime, bronzeTime, platinumTime, worldRecordTime: wr.time }) ?? 0;
+  if (!wr || !isWasansTrial(trial.name)) return null;
+  return wasansScore(trial.name, parseTime(value) ?? 0, wr.time) ?? 0;
 }
 
 function invalidTime(trial: TimeTrial, value: string) {
   if (!value) return false;
   const playerTime = parseTime(value);
-  const bronzeTime = parseTime(trial.bronzeTime);
+  const bronzeTime = isWasansTrial(trial.name) ? wasansBronze[trial.name] : parseTime(trial.bronzeTime);
   if (playerTime === null) return true;
   if (playerTime === 0 || bronzeTime === null) return false;
   return playerTime > bronzeTime;
@@ -45,7 +45,7 @@ function invalidTime(trial: TimeTrial, value: string) {
 
 const isTimeCell = (target: EventTarget | null) => target instanceof HTMLElement && Boolean(target.closest('.tt-time'));
 
-const rowSkeletons = Array.from({ length: 24 });
+const rowSkeletons = Array.from({ length: 23 });
 
 function EmbedVideo({ url }: { url: string }) {
   if (!url) return <Notice className="tt-empty" icon={VideoOff}>No video yet</Notice>;
@@ -146,9 +146,114 @@ function TrialRowsSkeleton() {
   );
 }
 
-export default function TimeTrialHub() {
+function ProfileImport({ onTimes, onUndo }: { onTimes: (times: Record<string, number>) => void; onUndo: () => void }) {
+  const [name, setName] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [filled, setFilled] = useState('');
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (busy || !name.trim()) return;
+    setBusy(true);
+    setError('');
+    setFilled('');
+
+    try {
+      const profile = await fetchProfileTimes(name.trim());
+      if (Object.keys(profile.times).length) {
+        onTimes(profile.times);
+        setFilled(profile.name);
+      } else setError(`${profile.name} has no times on Wasans yet.`);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Wasans is unavailable right now.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <form className="tt-import" onSubmit={submit}>
+        <label className="xp-field">
+          <span>Wasans name</span>
+          <input value={name} maxLength={64} autoComplete="off" spellCheck={false} onChange={(event) => setName(event.target.value)} />
+        </label>
+        <Button className="account-btn account-btn--go" type="submit" disabled={busy || !name.trim()}>
+          {busy ? 'Loading...' : 'Fill in times'}
+        </Button>
+      </form>
+      <div className="tt-import__result" aria-live="polite">
+        {error ? <Notice tone="error">{error}</Notice> : null}
+        {filled ? (
+          <Notice tone="info">
+            Filled in the times of {filled}.{' '}
+            <button className="tt-undo" type="button" onClick={() => {
+              onUndo();
+              setFilled('');
+            }}>Undo</button>
+          </Notice>
+        ) : null}
+      </div>
+    </>
+  );
+}
+
+function RaceCard({ race }: { race: WeeklyRace }) {
+  const [broken, setBroken] = useState(false);
+  const facts = [
+    race.qualify ? `Qualify in ${formatTime(race.qualify)}` : '',
+    race.reward ? `${race.reward} tokens` : '',
+  ].filter(Boolean).join(' · ');
+
+  return (
+    <a className="search-card" href={weeklyRacesUrl} target="_blank" rel="noopener noreferrer">
+      <span className="search-card__preview is-loaded">
+        {race.image && !broken ? <Image src={race.image} alt="" fill sizes="(max-width: 720px) 100vw, 400px" onError={() => setBroken(true)} /> : null}
+      </span>
+      <span className="search-card__body">
+        <small>{[race.district, race.difficulty].filter(Boolean).join(' · ')}</small>
+        <strong>{race.title}</strong>
+        {facts ? <span>{facts}</span> : null}
+      </span>
+    </a>
+  );
+}
+
+function WeeklyRaces() {
+  const [races, setRaces] = useState<WeeklyRace[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    fetchWeeklyRaces()
+      .then(setRaces)
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (!loading && !races.length) {
+    return (
+      <Notice tone={error ? 'error' : 'empty'}>
+        {error ? 'Weekly races are unavailable right now.' : 'No weekly races are listed right now.'}{' '}
+        <a className="tt-undo" href={weeklyRacesUrl} target="_blank" rel="noopener noreferrer">Check the wiki</a>
+      </Notice>
+    );
+  }
+
+  return (
+    <section className="search-results" aria-busy={loading}>
+      {loading ? <ScreenReaderLoading>Loading weekly races...</ScreenReaderLoading> : null}
+      {loading ? [0, 1, 2].map((index) => <CardSkeleton className="search-card" media key={index} />) : null}
+      {races.map((race) => <RaceCard race={race} key={race.title} />)}
+    </section>
+  );
+}
+
+function TrialTimes() {
   const [trials, setTrials] = useState<TimeTrial[]>([]);
   const [records, setRecords] = useState<Record<string, WorldRecord>>({});
+  const [counted, setCounted] = useState(0);
   const [pbs, setPbs] = useState<Pbs>({});
   const [selected, setSelected] = useState<TimeTrial | null>(null);
   const [trialsLoading, setTrialsLoading] = useState(true);
@@ -157,6 +262,7 @@ export default function TimeTrialHub() {
   const [recordsError, setRecordsError] = useState('');
   const [loaded, setLoaded] = useState(false);
   const rowPress = useRef<string | null>(null);
+  const beforeImport = useRef<Pbs>({});
 
   useEffect(() => {
     try {
@@ -170,11 +276,14 @@ export default function TimeTrialHub() {
   useEffect(() => {
     fetchTimeTrials()
       .then(setTrials)
-      .catch(() => setTrialsError('Firebase trials are unavailable right now.'))
+      .catch(() => setTrialsError('Time trials are unavailable right now.'))
       .finally(() => setTrialsLoading(false));
 
     fetchWorldRecords()
-      .then(setRecords)
+      .then((loaded) => {
+        setRecords(loaded.records);
+        setCounted(loaded.counted);
+      })
       .catch(() => setRecordsError('World records are unavailable right now.'))
       .finally(() => setRecordsLoading(false));
   }, []);
@@ -185,18 +294,23 @@ export default function TimeTrialHub() {
   }, [loaded, pbs]);
 
   const scores = useMemo(() => trials.map((trial) => rowScore(trial, records[trialKey(trial.name)], pbs[trial.name] ?? '')), [pbs, records, trials]);
-  const averageScore = trials.length ? scores.reduce((total, score) => total + score, 0) / trials.length : 0;
+  const average = averageScore(scores, counted);
 
   const setPb = (name: string, value: string) => setPbs((current) => ({...current, [name]: value}));
+  const fillPbs = (times: Record<string, number>) => {
+    beforeImport.current = pbs;
+    setPbs(Object.fromEntries(Object.entries(times).map(([name, time]) => [name, formatTime(time)])));
+  };
   const cleanPb = (name: string) => setPbs((current) => ({...current, [name]: cleanTimeInput(current[name] ?? '')}));
 
   return (
-    <div className="tt-page">
+    <>
       <section className="tt-summary">
         <Card className="xp-result xp-result--big tt-average">
           <span>Average Wasans score</span>
-          {recordsLoading ? <Skeleton className="tt-average-skeleton" /> : <strong>{formatWasansScore(averageScore)}</strong>}
+          {recordsLoading ? <Skeleton className="tt-average-skeleton" /> : <strong>{formatWasansScore(average)}</strong>}
         </Card>
+        <ProfileImport onTimes={fillPbs} onUndo={() => setPbs(beforeImport.current)} />
       </section>
 
       {recordsError ? <Notice tone="info">{recordsError}</Notice> : null}
@@ -241,7 +355,7 @@ export default function TimeTrialHub() {
                 }}
                 onClick={openRow}
               >
-                <span data-label="District">{trial.district}</span>
+                <span data-label="District">{trial.district}{trial.removed ? ' · Removed' : ''}</span>
                 <strong data-label="Trial">{trial.name}</strong>
                 <label className="tt-time" data-label="Your Time" onClick={(event) => event.stopPropagation()}>
                   <input
@@ -262,6 +376,30 @@ export default function TimeTrialHub() {
       </section>
 
       {selected ? <TrialModal trial={selected} wr={records[trialKey(selected.name)]} onClose={() => setSelected(null)} /> : null}
+    </>
+  );
+}
+
+const tabs: [Tab, string][] = [['trials', 'Time Trials'], ['weekly', 'Weekly Races']];
+
+export default function TimeTrialHub() {
+  const [tab, setTab] = useState<Tab>('trials');
+
+  return (
+    <div className="tt-page">
+      <div className="tech-filters" role="tablist" aria-label="Time Trial Hub">
+        {tabs.map(([id, label]) => (
+          <Button className={tab === id ? 'is-on' : ''} type="button" role="tab" id={`tt-tab-${id}`} aria-controls={`tt-panel-${id}`} aria-selected={tab === id} key={id} onClick={() => setTab(id)}>
+            {label}
+          </Button>
+        ))}
+      </div>
+      <div role="tabpanel" id="tt-panel-trials" aria-labelledby="tt-tab-trials" hidden={tab !== 'trials'}>
+        <div className="tt-page"><TrialTimes /></div>
+      </div>
+      <div role="tabpanel" id="tt-panel-weekly" aria-labelledby="tt-tab-weekly" hidden={tab !== 'weekly'}>
+        {tab === 'weekly' ? <WeeklyRaces /> : null}
+      </div>
     </div>
   );
 }

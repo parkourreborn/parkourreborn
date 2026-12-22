@@ -11,6 +11,22 @@ export type TimeTrial = {
   difficulty: string;
   district: string;
   sorting: number;
+  // Gone from the game, but Wasans still counts it for now.
+  removed: boolean;
+};
+
+export type WeeklyRace = {
+  title: string;
+  district: string;
+  difficulty: string;
+  qualify: number | null;
+  reward: number | null;
+  image: string;
+};
+
+export type ProfileTimes = {
+  name: string;
+  times: Record<string, number>;
 };
 
 export type WorldRecord = {
@@ -31,7 +47,10 @@ type WrItem = {
 
 type WrResponse = {
   data?: WrItem[];
+  counted?: number;
 };
+
+export const weeklyRacesUrl = 'https://parkourreborn.wiki/wiki/Races#Weekly_Races';
 
 export const trialKey = (name: string) => name.trim().toLowerCase();
 
@@ -48,7 +67,22 @@ export async function fetchTimeTrials(): Promise<TimeTrial[]> {
   return Array.isArray(data) ? data : [];
 }
 
-export async function fetchWorldRecords(): Promise<Record<string, WorldRecord>> {
+export async function fetchWeeklyRaces(): Promise<WeeklyRace[]> {
+  const response = await fetch('/api/timetrials/weekly');
+  if (!response.ok) throw new Error('Weekly races API failed');
+
+  const data = await response.json() as WeeklyRace[];
+  return Array.isArray(data) ? data : [];
+}
+
+export async function fetchProfileTimes(name: string): Promise<ProfileTimes> {
+  const response = await fetch(`/api/timetrials/player?name=${encodeURIComponent(name)}`);
+  const data = await response.json().catch(() => ({})) as ProfileTimes & { error?: string };
+  if (!response.ok) throw new Error(data.error || 'Wasans is unavailable right now.');
+  return data;
+}
+
+export async function fetchWorldRecords(): Promise<{ records: Record<string, WorldRecord>; counted: number }> {
   const response = await fetch('/api/wrs');
   if (!response.ok) throw new Error('WR API failed');
 
@@ -67,5 +101,5 @@ export async function fetchWorldRecords(): Promise<Record<string, WorldRecord>> 
     };
   }
 
-  return records;
+  return { records, counted: data.counted ?? Object.keys(records).length };
 }

@@ -126,6 +126,7 @@ function sourceFor(tool: ToolName | 'guide_full' | 'recipes' | 'moves') {
   if (tool === 'get_player' || tool === 'get_player_analytics') return 'Wasans player profiles';
   if (tool === 'get_trial_stats' || tool === 'get_site_stats' || tool === 'get_recent_runs' || tool === 'get_wasans_announcements') return 'Wasans statistics';
   if (tool === 'wasans_score' || tool === 'time_for_score' || tool === 'tier_for_score' || tool === 'time_gaps' || tool === 'xp_progress') return 'Calculators';
+  if (tool === 'get_weekly_races') return 'This week\'s races';
   if (tool === 'get_time_trials') return 'Parkour Reborn time trials';
   if (tool === 'search_techs') return 'Parkour Reborn movement list';
   if (tool === 'explain_sequence') return 'Parkour Reborn movement sequence';

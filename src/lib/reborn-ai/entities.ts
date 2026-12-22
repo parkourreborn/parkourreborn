@@ -1,7 +1,7 @@
 // Pulls the things a question is about out of its text: trials, districts,
 // combo categories, players, and numbers like times, scores and levels.
 
-import { comboCategories, wasansTrials } from '@/lib/wasans-data';
+import { wasansTrials } from '@/lib/wasans-data';
 import type { ComboCategory, WasansTrial } from '@/lib/wasans-data';
 
 export type Entities = {
@@ -55,10 +55,19 @@ export function findDistricts(text: string) {
   });
 }
 
+// "wall bounce combo" is about a technique, not the Bounce board.
+const comboWords: [ComboCategory, RegExp][] = [
+  ['gearless', /\bgearless\b/],
+  ['yank', /\byank\b/],
+  ['swing', /\bswing\b/],
+  ['bounce', /(?<!\bwall[ -]?|\bmag[ -]?)\bbounce\b/],
+  ['mag', /\b(?:mag|launch)\b/],
+];
+
 export function findCombo(text: string): ComboCategory | null {
   const value = lower(text);
   if (!/\bcombos?\b/.test(value)) return null;
-  return comboCategories.find((category) => new RegExp(`\\b${category}\\b`).test(value)) ?? null;
+  return comboWords.find(([, words]) => words.test(value))?.[0] ?? null;
 }
 
 // "my pb", "what rank am i", "how good am i"

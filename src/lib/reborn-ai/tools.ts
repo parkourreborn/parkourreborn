@@ -3,7 +3,7 @@ import 'server-only';
 import { z } from 'zod';
 import { parseStep, searchTechs } from '@/lib/pages/techlist';
 import { formatTime } from '@/lib/pages/time';
-import { wrVideoURL } from '@/lib/pages/timetrials';
+import { weeklyRacesUrl, wrVideoURL } from '@/lib/pages/timetrials';
 import { scoreForTime, tierInfo, timeGaps, timeNeededForScore, xpProgress } from '@/lib/reborn-ai/calculators';
 import { focusVersions, matchRecipes } from '@/lib/reborn-ai/kb-search';
 import type { KbMove, KbRecipe } from '@/lib/reborn-ai/kb-search';
@@ -13,12 +13,13 @@ import type { MoveFact } from '@/lib/reborn-ai/movement-model';
 import type { ToolName } from '@/lib/reborn-ai/planner';
 import { recipeBlock } from '@/lib/reborn-ai/recipes';
 import type { AssistantBlock } from '@/lib/reborn-ai/types';
+import { loadWeeklyRaces } from '@/lib/server/races';
 import { loadCommunityResources, loadTechs, loadTimeTrials } from '@/lib/server/reborn-ai-data';
 import { findPlayer, playerByDiscord, wasans } from '@/lib/server/wasans';
 import type { WasansRecord } from '@/lib/server/wasans';
 import { cleanPathPart } from '@/lib/url';
-import { comboCategories, isWasansTrial, tierForScore, wasansBronze, wasansPlatinum, wasansTrials } from '@/lib/wasans-data';
-import type { WasansTrial } from '@/lib/wasans-data';
+import { comboCategories, comboLabels, isWasansTrial, tierForScore, wasansBronze, wasansPlatinum, wasansScore } from '@/lib/wasans-data';
+import type { ComboCategory, WasansTrial } from '@/lib/wasans-data';
 
 export type Viewer = { discordId: string; name: string } | null;
 
@@ -34,6 +35,7 @@ const schemas = {
   search_techs: z.object({ query: term, kind: z.enum(['tech', 'concept', 'basic']).optional(), exact: z.boolean().optional(), limit: count }),
   explain_sequence: z.object({ steps: z.array(term).min(2).max(12) }),
   get_time_trials: z.object({ query: term.optional(), district: term.optional(), limit: count }),
+  get_weekly_races: z.object({}),
   get_world_records: z.object({ trial: trialName.optional(), query: term.optional(), limit: count, summary: z.boolean().optional() }),
   get_wr_history: z.object({ trial: trialName }),
   get_trial_leaderboard: z.object({ trial: trialName, limit: bigCount, player: playerName.optional() }),
@@ -92,7 +94,8 @@ const playerUrl = (uuid: string) => `https://wasans.tully.sh/players/${encodeURI
 const trialPlaces = new Map(knowledge.trials.map((trial) => [key(trial.name), trial]));
 
 // Our Firestore medal times and Wasans' own constants should agree, or the AI
-// would quote one set of numbers and Wasans would score with another.
+// quotes one set of numbers and Wasans scores with another. Turbine's platinum
+// is known to differ until Wasans follows the game's change.
 let medalDriftChecked = false;
 function checkMedalDrift(trials: { name: string; bronzeTime: string; platinumTime: string }[]) {
   if (medalDriftChecked) return;
@@ -269,12 +272,13 @@ export function createToolkit(viewer: Viewer = null) {
       .filter(({ trial }) => (args.district ? score(trial.district, args.district) > 0 : true))
       .sort((a, b) => b.hit - a.hit)
       .map(({ trial }) => trial)
-      .slice(0, args.limit ?? 6);
+      .slice(0, args.query || args.district ? args.limit ?? 6 : undefined);
     const mentioned = args.query ? found.filter((trial) => key(args.query as string).includes(key(trial.name))) : [];
     if (mentioned.length) found = mentioned;
 
     const results = found.map((trial) => ({
       name: trial.name,
+      ...(trial.removed ? { note: 'no longer in the game; Wasans still counts it for a few days' } : {}),
       district: trial.district,
       difficulty: trial.difficulty,
       location: trialPlaces.get(key(trial.name))?.location ?? '',
@@ -285,6 +289,15 @@ export function createToolkit(viewer: Viewer = null) {
       videoUrl: trial.videoURL,
       videoUrl2: trial.videoURL2,
     }));
+    // Asked for the list, not one trial: names and medals, no wall of cards.
+    if (!args.query && !args.district) {
+      const active = results.filter((trial) => !trial.note);
+      return {
+        activeTrials: active.length,
+        trials: active.map(({ name, district, difficulty, platinum }) => ({ name, district, difficulty, platinum })),
+        removedFromTheGame: results.filter((trial) => trial.note).map((trial) => trial.name),
+      };
+    }
     suggest(results.map((trial) => ({
       type: 'time_trial',
       name: trial.name,
@@ -298,6 +311,24 @@ export function createToolkit(viewer: Viewer = null) {
       videoUrl: trial.videoUrl,
     })));
     return results;
+  }
+
+  async function runWeekly() {
+    const { data, checkedAt } = await loadWeeklyRaces();
+    seen('get_weekly_races', checkedAt);
+    suggest([{ type: 'link', title: 'Weekly Races', url: weeklyRacesUrl }]);
+    return {
+      races: data.map((race) => ({
+        name: race.title,
+        district: race.district || null,
+        difficulty: race.difficulty || null,
+        qualifyingTime: race.qualify ? time3(race.qualify) : null,
+        rewardTokens: race.reward,
+      })),
+      note: data.length
+        ? 'These change every week. Finishing under the qualifying time gives the reward; placing high on the leaderboard gives more at the end of the week.'
+        : 'No weekly races are listed right now. Players can see them in their missions.',
+    };
   }
 
   function recordView(record: WasansRecord) {
@@ -381,9 +412,12 @@ export function createToolkit(viewer: Viewer = null) {
     const who = args.player ? await resolvePlayer(args.player) : null;
     const { data, total, checkedAt } = await wasans.trialLeaderboard(args.trial, args.limit ?? 10, who?.ok ? who.uuid : undefined);
     seen('get_trial_leaderboard', checkedAt);
-    const top = data.results.map((row) => ({ rank: row.rank, player: row.player_name, time: time3(row.time), wasansScore: score3(row.score), setOn: day(row.date) }));
+    // The API's own score field here is a plain (record / time) cubed, not the
+    // trial score its site shows.
+    const trialScore = (time: number) => (data.wr ? score3(wasansScore(args.trial, time, data.wr.time)) : null);
+    const top = data.results.map((row) => ({ rank: row.rank, player: row.player_name, time: time3(row.time), wasansScore: trialScore(row.time), setOn: day(row.date) }));
     const mine = who?.ok && data.player
-      ? { player: who.name, rank: data.player.rank, time: time3(data.player.time), wasansScore: score3(data.player.score), outOf: total ?? null }
+      ? { player: who.name, rank: data.player.rank, time: time3(data.player.time), wasansScore: trialScore(data.player.time), outOf: total ?? null }
       : null;
     suggest([{
       type: 'leaderboard',
@@ -440,7 +474,7 @@ export function createToolkit(viewer: Viewer = null) {
       const { data, total, checkedAt } = await wasans.comboLeaderboard(category, limit);
       seen('get_combo_leaderboard', checkedAt);
       return {
-        category,
+        category: comboLabels[category],
         players: total ?? null,
         top: data.results
           .filter((row) => typeof row.combo_count === 'number')
@@ -449,7 +483,7 @@ export function createToolkit(viewer: Viewer = null) {
     }));
     suggest(boards.map((board) => ({
       type: 'leaderboard',
-      title: `${board.category.charAt(0).toUpperCase()}${board.category.slice(1)} combo leaderboard`,
+      title: `${board.category} combo leaderboard`,
       subtitle: board.players ? `${board.players} players` : undefined,
       rows: board.top.slice(0, 10).map((row) => ({ rank: row.rank, name: row.player, value: row.combo })),
       url: 'https://wasans.tully.sh/combos',
@@ -460,7 +494,7 @@ export function createToolkit(viewer: Viewer = null) {
   async function runPlayer(args: z.infer<typeof schemas.get_player>) {
     const who = await resolvePlayer(args.player);
     if (!who.ok) return { found: false, note: who.note };
-    const { data, checkedAt } = await wasans.player(who.uuid);
+    const [{ data, checkedAt }, trials] = await Promise.all([wasans.player(who.uuid), getTrials().catch(() => [])]);
     seen('get_player', checkedAt);
     const player = data.player;
     if (!player) return { found: false, note: `${who.name} has no Wasans profile data.` };
@@ -489,9 +523,9 @@ export function createToolkit(viewer: Viewer = null) {
       joined: day(player.date_joined),
       worldRecords: pbs.filter((pb) => pb.rank === 1).map((pb) => pb.trial),
       trialsWithATime: pbs.length,
-      trialsWithoutATime: wasansTrials.filter((trial) => !pbs.some((pb) => pb.trial === trial)),
+      trialsWithoutATime: trials.filter((trial) => !trial.removed && !pbs.some((pb) => pb.trial === trial.name)).map((trial) => trial.name),
       personalBests: pbs,
-      comboBests: (player.combo_pbs ?? []).map((pb) => ({ category: pb.category, combo: pb.combo_count?.toLocaleString('en-US'), rank: pb.rank ?? null })),
+      comboBests: (player.combo_pbs ?? []).map((pb) => ({ category: comboLabels[pb.category as ComboCategory] ?? pb.category, combo: pb.combo_count?.toLocaleString('en-US'), rank: pb.rank ?? null })),
       recentRuns: (player.recent_submissions ?? []).slice(0, 5).map((run) => ({ trial: run.trial_name, time: time3(run.time), on: day(run.date), state: run.state })),
       profileUrl: playerUrl(player.uuid),
     };
@@ -582,15 +616,17 @@ export function createToolkit(viewer: Viewer = null) {
     return data.map((item) => ({ text: item.body, by: item.created_by_name ?? null, on: day(item.created_at), link: item.link_url ?? null }));
   }
 
+  const noRecord = (trial: WasansTrial) => `Wasans has no world record for ${trial} right now, so it can't be scored. New trials only start counting 7 days after they are added, and removed ones stop counting after 7 days.`;
+
   async function runScore(args: z.infer<typeof schemas.wasans_score>) {
     const record = await recordFor(args.trial, 'wasans_score');
-    if (!record) return { note: `No world record is known for ${args.trial}, so a Wasans score cannot be worked out.` };
+    if (!record) return { note: noRecord(args.trial) };
     return scoreForTime(args.trial, args.time, record.time);
   }
 
   async function runTimeForScore(args: z.infer<typeof schemas.time_for_score>) {
     const record = await recordFor(args.trial, 'time_for_score');
-    if (!record) return { note: `No world record is known for ${args.trial}.` };
+    if (!record) return { note: noRecord(args.trial) };
     return timeNeededForScore(args.trial, args.score, record.time);
   }
 
@@ -639,6 +675,7 @@ export function createToolkit(viewer: Viewer = null) {
       case 'search_techs': return runTechs(schemas.search_techs.parse(args));
       case 'explain_sequence': return runSequence(schemas.explain_sequence.parse(args));
       case 'get_time_trials': return runTrials(schemas.get_time_trials.parse(args));
+      case 'get_weekly_races': return runWeekly();
       case 'get_world_records': return runRecords(schemas.get_world_records.parse(args));
       case 'get_wr_history': return runWrHistory(schemas.get_wr_history.parse(args));
       case 'get_trial_leaderboard': return runTrialLeaderboard(schemas.get_trial_leaderboard.parse(args));

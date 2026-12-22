@@ -6,8 +6,9 @@ import type { Ending, MovementEntry, MovementKind } from '@/lib/pages/techlist';
 import type { TimeTrial, WorldRecord } from '@/lib/pages/timetrials';
 import { getAdminDb } from '@/lib/server/firebase-admin';
 import { swrCache } from '@/lib/server/swr';
-import { worldRecordsRaw } from '@/lib/server/wasans';
+import { wasans, worldRecordsRaw } from '@/lib/server/wasans';
 import { cleanUrl } from '@/lib/url';
+import { isWasansTrial, newTrials, removedTrials, wasansTrials } from '@/lib/wasans-data';
 
 type Loaded<T> = { data: T; checkedAt: string };
 
@@ -32,7 +33,6 @@ type TrialData = {
   difficulty?: string;
   district?: string;
   sorting?: string | number;
-  active?: unknown;
 };
 
 type GifData = { link?: string; redirect?: string; active?: unknown };
@@ -47,7 +47,7 @@ export type WrItem = {
   player_score?: number;
 };
 
-export type WrResponse = { data?: WrItem[] };
+export type WrResponse = { data?: WrItem[]; counted?: number };
 
 // Firestore lists change rarely: serve them from memory for 5 minutes, and
 // keep serving the last good copy (while refreshing) for up to a day.
@@ -97,24 +97,53 @@ export function loadTechs() {
   });
 }
 
-export function loadTimeTrials() {
-  return cached('trials', async () => {
-    const docs = await activeDocs<TrialData>('timetrials');
-    return docs
-      .map<TimeTrial>((doc) => ({
-        name: doc.id,
-        bronzeTime: text(doc.data.bronzeTime),
-        silverTime: text(doc.data.silverTime),
-        goldTime: text(doc.data.goldTime),
-        platinumTime: text(doc.data.platinumTime),
-        videoURL: cleanUrl(doc.data.videoURL),
-        videoURL2: cleanUrl(doc.data.videoURL2),
-        difficulty: text(doc.data.difficulty) || 'Unknown',
-        district: text(doc.data.district) || 'Unknown',
-        sorting: Number.isFinite(Number(doc.data.sorting)) ? Number(doc.data.sorting) : 9999,
-      }))
-      .sort((a, b) => a.sorting - b.sorting || a.name.localeCompare(b.name));
-  });
+type TrialRow = { name: string; removed: boolean };
+
+// Wasans says which trials the game has now. A removed trial stays on the list
+// for as long as Wasans still counts it, which is while it still has a record.
+function loadTrialList() {
+  return cached<TrialRow[]>('trial-list', async () => {
+    const [list, records] = await Promise.all([wasans.trials(), wasans.worldRecords()]);
+    if (!list.data.length) throw new Error('wasans returned no trials');
+    const counted = new Set(records.data.map((record) => record.trial_name));
+    return list.data
+      .map((trial) => ({ name: text(trial.name), removed: trial.status === 'removed' }))
+      .filter((trial) => trial.name && (!trial.removed || counted.has(trial.name)));
+  })
+    .then(({ data }) => data)
+    .catch(() => wasansTrials.filter((name) => !removedTrials.includes(name)).map((name) => ({ name, removed: false })));
+}
+
+function cleanTrial({ name, removed }: TrialRow, saved?: TrialData): TimeTrial {
+  const fresh = isWasansTrial(name) ? newTrials[name] : undefined;
+  const sorting = Number(saved?.sorting ?? fresh?.sorting ?? NaN);
+  return {
+    name,
+    bronzeTime: text(saved?.bronzeTime) || text(fresh?.bronze),
+    silverTime: text(saved?.silverTime) || text(fresh?.silver),
+    goldTime: text(saved?.goldTime) || text(fresh?.gold),
+    platinumTime: text(saved?.platinumTime) || text(fresh?.platinum),
+    videoURL: cleanUrl(saved?.videoURL),
+    videoURL2: cleanUrl(saved?.videoURL2),
+    difficulty: text(saved?.difficulty) || fresh?.difficulty || 'Unknown',
+    district: text(saved?.district) || fresh?.district || 'Unknown',
+    sorting: Number.isFinite(sorting) ? sorting : 9999,
+    removed,
+  };
+}
+
+export async function loadTimeTrials(): Promise<Loaded<TimeTrial[]>> {
+  const [saved, list] = await Promise.all([
+    cached('trials', async () => {
+      const snapshot = await getAdminDb().collection('timetrials').get();
+      return new Map(snapshot.docs.map((doc) => [doc.id, doc.data() as TrialData]));
+    }),
+    loadTrialList(),
+  ]);
+  const data = list
+    .map((row) => cleanTrial(row, saved.data.get(row.name)))
+    .sort((a, b) => Number(a.removed) - Number(b.removed) || a.sorting - b.sorting || a.name.localeCompare(b.name));
+  return { data, checkedAt: saved.checkedAt };
 }
 
 async function activeDocs<T>(name: string) {
