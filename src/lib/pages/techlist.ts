@@ -161,10 +161,18 @@ export function previewKind(url: string): PreviewKind {
   return 'none';
 }
 
-// Clips on the wiki have a small still of their first frame in public/stills.
+// GIFs on the wiki have a still of their first frame in public/stills and a
+// video copy, about 30 times smaller, in public/clips.
+const wikiGif = (url: string) => url.match(/^https:\/\/static\.wikitide\.net\/parkourrebornwiki\/.+\/([^/]+)\.gif$/i)?.[1];
+
 export function clipStill(url: string) {
-  const name = url.match(/^https:\/\/static\.wikitide\.net\/parkourrebornwiki\/.+\/([^/]+)\.gif$/i)?.[1];
+  const name = wikiGif(url);
   return name ? `/stills/${name}.webp` : '';
+}
+
+export function clipVideo(url: string) {
+  const name = wikiGif(url);
+  return name ? `/clips/${name}.mp4` : '';
 }
 
 export function youtubeEmbedUrl(url: string) {

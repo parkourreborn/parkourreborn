@@ -5,8 +5,9 @@ import RichText from '@/components/tools/rebornai-text';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { images } from '@/lib/assets';
 import { craftingSlots } from '@/lib/pages/crafting';
-import { endings, kindLabels, parseStep, previewKind, youtubeEmbedUrl } from '@/lib/pages/techlist';
+import { endings, kindLabels, parseStep, youtubeEmbedUrl } from '@/lib/pages/techlist';
 import type { AssistantBlock, RecipeSlot } from '@/lib/reborn-ai/types';
+import { useClip } from '@/lib/use-clip';
 
 type BlockProps = {
   block: AssistantBlock;
@@ -20,10 +21,11 @@ const medals = [
 ] as const;
 
 function Media({ url, title }: { url: string; title?: string }) {
+  const { src, kind, copy, playGif } = useClip(url);
   const embed = youtubeEmbedUrl(url);
   if (embed) return <iframe src={embed} title={title || 'Video'} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />;
 
-  const kind = previewKind(url);
+  if (copy) return <video src={src} aria-label={title} autoPlay muted loop playsInline onError={playGif} />;
   if (kind === 'image') return <img src={url} alt={title || ''} loading="lazy" />;
   return <video src={url} controls playsInline preload="metadata" />;
 }

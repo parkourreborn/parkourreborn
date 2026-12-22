@@ -51,6 +51,6 @@ export const images = {
     },
   },
   memes: {
-    elonstreamsreborn: '/memes/elonstreamsreborn.gif',
+    elonstreamsreborn: 'https://assets.parkourreborn.com/gifs/ElonStreamsReborn.gif',
   },
 } as const;

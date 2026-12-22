@@ -18,11 +18,11 @@ import {
   findStepEntry,
   kindLabels,
   parseStep,
-  previewKind,
   searchTechs,
   youtubeEmbedUrl,
 } from '@/lib/pages/techlist';
 import type { Ending, EndingChoice, MovementEntry, TechFilter } from '@/lib/pages/techlist';
+import { useClip } from '@/lib/use-clip';
 import { useInView } from '@/lib/use-progressive-list';
 
 type Tab = 'overview' | 'tutorial';
@@ -32,7 +32,7 @@ const filters: TechFilter[] = ['all', 'tech', 'concept', 'basic'];
 const skeletons = Array.from({ length: 18 });
 
 function Preview({ name, url }: { name: string; url: string }) {
-  const kind = previewKind(url);
+  const { src, kind, copy, playGif } = useClip(url);
   const still = clipStill(url);
   const [loaded, setLoaded] = useState(false);
   if (kind === 'none') return null;
@@ -41,16 +41,16 @@ function Preview({ name, url }: { name: string; url: string }) {
     <div className="tech-preview">
       {still ? <img src={still} alt="" /> : !loaded ? <Skeleton className="card-media-skeleton" /> : null}
       {kind === 'video'
-        ? <video src={url} autoPlay muted loop playsInline onLoadedData={() => setLoaded(true)} onError={() => setLoaded(true)} />
-        : <img src={url} alt={`${name} preview`} onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} />}
+        ? <video src={src} aria-label={`${name} preview`} autoPlay muted loop playsInline onLoadedData={() => setLoaded(true)} onError={() => copy ? playGif() : setLoaded(true)} />
+        : <img src={src} alt={`${name} preview`} onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} />}
     </div>
   );
 }
 
-// The GIFs are up to 25 MB each, so a card shows a still and plays its GIF only
-// while pointed at. Videos, and GIFs without a still, load once on screen.
+// A card with a still plays its clip only while pointed at. Others load once on
+// screen.
 function CardPreview({ url, playing }: { url: string; playing: boolean }) {
-  const kind = previewKind(url);
+  const { src, kind, copy, playGif } = useClip(url);
   const stillRef = useRef<HTMLImageElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [wrapRef, inView] = useInView<HTMLSpanElement>();
@@ -80,9 +80,9 @@ function CardPreview({ url, playing }: { url: string; playing: boolean }) {
       {!still && !loaded ? <Skeleton className="card-media-skeleton" /> : null}
       {still ? <img src={still} alt="" loading="lazy" ref={stillRef} onError={() => setStill('')} /> : null}
       {active && kind === 'video' ? (
-        <video ref={videoRef} src={url} muted loop playsInline preload="metadata" onLoadedData={() => setLoaded(true)} onError={() => setLoaded(true)} />
+        <video ref={videoRef} src={src} muted loop playsInline preload="auto" onLoadedData={() => setLoaded(true)} onError={() => copy ? playGif() : setLoaded(true)} />
       ) : null}
-      {active && kind === 'image' ? <img src={url} alt="" onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} /> : null}
+      {active && kind === 'image' ? <img src={src} alt="" onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} /> : null}
     </span>
   );
 }
@@ -91,7 +91,7 @@ function TechCard({ entry, title, onOpen }: { entry: MovementEntry; title: strin
   const [playing, setPlaying] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
-  // A short wait, so moving across the list does not start every GIF.
+  // A short wait, so moving across the list does not start every clip.
   const play = () => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setPlaying(true), 150);
