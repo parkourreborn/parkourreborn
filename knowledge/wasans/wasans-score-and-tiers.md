@@ -81,5 +81,6 @@ Runs are never deleted by any of this; only whether they count changes.
 
 ## Tools for your score
 
+* The Time Trial Hub on this website fills in your times by Wasans name and works out your score. It leaves removed trials out right away, so for up to 7 days after a removal it can differ a little from the score on Wasans.
 * The Calculator on the Wasans website lets you type what-if times ("what would 2% off my PB be worth?", "what if I got platinum on a trial I haven't run?") and put two players side by side, trial by trial.
 * Your profile shows your score over time, your rank over time and your best rank.

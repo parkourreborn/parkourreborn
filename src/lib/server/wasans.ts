@@ -47,7 +47,10 @@ export type WasansRecord = {
 
 export type WasansRun = WasansRecord & { uuid?: string; state?: string; video_status?: string };
 
-export type WasansLeaderRow = {
+// Public Discord picture, on every leaderboard row.
+export type WasansFace = { discord_id?: string | null; discord_avatar?: string | null };
+
+export type WasansLeaderRow = WasansFace & {
   player_uuid: string;
   player_name: string;
   time: number;
@@ -109,11 +112,11 @@ export const wasans = {
   trialLeaderboard: (trial: WasansTrial, limit: number, player?: string) => cached<{ wr?: { time: number }; results: WasansLeaderRow[]; player?: WasansLeaderRow | null }>(
     `leaderboards/trials/${trialPath(trial)}?page=1&limit=${Math.min(200, Math.max(1, limit))}${player ? `&player=${encodeURIComponent(player)}` : ''}`,
   ),
-  overall: (limit: number) => cached<{ player_uuid: string; player_name: string; overall_score: number }[]>(
+  overall: (limit: number) => cached<(WasansFace & { player_uuid: string; player_name: string; overall_score: number })[]>(
     `leaderboards/overall?page=1&limit=${Math.min(200, Math.max(1, limit))}`,
   ),
   comboCategories: () => cached<{ slug: string; label: string; status: string }[]>('combo-categories', 300),
-  comboLeaderboard: (category: ComboCategory, limit: number) => cached<{ results: { player_uuid: string; player_name: string; combo_count: number; date?: number; rank?: number }[] }>(
+  comboLeaderboard: (category: ComboCategory, limit: number) => cached<{ results: (WasansFace & { player_uuid: string; player_name: string; combo_count: number; date?: number; rank?: number })[] }>(
     `leaderboards/combos/${category}?page=1&limit=${Math.min(500, Math.max(1, limit))}`,
   ),
   player: (uuid: string) => cached<{ player: WasansPlayer | null }>(

@@ -278,7 +278,7 @@ export function createToolkit(viewer: Viewer = null) {
 
     const results = found.map((trial) => ({
       name: trial.name,
-      ...(trial.removed ? { note: 'no longer in the game; Wasans still counts it for a few days' } : {}),
+      ...(trial.removed ? { note: 'no longer in the game and left out of the score on the Time Trial Hub; Wasans itself keeps counting a removed trial for 7 days' } : {}),
       district: trial.district,
       difficulty: trial.difficulty,
       location: trialPlaces.get(key(trial.name))?.location ?? '',

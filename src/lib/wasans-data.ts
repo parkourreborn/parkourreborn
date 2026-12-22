@@ -31,12 +31,13 @@ export const wasansBronze: Record<WasansTrial, number> = {
   Umbrel: 35, Depot: 50, Flame: 30, Ironsing: 29, Monoxide: 27, 'Rust Belt': 35, Wisp: 22,
 };
 
-// The game's own medal times for trials that have no Firestore doc yet. A doc
+// The game's own medal times for trials that have no Firestore doc. A doc
 // always wins, so a trial can be dropped from here once it has one.
 export const newTrials: Partial<Record<WasansTrial, { district: string; difficulty: string; bronze: number; silver: number; gold: number; platinum: number; sorting: number }>> = {
   Cardinal: { district: 'Dirwik', difficulty: 'Advanced', bronze: 250, silver: 70, gold: 30, platinum: 20, sorting: 6.5 },
   'Concrete Canyon': { district: 'Fragment', difficulty: 'Extreme', bronze: 90, silver: 60, gold: 45, platinum: 32.5, sorting: 13.5 },
   Turbine: { district: 'Fragment', difficulty: 'Advanced', bronze: 32, silver: 28.5, gold: 24, platinum: 18.5, sorting: 17.5 },
+  Needle: { district: 'Fragment', difficulty: 'Tough', bronze: 30, silver: 20, gold: 16, platinum: 13, sorting: 16.5 },
 };
 
 export const comboCategories = ['gearless', 'yank', 'swing', 'mag', 'bounce'] as const;

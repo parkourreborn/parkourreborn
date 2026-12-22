@@ -10,13 +10,13 @@ import { Card } from '@/components/ui/card';
 import { HubDialog, HubDialogBody, HubDialogContent, HubDialogHeader } from '@/components/ui/hub-dialog';
 import { Notice } from '@/components/ui/notice';
 import { images } from '@/lib/assets';
-import { fetchProfileTimes, fetchTimeTrials, fetchWeeklyRaces, fetchWorldRecords, trialKey, weeklyRacesUrl, wrVideoURL } from '@/lib/pages/timetrials';
-import type { TimeTrial, WeeklyRace, WorldRecord } from '@/lib/pages/timetrials';
+import { fetchLeaderboard, fetchProfileTimes, fetchTimeTrials, fetchWeeklyRaces, fetchWorldRecords, playerUrl, trialKey, weeklyRacesUrl, wrVideoURL } from '@/lib/pages/timetrials';
+import type { Leaderboard, LeaderboardRow, TimeTrial, WeeklyRace, WorldRecord } from '@/lib/pages/timetrials';
 import { youtubeEmbedUrl } from '@/lib/pages/techlist';
 import { cleanTimeInput, formatTime, parseTime } from '@/lib/pages/time';
-import { averageScore, formatWasansScore, isWasansTrial, wasansBronze, wasansScore } from '@/lib/wasans-data';
+import { averageScore, comboCategories, comboLabels, formatWasansScore, isWasansTrial, wasansBronze, wasansScore } from '@/lib/wasans-data';
 
-type Tab = 'trials' | 'weekly';
+type Tab = 'trials' | 'weekly' | 'leaderboard';
 type VideoMode = 'plat1' | 'plat2' | 'wr';
 type Pbs = Record<string, string>;
 
@@ -28,9 +28,9 @@ const medals = [
   [images.elements.timetrials.platinum, 'Plat', 'platinumTime'],
 ] as const;
 
-// null = Wasans doesn't score this trial yet.
+// null = the trial is gone from the game, or Wasans doesn't score it yet.
 function rowScore(trial: TimeTrial, wr: WorldRecord | undefined, value: string) {
-  if (!wr || !isWasansTrial(trial.name)) return null;
+  if (trial.removed || !wr || !isWasansTrial(trial.name)) return null;
   return wasansScore(trial.name, parseTime(value) ?? 0, wr.time) ?? 0;
 }
 
@@ -250,6 +250,88 @@ function WeeklyRaces() {
   );
 }
 
+function PlayerFace({ row }: { row: LeaderboardRow }) {
+  const [broken, setBroken] = useState(false);
+  return (
+    <span className="tt-face" aria-hidden="true">
+      {row.avatar && !broken ? <Image src={row.avatar} alt="" width={36} height={36} unoptimized onError={() => setBroken(true)} /> : row.name.charAt(0)}
+    </span>
+  );
+}
+
+function Leaderboards() {
+  const [trials, setTrials] = useState<string[]>([]);
+  const [board, setBoard] = useState('overall');
+  const [shown, setShown] = useState<{ board: string; data: Leaderboard | null } | null>(null);
+  const loading = shown?.board !== board;
+  const data = loading ? null : shown.data;
+
+  useEffect(() => {
+    fetchTimeTrials()
+      .then((list) => setTrials(list.filter((trial) => !trial.removed).map((trial) => trial.name)))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    let current = true;
+    fetchLeaderboard(board)
+      .catch(() => null)
+      .then((loaded) => {
+        if (current) setShown({ board, data: loaded });
+      });
+    return () => {
+      current = false;
+    };
+  }, [board]);
+
+  return (
+    <div className="tt-page">
+      <label className="xp-field">
+        <span>Board</span>
+        <select value={board} onChange={(event) => setBoard(event.target.value)}>
+          <option value="overall">Overall score</option>
+          <optgroup label="Combos">
+            {comboCategories.map((id) => <option value={`combo:${id}`} key={id}>{comboLabels[id]} combo</option>)}
+          </optgroup>
+          {trials.length ? (
+            <optgroup label="Time trials">
+              {trials.map((name) => <option value={`trial:${name}`} key={name}>{name}</option>)}
+            </optgroup>
+          ) : null}
+        </select>
+      </label>
+
+      {!loading && !data ? <Notice tone="error">This leaderboard is unavailable right now.</Notice> : null}
+      {data && !data.rows.length ? <Notice>Nobody is on this leaderboard yet.</Notice> : null}
+
+      {loading || data?.rows.length ? (
+        <section className="tt-panel" aria-busy={loading}>
+          <div className="tt-table">
+            {loading ? <ScreenReaderLoading>Loading leaderboard...</ScreenReaderLoading> : null}
+            {loading ? <TrialRowsSkeleton /> : null}
+            {data ? (
+              <div className="tt-row tt-row--head tt-row--rank">
+                <span>Rank</span>
+                <span>Player</span>
+                <span>{data.detail}</span>
+                <span>{data.value}</span>
+              </div>
+            ) : null}
+            {data?.rows.map((row) => (
+              <a className="tt-row tt-row--rank" href={playerUrl(row.id)} target="_blank" rel="noopener noreferrer" key={row.id}>
+                <span className="tt-score">{row.rank}</span>
+                <span className="tt-player"><PlayerFace row={row} /><strong>{row.name}</strong></span>
+                <span>{row.detail}</span>
+                <span className="tt-score">{row.value}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
 function TrialTimes() {
   const [trials, setTrials] = useState<TimeTrial[]>([]);
   const [records, setRecords] = useState<Record<string, WorldRecord>>({});
@@ -294,7 +376,9 @@ function TrialTimes() {
   }, [loaded, pbs]);
 
   const scores = useMemo(() => trials.map((trial) => rowScore(trial, records[trialKey(trial.name)], pbs[trial.name] ?? '')), [pbs, records, trials]);
-  const average = averageScore(scores, counted);
+  // Wasans keeps counting a removed trial for 7 days, we don't.
+  const gone = trials.filter((trial) => trial.removed && records[trialKey(trial.name)]).length;
+  const average = averageScore(scores, counted - gone);
 
   const setPb = (name: string, value: string) => setPbs((current) => ({...current, [name]: value}));
   const fillPbs = (times: Record<string, number>) => {
@@ -335,7 +419,7 @@ function TrialTimes() {
             const value = pbs[trial.name] ?? '';
             const score = rowScore(trial, wr, value);
             const invalid = invalidTime(trial, value);
-            const waitingForWr = recordsLoading && !wr && (parseTime(value) ?? 0) > 0 && !invalid;
+            const waitingForWr = recordsLoading && !wr && !trial.removed && (parseTime(value) ?? 0) > 0 && !invalid;
             const openRow = (event: React.MouseEvent<HTMLButtonElement>) => {
               if (isTimeCell(event.target)) return;
               // Enter/Space fire a click with detail 0 and no pointer press; only
@@ -380,7 +464,7 @@ function TrialTimes() {
   );
 }
 
-const tabs: [Tab, string][] = [['trials', 'Time Trials'], ['weekly', 'Weekly Races']];
+const tabs: [Tab, string][] = [['trials', 'Time Trials'], ['weekly', 'Weekly Races'], ['leaderboard', 'Leaderboard']];
 
 export default function TimeTrialHub() {
   const [tab, setTab] = useState<Tab>('trials');
@@ -399,6 +483,9 @@ export default function TimeTrialHub() {
       </div>
       <div role="tabpanel" id="tt-panel-weekly" aria-labelledby="tt-tab-weekly" hidden={tab !== 'weekly'}>
         {tab === 'weekly' ? <WeeklyRaces /> : null}
+      </div>
+      <div role="tabpanel" id="tt-panel-leaderboard" aria-labelledby="tt-tab-leaderboard" hidden={tab !== 'leaderboard'}>
+        {tab === 'leaderboard' ? <Leaderboards /> : null}
       </div>
     </div>
   );

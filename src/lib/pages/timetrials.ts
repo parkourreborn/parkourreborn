@@ -11,7 +11,7 @@ export type TimeTrial = {
   difficulty: string;
   district: string;
   sorting: number;
-  // Gone from the game, but Wasans still counts it for now.
+  // Gone from the game: listed last and left out of the score.
   removed: boolean;
 };
 
@@ -22,6 +22,21 @@ export type WeeklyRace = {
   qualify: number | null;
   reward: number | null;
   image: string;
+};
+
+export type LeaderboardRow = {
+  id: string;
+  rank: number;
+  name: string;
+  avatar: string;
+  detail: string;
+  value: string;
+};
+
+export type Leaderboard = {
+  detail: string;
+  value: string;
+  rows: LeaderboardRow[];
 };
 
 export type ProfileTimes = {
@@ -52,6 +67,8 @@ type WrResponse = {
 
 export const weeklyRacesUrl = 'https://parkourreborn.wiki/wiki/Races#Weekly_Races';
 
+export const playerUrl = (id: string) => `https://wasans.tully.sh/players/${encodeURIComponent(id)}`;
+
 export const trialKey = (name: string) => name.trim().toLowerCase();
 
 export const wrVideoURL = (submissionUuid: string) => {
@@ -73,6 +90,13 @@ export async function fetchWeeklyRaces(): Promise<WeeklyRace[]> {
 
   const data = await response.json() as WeeklyRace[];
   return Array.isArray(data) ? data : [];
+}
+
+// board: "overall", "combo:mag" or "trial:Crystal".
+export async function fetchLeaderboard(board: string): Promise<Leaderboard> {
+  const response = await fetch(`/api/timetrials/leaderboard?board=${encodeURIComponent(board)}`);
+  if (!response.ok) throw new Error('Leaderboard API failed');
+  return await response.json() as Leaderboard;
 }
 
 export async function fetchProfileTimes(name: string): Promise<ProfileTimes> {

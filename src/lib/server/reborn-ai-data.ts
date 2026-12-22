@@ -99,19 +99,17 @@ export function loadTechs() {
 
 type TrialRow = { name: string; removed: boolean };
 
-// Wasans says which trials the game has now. A removed trial stays on the list
-// for as long as Wasans still counts it, which is while it still has a record.
+// Wasans says which trials the game has now and which are gone.
 function loadTrialList() {
   return cached<TrialRow[]>('trial-list', async () => {
-    const [list, records] = await Promise.all([wasans.trials(), wasans.worldRecords()]);
+    const list = await wasans.trials();
     if (!list.data.length) throw new Error('wasans returned no trials');
-    const counted = new Set(records.data.map((record) => record.trial_name));
     return list.data
       .map((trial) => ({ name: text(trial.name), removed: trial.status === 'removed' }))
-      .filter((trial) => trial.name && (!trial.removed || counted.has(trial.name)));
+      .filter((trial) => trial.name);
   })
     .then(({ data }) => data)
-    .catch(() => wasansTrials.filter((name) => !removedTrials.includes(name)).map((name) => ({ name, removed: false })));
+    .catch(() => wasansTrials.map((name) => ({ name, removed: removedTrials.includes(name) })));
 }
 
 function cleanTrial({ name, removed }: TrialRow, saved?: TrialData): TimeTrial {

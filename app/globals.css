@@ -6568,3 +6568,55 @@ body:has(.hub-page--wide) .analytics-notice {
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+/* Leaderboard */
+.tt-row--rank {
+  grid-template-columns: 56px minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+}
+
+.tt-player {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.tt-player strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-face {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--hub-border);
+  border-radius: 2px;
+  background: var(--hub-field-bg);
+  color: var(--hub-muted);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .tt-row--rank {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    padding: 9px 12px;
+  }
+
+  .tt-row--rank > span:nth-child(3) {
+    display: none;
+  }
+
+  .tt-row--rank > .tt-score,
+  .tt-row--rank > .tt-player {
+    display: flex;
+  }
+
+  .tt-row--rank > span::before {
+    content: none;
+  }
+}
