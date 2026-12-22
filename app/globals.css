@@ -6602,6 +6602,19 @@ body:has(.hub-page--wide) .analytics-notice {
 }
 
 @media (max-width: 720px) {
+  .tt-page > .tech-filters {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .tt-page > .tech-filters button {
+    padding-inline: 0;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
   .tt-row--rank {
     grid-template-columns: 34px minmax(0, 1fr) auto;
     padding: 9px 12px;
