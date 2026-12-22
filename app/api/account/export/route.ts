@@ -20,8 +20,8 @@ function plain(value: unknown): unknown {
 }
 
 // A copy of the personal data stored for the signed-in account (GDPR access
-// and portability): the account record, sign-in metadata, the game save and
-// time trial stats.
+// and portability): the account record, sign-in metadata, the game save,
+// time trial stats and submissions.
 export async function GET(request: NextRequest) {
   let account;
   try {
@@ -35,10 +35,11 @@ export async function GET(request: NextRequest) {
 
   try {
     const db = getAdminDb();
-    const [user, save, stats, profile] = await Promise.all([
+    const [user, save, stats, submissions, profile] = await Promise.all([
       getAdminAuth().getUser(account.token.uid),
       db.collection('saves').doc(account.discordId).get(),
       db.collection('trialStats').where('discordId', '==', account.discordId).get(),
+      db.collection('submissions').where('uid', '==', account.token.uid).get(),
       account.ref.get(),
     ]);
 
@@ -55,6 +56,7 @@ export async function GET(request: NextRequest) {
       },
       gameSave: save.exists ? plain(save.data()) : null,
       timeTrialStats: stats.docs.map((doc) => ({ id: doc.id, ...(plain(doc.data()) as Record<string, unknown>) })),
+      submissions: submissions.docs.map((doc) => ({ id: doc.id, ...(plain({ ...doc.data(), reviewedBy: undefined }) as Record<string, unknown>) })),
     };
 
     return new NextResponse(JSON.stringify(data, null, 2), {

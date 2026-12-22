@@ -22,7 +22,7 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
   `font-src 'self' data:${toolbar ? ' https://vercel.live https://assets.vercel.com' : ''}`,
-  `connect-src 'self' blob: data: https://*.googleapis.com https://va.vercel-scripts.com${toolbar ? ' https://vercel.live wss://ws-us3.pusher.com' : ''}${dev ? ' ws:' : ''}`,
+  `connect-src 'self' blob: data: https://*.googleapis.com https://*.r2.cloudflarestorage.com https://va.vercel-scripts.com${toolbar ? ' https://vercel.live wss://ws-us3.pusher.com' : ''}${dev ? ' ws:' : ''}`,
   `frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://*.firebaseapp.com${toolbar ? ' https://vercel.live' : ''}`,
   "worker-src 'self' blob:",
   "object-src 'none'",

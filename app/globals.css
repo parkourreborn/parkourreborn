@@ -6181,6 +6181,191 @@ body:has(.hub-page--wide) .analytics-notice {
   flex: 1;
 }
 
+/* Contributions */
+.kind-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kind-tile {
+  padding: 0;
+  animation: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kind-tile .feature-nav__image {
+  background-position: center;
+  background-size: cover;
+}
+
+.kind-tile:focus-visible,
+.kind-tile.is-on {
+  border-color: var(--hub-blue);
+  box-shadow: inset 0 0 0 1px var(--hub-blue), 0 14px 28px rgba(0, 0, 0, 0.28);
+}
+
+.kind-tile.is-on .feature-nav__shade {
+  opacity: 0.35;
+}
+
+.xp-field select,
+.xp-field textarea {
+  width: 100%;
+  min-width: 0;
+  height: var(--control);
+  padding: 0 11px;
+  border: 1px solid var(--hub-border);
+  border-radius: 2px;
+  outline: 0;
+  background: var(--hub-field-bg);
+  color: var(--hub-text);
+  color-scheme: dark;
+  font-family: var(--font-rajdhani), sans-serif;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.xp-field textarea {
+  height: 92px;
+  padding: 8px 11px;
+  line-height: 1.25;
+  resize: none;
+}
+
+.xp-field select:focus,
+.xp-field textarea:focus {
+  border-color: var(--hub-accent-line-strong);
+  background: var(--hub-field-focus-bg);
+}
+
+.contribute .xp-panel:last-child {
+  grid-template-rows: 1fr;
+  align-content: stretch;
+}
+
+.dropzone {
+  position: relative;
+  display: grid;
+  min-height: 190px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px dashed var(--hub-accent-line-strong);
+  border-radius: 2px;
+  background: var(--hub-field-bg);
+  color: var(--hub-text);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.dropzone:hover,
+.dropzone:focus-within,
+.dropzone.is-over {
+  border-color: var(--hub-blue);
+  background: var(--hub-accent-bg);
+}
+
+.dropzone > img,
+.dropzone > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dropzone > span {
+  position: relative;
+  display: grid;
+  max-width: 100%;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px;
+}
+
+.dropzone.has-preview > span {
+  align-self: end;
+  width: 100%;
+  padding: 8px 12px;
+  background: oklch(var(--ink-lch) / 0.78);
+}
+
+.dropzone.has-preview svg {
+  display: none;
+}
+
+.dropzone svg {
+  width: 26px;
+  height: 26px;
+  color: var(--hub-blue);
+}
+
+.dropzone strong {
+  max-width: 100%;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.dropzone small,
+.contribute-status small {
+  color: var(--hub-muted);
+  font-size: var(--fs-xs);
+}
+
+.contribute-map {
+  height: 260px;
+  border: 1px solid var(--hub-border);
+  cursor: crosshair;
+}
+
+.contribute-row,
+.contribute-row:hover {
+  background: transparent;
+  box-shadow: none;
+  color: var(--hub-muted);
+  cursor: default;
+}
+
+.contribute-row strong {
+  overflow-wrap: anywhere;
+}
+
+.contribute-status {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.contribute-status .account-text-btn {
+  height: 28px;
+  padding: 0;
+}
+
+.contribute-status .is-accepted {
+  color: var(--success);
+}
+
+.contribute-status .is-declined {
+  color: var(--danger-text);
+}
+
+.contribute-status .is-waiting {
+  color: var(--hub-text);
+}
+
+@media (max-width: 720px) {
+  .kind-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kind-tile:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 .account-btn {
   display: inline-flex;
   height: var(--control);

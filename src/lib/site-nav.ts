@@ -43,7 +43,7 @@ export const hubSections: NavSection[] = [
     items: [
       { title: 'Map', image: images.backgrounds.community.map, href: '/map' },
       { title: 'Search', image: images.backgrounds.community.search, href: '/search' },
-      { title: 'Contributions', image: images.backgrounds.community.contributions, href: '/contributions', badge: 'Coming Soon' },
+      { title: 'Contributions', image: images.backgrounds.community.contributions, href: '/contributions' },
       { title: 'Credits', image: images.backgrounds.community.credits, href: '/credits' },
     ],
   },
