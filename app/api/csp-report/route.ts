@@ -27,8 +27,7 @@ const pathOf = (value: unknown) => {
   }
 };
 
-// Collects Content-Security-Policy-Report-Only violations in the server logs
-// so the policy can be tightened and then enforced.
+// Logs what the Content-Security-Policy blocked.
 export async function POST(request: NextRequest) {
   if (!checkMemoryLimit(`csp-report:${clientKey(request.headers)}`, [{ seconds: 60, max: 10 }]).ok) return done();
   if (!checkMemoryLimit('csp-report:all', [{ seconds: 60, max: 200 }]).ok) return done();

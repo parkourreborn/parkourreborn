@@ -4,9 +4,7 @@ const dev = process.env.NODE_ENV !== 'production';
 // websocket; production does not get these.
 const toolbar = process.env.VERCEL_ENV === 'preview';
 
-// Report-only for now: violations are logged by /api/csp-report but nothing is
-// blocked. Once the reports are quiet, rename the header below to
-// Content-Security-Policy to enforce it.
+// Anything not listed here is blocked and logged by /api/csp-report.
 //
 // - 'unsafe-inline' scripts: Next.js inline bootstrap scripts and the Unity page.
 // - blob: + 'wasm-unsafe-eval': the Unity loader runs the decompressed framework
@@ -33,7 +31,7 @@ const csp = [
 ].join('; ');
 
 const securityHeaders = [
-  { key: 'Content-Security-Policy-Report-Only', value: csp },
+  { key: 'Content-Security-Policy', value: csp },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
