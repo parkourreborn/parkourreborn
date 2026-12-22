@@ -5,7 +5,7 @@ import { scoreGuess } from '@/lib/guessr-score';
 import { guessrDifficulties, guessrModes } from '@/lib/guessr';
 import type { GuessrDifficulty, GuessrMode } from '@/lib/guessr';
 import { getAdminDb } from '@/lib/server/firebase-admin';
-import { pointSchema } from '@/lib/server/guessr';
+import { pointSchema, scaleSchema } from '@/lib/server/guessr';
 import { checkRateLimit, clientKey } from '@/lib/server/rate-limit';
 
 export const runtime = 'nodejs';
@@ -28,6 +28,7 @@ const gameSchema = z.object({
   mapVersionId: z.string().min(1),
   mapWidth: z.number().int().positive(),
   mapHeight: z.number().int().positive(),
+  metersPerPixel: scaleSchema,
   roundCount: z.number().int().positive(),
   rounds: z.array(z.string().min(1)),
   currentRound: z.number().int().nonnegative(),
@@ -60,12 +61,15 @@ const gameSchema = z.object({
   expiresAt: z.custom<Timestamp>((value) => value instanceof Timestamp),
 });
 
+// A new map can disable a spot that falls outside it. Games that already drew
+// that spot still finish on the map they started on.
 const imageSchema = z.object({
-  status: z.literal('published'),
+  status: z.enum(['published', 'disabled']),
   mapVersionId: z.string().min(1),
   mode: z.enum(guessrModes),
   difficulty: z.enum(guessrDifficulties),
   coordinates: pointSchema,
+  places: z.record(z.string(), z.unknown()).catch({}),
 });
 
 class GuessError extends Error {
@@ -93,7 +97,7 @@ export async function POST(request: NextRequest) {
       const previous = game.data.answers.at(-1);
       if (previous?.roundId === body.roundId) {
         if (previous.guess.x !== body.guess.x || previous.guess.y !== body.guess.y) throw new GuessError('That round was already answered.');
-        return { ...previous.result, distance: scoreGuess(previous.guess, previous.result.target, game.data.mapWidth, game.data.mapHeight).distance };
+        return { ...previous.result, distance: scoreGuess(previous.guess, previous.result.target, game.data.mapWidth, game.data.mapHeight, game.data.metersPerPixel).distance };
       }
       if (game.data.status !== 'active' || game.data.currentRound >= game.data.roundCount) throw new GuessError('This game is already finished.');
 
@@ -103,11 +107,13 @@ export async function POST(request: NextRequest) {
       const imageDoc = await transaction.get(imageRef);
       const image = imageSchema.safeParse(imageDoc.data());
       if (!imageDoc.exists || !image.success) throw new GuessError('This round is no longer available.');
-      if (image.data.mapVersionId !== game.data.mapVersionId || image.data.mode !== game.data.mode || image.data.difficulty !== game.data.difficulty) {
+      const place = pointSchema.safeParse(image.data.places[game.data.mapVersionId]);
+      const target = place.data ?? (image.data.mapVersionId === game.data.mapVersionId ? image.data.coordinates : null);
+      if (!target || image.data.mode !== game.data.mode || image.data.difficulty !== game.data.difficulty) {
         throw new GuessError('This round does not match the current game.');
       }
 
-      const scored = scoreGuess(body.guess, image.data.coordinates, game.data.mapWidth, game.data.mapHeight);
+      const scored = scoreGuess(body.guess, target, game.data.mapWidth, game.data.mapHeight, game.data.metersPerPixel);
       const nextRound = game.data.currentRound + 1;
       const totalScore = game.data.totalScore + scored.score;
       const complete = nextRound === game.data.roundCount;
@@ -116,7 +122,7 @@ export async function POST(request: NextRequest) {
       const result = {
         round: nextRound,
         roundCount: game.data.roundCount,
-        target: image.data.coordinates,
+        target,
         distance: scored.distance,
         score: scored.score,
         totalScore,

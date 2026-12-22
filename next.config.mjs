@@ -46,6 +46,7 @@ const config = {
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.discordapp.com' },
+      { protocol: 'https', hostname: 'assets.parkourreborn.com' },
     ],
   },
   async headers() {

@@ -3,16 +3,21 @@ import 'server-only';
 import { z } from 'zod';
 import { getAdminDb } from '@/lib/server/firebase-admin';
 import { guessrDifficulties, guessrModes } from '@/lib/guessr';
+import { defaultMetersPerPixel } from '@/lib/guessr-score';
 import type { GuessrAvailability, GuessrDifficulty, GuessrMap, GuessrMode } from '@/lib/guessr';
 
 export const roundCount = 5;
 
 export class GuessrMapError extends Error {}
 
+export const scaleSchema = z.number().positive().catch(defaultMetersPerPixel);
+
 const mapSchema = z.object({
-  imageUrl: z.url(),
+  imageUrl: z.url().optional(),
+  url: z.url().optional(),
   width: z.coerce.number().int().positive(),
   height: z.coerce.number().int().positive(),
+  metersPerPixel: scaleSchema,
   active: z.literal(true),
 });
 
@@ -44,8 +49,10 @@ export async function getActiveGuessrMap(): Promise<GuessrMap> {
   if (maps.size > 1) throw new GuessrMapError('Parkour Guessr is unavailable while the map is being updated.');
 
   const map = mapSchema.safeParse(maps.docs[0].data());
-  if (!map.success) throw new GuessrMapError('Parkour Guessr is unavailable right now.');
-  return { id: maps.docs[0].id, url: map.data.imageUrl, width: map.data.width, height: map.data.height };
+  const url = map.data?.imageUrl ?? map.data?.url;
+  if (!map.success || !url) throw new GuessrMapError('Parkour Guessr is unavailable right now.');
+  const { width, height, metersPerPixel } = map.data;
+  return { id: maps.docs[0].id, url, width, height, metersPerPixel };
 }
 
 export async function getPublishedGuessrImages(mapVersionId: string, mode: GuessrMode, difficulty: GuessrDifficulty) {

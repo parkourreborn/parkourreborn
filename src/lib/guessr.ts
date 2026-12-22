@@ -10,6 +10,7 @@ export type GuessrMap = {
   url: string;
   width: number;
   height: number;
+  metersPerPixel: number;
 };
 
 export type GuessrAvailability = {

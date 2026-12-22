@@ -161,6 +161,12 @@ export function previewKind(url: string): PreviewKind {
   return 'none';
 }
 
+// Clips on the wiki have a small still of their first frame in public/stills.
+export function clipStill(url: string) {
+  const name = url.match(/^https:\/\/static\.wikitide\.net\/parkourrebornwiki\/.+\/([^/]+)\.gif$/i)?.[1];
+  return name ? `/stills/${name}.webp` : '';
+}
+
 export function youtubeEmbedUrl(url: string) {
   const raw = url.trim();
   if (!raw) return '';

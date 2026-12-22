@@ -57,7 +57,7 @@ export function useProgressiveList<T>(items: T[], resetKey: string, initialVisib
   };
 }
 
-export function useInView<T extends Element>(rootMargin = '220px 0px') {
+export function useInView<T extends Element>(rootMargin = '0px') {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
 

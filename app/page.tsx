@@ -23,14 +23,6 @@ function DiscordIcon() {
   );
 }
 
-function YouTubeIcon() {
-  return (
-    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-    </svg>
-  );
-}
-
 function RobloxIcon() {
   return (
     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -47,15 +39,10 @@ function BookIcon() {
   );
 }
 
-const officialLinks: LinkCard[] = [
+const links: LinkCard[] = [
   { name: 'Discord', url: 'https://discord.gg/parkourreborn', bg: images.backgrounds.links.discord, icon: <DiscordIcon /> },
   { name: 'Game', url: 'https://www.roblox.com/games/11639495622/PARKOUR-Reborn', bg: images.backgrounds.links.gamepage, icon: <RobloxIcon /> },
   { name: 'Wiki', url: 'https://parkourreborn.wiki', bg: images.backgrounds.links.wiki, icon: <BookIcon /> },
-];
-
-const creatorLinks: LinkCard[] = [
-  { name: 'YouTube', url: 'https://www.youtube.com/@ElkkuT', bg: images.backgrounds.links.youtube, icon: <YouTubeIcon /> },
-  { name: 'Roblox', url: 'https://www.roblox.com/users/762337022/profile', bg: images.backgrounds.links.roblox, icon: <RobloxIcon /> },
 ];
 
 export default function Home() {
@@ -70,36 +57,22 @@ export default function Home() {
           </header>
           <FeatureNav />
           <section className="links-panel">
-            <div className="panel-title">Links</div>
-            <div className="link-groups">
-              <LinkGroup title="Official" links={officialLinks} />
-              <LinkGroup title="Creator" links={creatorLinks} />
+            <h2 className="panel-title">Links</h2>
+            <div className="link-grid">
+              {links.map((link) => (
+                <a className="link-card" href={link.url} key={link.name} target="_blank" rel="noopener noreferrer">
+                  <span className="link-card__image" style={{ backgroundImage: `url(${link.bg})` }} />
+                  <span className="link-card__shade" />
+                  <span className="link-card__content">
+                    <span>{link.icon}</span>
+                    <strong>{link.name}</strong>
+                  </span>
+                </a>
+              ))}
             </div>
           </section>
         </div>
       </section>
     </main>
-  );
-}
-
-function LinkGroup({ title, links }: { title: string; links: LinkCard[] }) {
-  const gridClass = title === 'Official' ? 'link-grid link-grid--official' : 'link-grid link-grid--creator';
-
-  return (
-    <div className="link-group">
-      <h2>{title}</h2>
-      <div className={gridClass}>
-        {links.map((link) => (
-          <a className="link-card" href={link.url} key={link.name} target="_blank" rel="noopener noreferrer">
-            <span className="link-card__image" style={{ backgroundImage: `url(${link.bg})` }} />
-            <span className="link-card__shade" />
-            <span className="link-card__content">
-              <span>{link.icon}</span>
-              <strong>{link.name}</strong>
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
   );
 }
