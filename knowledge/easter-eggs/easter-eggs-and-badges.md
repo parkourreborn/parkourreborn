@@ -114,7 +114,6 @@ Badges are achievements awarded to players for completing specific tasks, reachi
 
 ### Stack
 * Cheese Wedge 2: Another cheese wedge — Located in an inaccessible gated interior next to the Ironsing time trial.
-* 54: "54" — Located under a vent on the side of a building, the same building where the Wisp time trial passes through.
 * Pigeon - Stack Hideout: A pigeon perched on top of the entrance to a Stack Hideout. — Located towards the Northwest part of Stack and near the border of Dirwik, on top of the entrance to a hideout/interior.
 
 ## Testing
@@ -197,6 +196,7 @@ Props used for testing certain aspects of the game, which may or may not have be
 
 ### Fragment Community Art Graffiti
 * Smile - Hidden: A translucent graffiti of a person smiling — Located underneath a platform northwest of the Citrate checkpoint and towards the eastern side of the district.
+* By stebot: By stebot
 
 ### Stack Community Art Graffiti
 * Stack Graffiti - adroshaded: By adroshaded

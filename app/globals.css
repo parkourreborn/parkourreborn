@@ -6544,3 +6544,39 @@ body:has(.hub-page--wide) .analytics-notice {
     display: none;
   }
 }
+
+/* Weekly races */
+.tt-summary {
+  gap: 10px;
+}
+
+.tt-row {
+  height: auto;
+}
+
+.tt-import {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.tt-import .xp-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.tt-import .account-btn {
+  height: var(--control);
+}
+
+.tt-import__result:empty {
+  display: none;
+}
+
+.tt-undo {
+  color: var(--hub-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

@@ -15,7 +15,13 @@ tags:
   - premium
 ---
 
-| Item | Cost | Effect |
-| :---- | ----: | :---- |
-| Alpha Access | 349 Robux | Alpha access purchase |
-| Executive Runner | 449 Robux | VIP status, double credits, double XP, special name badge, cyan chat color, early update access |
+Parkour Reborn has been free to play since Beta 1.0 (December 19, 2026), so there is no access pass to buy anymore. Alpha Access used to cost 349 Robux.
+
+## Executive Runner (VIP)
+
+Since Beta 1.0 Executive Runner is a monthly subscription instead of a one-time gamepass.
+
+* Gives tokens every month, a district atmosphere override and a special badge color based on how long you have been subscribed.
+* Players who bought VIP before keep the benefits they paid for, for life, but may not get new ones.
+* The old gamepass cost 449 Robux and gave double credits, double XP, a name badge, a cyan chat color and early access to updates.
+* The price of the subscription is not listed here. The in-game store shows it.

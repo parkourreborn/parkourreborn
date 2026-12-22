@@ -87,6 +87,11 @@ function decode(text) {
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
+// Rewards name their unit only with an icon, before (credits, tokens) or after the number.
+const iconUnits = (html) => html
+  .replace(/<img[^>]*\/(Credit|Token_Icon_1)\.png[^>]*>((?:\s*<[^>]+>)*\s*)([\d,]+)/g, (_, name, tags, amount) => `${tags}${amount} ${name === 'Credit' ? 'credits' : 'tokens'}`)
+  .replace(/<img[^>]*\/(XP|Credit|Token|Rank[ _]Star)(?:_Icon_1)?\.png[^>]*>/g, (_, name) => ` ${{ XP: 'XP', Credit: 'credits', Token: 'tokens' }[name] ?? 'rank stars'} `);
+
 function htmlToText(html) {
   const out = [];
   let skip = 0;
@@ -151,7 +156,7 @@ function cleanWikitext(text) {
     .replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '')
     .replace(/\[\[(?:File|Image|Category):[^[\]]*(?:\[\[[^\]]*\]\][^[\]]*)*\]\]/gi, '')
     .replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1')
-    .replace(/\[\[([^\]]*)\]\]/g, '$1')
+    .replace(/\[\[#?([^\]]*)\]\]/g, '$1')
     .replace(/\[https?:\/\/\S+ ([^\]]+)\]/g, '$1')
     .replace(/<br\s*\/?>/g, ' ')
     .replace(/<\/?(?:i|b|u|s|small|big|center|span|div|font|sup|sub|nowiki|tt|code)[^>]*>/g, '')
@@ -251,6 +256,12 @@ function cleanNoise(text) {
     .replace(/^\* Audio: https?:\/\/\S+\n/gm, '')
     .replace(/^ ?(\S.*?) \[ (?:Expand Collapse|Collapse Expand) \]\s*$/gm, '### $1')
     .replace(/\| PRICE \|/g, '| PRICE (CREDITS OR TOKENS) |')
+    // Prices lose their credit and token icons: "20,000 or 125".
+    .replace(/\b(\d{1,3}(?:,\d{3})+|\d{3,}) or (\d{2,})\b(?! ?\(credits| credits| tokens)/gi, '$1 credits or $2 tokens')
+    // Broken links the wiki shows as text: "[[[#Workshop|Workshop]]".
+    .replace(/\[+#[^|\]\n]*\|([^\]\n]*)\]+/g, '$1')
+    // "X is a work in progress" and stub banners.
+    .replace(/^.*\bis a (?:work in progress|stub)\b.*\n(?: ?(?:Please be patient|You can help)\b.*\n)*/gm, '')
     // A shouted page banner ("MOVEMENT", "CRAFTING HUB") on the first line.
     .replace(/^[A-Z][A-Z &'-]{2,30}\n+/, '')
     .replace(/\n{3,}/g, '\n\n')
@@ -399,7 +410,7 @@ function races(text, source) {
     if (tab === 'TIME TRIALS') {
       // Medal times and difficulties come live from the time trials tool,
       // so only where each trial is goes in the KB.
-      out.push('## Time Trials', '', 'Every time trial has bronze, silver, gold and platinum medal times. Bronze gives 1 rank star, silver 2, gold 3 and platinum 4 (a full rank up), counting every lower medal. Difficulties from easiest: basic, moderate, tough, advanced, insane. Players can teleport to time trials they have interacted with.', '');
+      out.push('## Time Trials', '', 'Every time trial has bronze, silver, gold and platinum medal times. Bronze gives 1 rank star, silver 2, gold 3 and platinum 4 (a full rank up), counting every lower medal. Difficulties from easiest: basic, moderate, tough, advanced, insane, extreme. Players can teleport to time trials they have interacted with.', '');
       for (const [name, body] of sections(tabs[t + 1])) {
         const rows = [...body.matchAll(/\{\{Time Trial\s*\n([\s\S]*?)\n\}\}/g)].map(([, inner]) => {
           const f = templateFields(inner);
@@ -407,13 +418,15 @@ function races(text, source) {
         });
         if (rows.length) out.push(`### ${name} Time Trials`, '', '| Trial | Location |', '| --- | --- |', ...rows, '');
       }
+      // Which races are on comes live from the weekly races tool.
+      out.push('## Weekly Races', '', 'Weekly races work like time trials but give no medals. A new set is picked from a pool every week, for players of rank 5 and up. The missions panel lists them, and tracking one leads to its start. Finishing under the qualifying time gives a reward right away, and placing high on the race leaderboard gives more at the end of the week. Some are Collection races: collect every point in any order instead of running from A to B.', '');
     } else if (tab === 'CHALLENGES') {
-      out.push('## Challenges', '', 'To complete a challenge you reach its end goal through a series of checkpoints within a time limit. Rewards are rank stars (some challenges teach an ability, advancement challenges unlock the next 10 ranks). Completed challenges can be warped to from the map.', '');
+      out.push('## Challenges', '', 'To complete a challenge you reach its end goal through a series of checkpoints. Since Beta 1.0 the ones that teach an ability are called ability trials: they have no time limit and show hints and a ghost. Advancement challenges still have a time limit and unlock the next 10 ranks. Rewards are rank stars. Completed challenges can be warped to from the map.', '');
       for (const [name, body] of sections(tabs[t + 1])) {
         const items = [...body.matchAll(/\{\{Challenge\s*\n([\s\S]*?)\n\}\}/g)].map(([, inner]) => {
           const f = templateFields(inner);
-          const bits = [`Difficulty: ${f.difficulty ?? ''}`, `Checkpoints: ${f.checkpoints ?? ''}`, `Time limit: ${f.time ?? ''} seconds`, `Reward: ${(f.reward ?? '').trim()} rank stars`];
-          for (const key of ['rank required', 'rank cap', 'restriction']) if (f[key]) bits.push(`${titleCase(key)}: ${f[key]}`);
+          const bits = [`Difficulty: ${f.difficulty ?? ''}`, `Checkpoints: ${f.checkpoints ?? ''}`, f.time ? `Time limit: ${f.time} seconds` : 'No time limit', `Reward: ${(f.reward ?? '').trim()} rank stars`];
+          for (const key of ['rank required', 'rank cap', 'restriction']) if (f[key]) bits.push(`${titleCase(key)}: ${f[key].replace(/[.!]+$/, '')}`);
           const desc = (f.desc ?? '').replace(/\.+$/, '');
           return `* **${f.title ?? ''}**${f.type === 'advancement' ? ' (advancement challenge)' : ''}: ${desc}. ${bits.join('; ')}.`;
         });
@@ -519,7 +532,7 @@ function updateEntries(source) {
     entries.push({
       version,
       date: field('date'),
-      stage: /PRE/i.test(field('stage')) ? 'Pre-Alpha' : 'Alpha',
+      stage: /PRE/i.test(field('stage')) ? 'Pre-Alpha' : /BETA/i.test(field('stage')) ? 'Beta' : 'Alpha',
       seasonal: field('seasonal'),
       build: field('build'),
       desc: cleanWikitext(desc),
@@ -528,13 +541,15 @@ function updateEntries(source) {
   return entries;
 }
 
-function updateDoc(entry, latest) {
+function updateDoc(entry, latest, newestOfVersion) {
   const name = `${entry.stage} ${entry.version}`;
   const year = entry.date.split(',').pop().trim();
   const stage = entry.stage.toLowerCase();
   const aliases = [`${stage} ${entry.version} patch notes`, `${stage} ${entry.version}`, `${entry.version} ${stage}`];
-  if (entry.stage === 'Alpha') aliases.push(`update ${entry.version}`, `${entry.version} update`, `${entry.version} patch notes`, `${entry.version} changelog`);
-  else aliases.push(`pre alpha ${entry.version}`, `pre-alpha ${entry.version} update`);
+  // A plain "1.0 patch notes" means the newest stage that has that version.
+  if (entry.stage !== 'Pre-Alpha') {
+    if (newestOfVersion) aliases.push(`update ${entry.version}`, `${entry.version} update`, `${entry.version} patch notes`, `${entry.version} changelog`);
+  } else aliases.push(`pre alpha ${entry.version}`, `pre-alpha ${entry.version} update`);
   if (entry.seasonal) aliases.push(`${entry.seasonal.toLowerCase()} ${year} update`);
   if (latest) aliases.push('latest update', 'newest update', 'new update', 'current version', 'latest patch notes', 'what is new');
 
@@ -567,7 +582,7 @@ function timelineDoc(entries) {
   return {
     doc: { path: 'miscellaneous/update-timeline.md', title: 'Update Timeline', category: 'miscellaneous', aliases: ['update timeline', 'version history', 'changelog'], tags: ['updates', 'history'] },
     page: 'Update Logs',
-    body: `These are recorded release dates. Each version also has its own patch notes page (for example "Alpha 1.73 Patch Notes"). Alpha and Pre-Alpha are separate stages; the same version number can appear in both. The newest update is ${entries[0].stage} ${entries[0].version} (${entries[0].date}).\n\n## Alpha Updates\n\n${table('Alpha', 'Alpha')}\n\n## Pre-Alpha Updates\n\n${table('Pre-Alpha', 'Pre-Alpha')}`,
+    body: `These are recorded release dates. Each version also has its own patch notes page (for example "Alpha 1.73 Patch Notes"). Beta, Alpha and Pre-Alpha are separate stages; the same version number can appear in more than one. The newest update is ${entries[0].stage} ${entries[0].version} (${entries[0].date}).\n\n## Beta Updates\n\n${table('Beta', 'Beta')}\n\n## Alpha Updates\n\n${table('Alpha', 'Alpha')}\n\n## Pre-Alpha Updates\n\n${table('Pre-Alpha', 'Pre-Alpha')}`,
   };
 }
 
@@ -662,7 +677,7 @@ async function main() {
     if (config.handler === 'gallery') text = easterEggs(sources[page]);
     else if (config.handler === 'seasonal') text = seasonal(sources[page]);
     else {
-      text = tidy(htmlToText(await rendered(page)), { infobox: config.infobox !== false });
+      text = tidy(htmlToText(config.iconUnits ? iconUnits(await rendered(page)) : await rendered(page)), { infobox: config.infobox !== false });
       if (config.handler === 'abilities') text = abilities(text);
       if (config.handler === 'crafting') text = crafting(text);
       if (config.handler === 'cosmetics') text = cosmetics(text);
@@ -680,8 +695,7 @@ async function main() {
   }
 
   const entries = updateEntries(sources['Update Logs']);
-  const latest = entries.find((entry) => entry.stage === 'Alpha');
-  for (const entry of entries) write(updateDoc(entry, entry === latest));
+  for (const entry of entries) write(updateDoc(entry, entry === entries[0], entry === entries.find((item) => item.version === entry.version)));
   if (entries.length) write(timelineDoc(entries));
 
   const verb = dry ? 'would be ' : '';

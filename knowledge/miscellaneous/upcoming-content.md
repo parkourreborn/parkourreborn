@@ -24,7 +24,7 @@ Overview
 DISCLAIMER: Information here is subject to change frequently. Nothing is final.
 ## RELEASE DATES
 
-* BETA 1.0: Unknown, but sooner than initially planned.
+* BETA 1.0: December 2026
 
 * SKYARC: Unknown, after Beta 1.0 (not delayed, Beta is coming sooner).
 

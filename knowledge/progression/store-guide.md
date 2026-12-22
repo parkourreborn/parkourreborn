@@ -35,39 +35,6 @@ In-game items purchased with tokens (prices below are in tokens) that provide be
 
 * **Paint Palette** (Permanent Upgrade, 100): Choose between 12 different UI themes
 
-## Gamepasses
-
-Exclusive in-game items and features purchasable with Robux through the store tab on the game's page.
-
- Alpha Access
-
- 349
-
- If you've already pre-purchased access, you don't need to buy this!
-
-PRICE HISTORY
-[ TOGGLE ]
-2023/11/07 - 349
- 2025/08/04 - 249
- 2025/09/01 - 349
- 2025/11/01 - 175
- 2025/11/04 349
- 2025/11/28 - 105
- 2025/12/01 - 349
- 2025/12/21 - 210
- 2026/1/6 - 349
-
- Executive Runner
-
- 449
-
- Unlock VIP status and enjoy:
- - DOUBLE credits earned
- - DOUBLE XP
- - Special name badge
- - Special chat color (Cyan)
- - Early access to updates
-
 ## Gear
 
 In-game gear that can be purchased or upgraded with tokens. All prices below are in tokens.

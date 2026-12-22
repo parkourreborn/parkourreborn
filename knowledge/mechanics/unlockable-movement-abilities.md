@@ -15,6 +15,8 @@ tags:
   - unlocks
 ---
 
+Since Beta 1.0 every ability is learned in an ability trial with no time limit, hint text and a ghost.
+
 ## Coil
 
 Input:
@@ -25,8 +27,11 @@ Effect:
 * Helps clear obstacles.
 * Slightly increases upward reach.
 
-Obtained:
-* Level 2
+Challenge:
+* Even Higher
+
+Location:
+* In a building south of Derek's building, Downtown.
 
 ## Dash
 
@@ -140,5 +145,8 @@ Effect:
 * Speed and distance increase with each chain jump.
 * Powerslide and Dropdown preserve chain.
 
+Challenge:
+* Mastering Long Jump
+
 Location:
-* Top of Vertigo.
+* Fragment.

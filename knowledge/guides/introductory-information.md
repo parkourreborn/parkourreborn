@@ -48,9 +48,9 @@ ALPHA
 
 * Released on November 23rd, 2023 at 4 PM EST.
 
-* It is currently available to play by buying the gamepass found here for 349 Robux, or using an access key bought by another player. It is free for ROBLOX Plus users.
+* During alpha, the game cost 349, and bought through a pass found here. Alternatively, it could be gifted by another player with an access key, or free for ROBLOX Plus users.
 
-* 'Free-to-play periods' are hosted following major updates, allowing anyone to play during them. The previous ones were as follows:
+* 'Free-to-play periods' were hosted following major updates, allowing anyone to play during them. The previous ones were as follows:
 
 * February 9th - 14th, 2024 during alpha 1.1 and alpha 1.11.
 
@@ -82,9 +82,9 @@ ALPHA
 
 BETA
 
-* Release date is currently unknown.
+* Released on December 19, 2026.
 
-* The game will permanently become free-to-play upon its release.
+* The game became permanently free-to-play upon its release.
 
 FULL RELEASE
 
@@ -96,9 +96,7 @@ All release dates are simply estimates by the development team, and are subject 
 
 ### Notes
 
-* Players of the pre-alpha stage will receive a skin for the Grappler once the beta stage releases.
-
-* Those of the alpha stage will receive a "less cool" cosmetic at the same time; possibly a skin for the Grappler as well.
+* Players of the pre-alpha stage received a skin for the Grappler when beta released..
 
 * The same gamepass was used for both the pre-alpha and alpha stage access.
 
@@ -172,9 +170,7 @@ Main article: Movement
 
 Movement is the main gameplay focus of Reborn, and what makes it a parkour game.
 
-* Movement abilities are obtained mostly by completing challenges scattered throughout the city.
-
-* Some abilities are found via books, such as coil, chain, and dropkick.
+* Movement abilities are obtained by completing challenges scattered throughout the city, many of which are guided via Brokowski.
 
 * Leveling up increases your momentum cap (up to Level 20).
 
@@ -236,8 +232,6 @@ Main article: NPCs
 
 * Unlike Legacy, most gear is not locked behind a level requirement. However, some NPCs will refuse to sell you items if you are below a specific rank.
 
-* Every Vendor sells common items, like consumables and resources. You can buy as many common items as you want at the same price, but the price for gear gets more expensive with each purchase.
-
 * Some items—even if they're common—will be in limited stock, but the price rule still applies to them.
 
 * Most Vendors have a unique gear/item or upgrade(s) that can't be found elsewhere.
@@ -272,6 +266,8 @@ Time trials are short courses that require players to go from point A to B withi
 
 * Most districts will have up to 6 time trials.
 
+* A number of races are chosen from a pre-existing pool every week. Accompanying these races are leaderboards, complete with a friend filter and ghost replays. Rewards for completing weekly races are based on your overall placement in the leaderboard at the end of the week.
+
 * The total rank stars earned from a medal includes all preceding medals.
 
 * This means that a platinum medal will reward a player with a full rank up.
@@ -290,7 +286,7 @@ Ranks indicate how skilled a player is at parkour.
 
 A player will rank up when obtaining over 10 rank stars. You can obtain them via:
 
-* Races
+* Races (the below information is outdated)
 
 * Time trial medals (240)
 

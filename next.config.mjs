@@ -47,6 +47,7 @@ const config = {
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.discordapp.com' },
       { protocol: 'https', hostname: 'assets.parkourreborn.com' },
+      { protocol: 'https', hostname: 'static.wikitide.net', pathname: '/parkourrebornwiki/**' },
     ],
   },
   async headers() {

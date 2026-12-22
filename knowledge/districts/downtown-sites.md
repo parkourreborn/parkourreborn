@@ -17,7 +17,6 @@ tags:
 wiki_aliases:
   - downtown/sites
   - gym
-  - downtown athletics
   - oasis
   - old tutorial
 ---
@@ -40,46 +39,6 @@ Information on less important sites which aren't significant enough to have thei
 * Type: Site (Building)
 * Located: North of the Tutorial, Oasis is an interior garden that appears to be an exhibit of sorts, with many chairs and tables for relaxation purposes.
 
-## Downtown Athletics
-
-### Type
-
-Site (Interior)
-
-### Located
-
-South of the Tutorial
-
-Downtown Athletics is a gym containing various workout equipment and exercise spots, such as dumbbells, sports mats, and monkey bars.
-
-#### Trivia
-
-* Downtown Athletics is the largest single-floored interior so far.
-
-* It was previously just called 'Gym' before alpha 1.5.
-
-* The wall run spot to the left of the entrance originally had three walls instead of the current two. This was the case even before the Drifter Glove was introduced.
-
-#### Gallery
-
-Entrance
-
-Inside
- (Angle 1/3)
-
-Inside
- (Angle 2/3)
-
-Inside
- (Angle 3/3)
-
-#### Teasers
-
-First Sneak Peek
-
-Second Sneak Peek
-
-### Old Tutorial
 ## Old Tutorial
 
 ### Type
@@ -121,25 +80,6 @@ Old Tutorial (3/5)
 Old Tutorial (4/5)
 
 Old Tutorial (5/5)
-
-### Crystal Interior
-## Crystal Interior
-
-### Type
-
-Site (Hideout/Interior)
-
-### Located
-
-Crystal time trial
-
-The Crystal Interior refers to an indoor space at the Crystal time trial. It appears to be a lounging/hideout area for players in the area, and features general furniture (couch, television, seating) and decorative props.
-
-#### Trivia
-
-* Some players may consider this interior one of the more significant additions of alpha 1.73, as it's located near spawn and the Crystal time trial, a popular area.
-
-#### Gallery
 
  GL Tower CORPORATION [Link]
 

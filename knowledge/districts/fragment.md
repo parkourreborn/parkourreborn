@@ -32,13 +32,7 @@ Checkpoints
 
 Fragment is a district within the map of the game. It is the third one to be added overall, and the first during the alpha stage. Fragment is a modern-day business district characterized by corporate office buildings and sleek skyscrapers that tower over players, with many explorable interiors. Some of the buildings within Fragment appear to be under renovation, as indicated by the red/blue scaffolding surrounding them, along with various construction-related equipment, such as standing ladders.
 
-## Highrise
-
-Highrise is a sector within Fragment, making up 20% of the district. It contains Fragment's challenge tower, Zephyr, which is currently the tallest tower in the game as of alpha 1.5. Highrise is located towards the northern part of the district, and is made up of multiple interconnected buildings.
-
-The exterior of Highrise consists of tall modern buildings made up of white concrete, glass, and a blue/green color scheme. There are long vertical billboards placed throughout, along with Zephyr's name displayed in both English and Greek letters.
-
-Fragment's third respawn transceiver is located here, and players will have to climb to the top of Zephyr to reach it.
+Fragment received a large rework and expansion in Beta 1.0, introducing over 20 new interiors and two new sub-districts, Uptown and Diffract. The update also introduced Polaris, Fragment's newest respawn transceiver tower.
 
 ## Sites
 
@@ -48,8 +42,32 @@ Legacy Foundation
 
 Crest
 
+Polaris
+
 Aven
 Point of Interest
+
+## Sub-districts
+
+### Highrise
+
+Highrise is a sub-district within Fragment. It contains Fragment's challenge tower, Zephyr, which was the tallest climbable tower in the game upon its release in alpha 1.5. Highrise is located towards the northern part of the district, is made up of multiple interconnected buildings, and borders Stack and Axiom (unreleased.
+
+The exterior of Highrise consists of tall modern buildings made up of white concrete, glass, and a blue/green colour scheme. There are long vertical billboards placed throughout, along with Zephyr's name displayed in both English and Greek letters.
+
+Fragment's third respawn transceiver is located here, and players will have to climb to the top of Zephyr to reach it.
+
+### Uptown
+
+Uptown is a sub-district of Fragment as a result of its rework. It'slocated next to Apollo, and was added in beta 1.0. The area is situated near the borders of Downtown and Vertex.
+
+### Diffract
+
+Diffract is a sub-district of Fragment towards the southeastern border. It's next to Polaris, and was added in beta 1.0. Polaris houses a respawn transceiver and was introduced alongside the rework of the district.
+
+### Saorise
+
+Although not titled a "sub-district", the Saorise area is a recognizable part of Fragment that was also revamped in beta 1.0. It sits right in fron of Zephyr, and the general name/area most likely come from the Saorise checkpoint.
 
 ## Trivia
 
@@ -57,7 +75,7 @@ Point of Interest
 
 * Fragment was released on August 30th, 2024 at 5 PM EST during alpha 1.3.
 
-* Fragment has the most amount of interiors (19) out of every district, giving it one of the largest explorable plains.
+* Prior to Beta 1.0, Fragment had 19 interiors. Over 20 new interiors were added with the rework, giving it one of the largest explorable plains.
 
 * Many of the interiors were inaccessible when alpha 1.3 came out, since the builders were focusing on completing the exteriors first.
 
@@ -69,17 +87,17 @@ Point of Interest
 
 * Fragment's third teaser image, shown in the gallery below, is one of the very few to showcase multiple districts at once, those being Fragment itself and Skyarc.
 
-* A common misconception about Fragment is that it is a nod to Legacy. This is in fact false, and was only a rumor that occurred due to certain similarities between Fragment and Treximea (Legacy's city).
+* A common misconception about Fragment is that it is a nod to Legacy. This is in fact false, and was only a rumour that occurred due to certain similarities between Fragment and Treximea (Legacy's city).
 
 * There is, however, a building named "Legacy Foundation" within the district.
 
-* Fragment has a few large vents that lift you upwards, similar to the ones introduced in Stack. One of them is inbetween the Paneful Pulp and Heartbreak checkpoints. The other known was is south of the Nest checkpoint.
-
-* Fragment is so far the only district to have no cranes.
+* Prior to beta 1.0, Fragment only had a few large AC/vents that boosted your movement. There is much more now.
 
 * Fragment received an animated district title in alpha 1.72, making it the second district to get one after Downtown.
 
-* Fragment will be receiving another revamp in a future update, making it approximately the third time it has been reworked/overhauled in some way.
+* Fragment received another revamp in Beta 1.0 (lead by freelance developer FanatiX), making it approximately the third time it has been reworked/overhauled in some way.
+
+* Three time trials (Gale, Grip, and Umbrel) were removed following the rework, alongside the addition of Turbine and Concrete Canyon.
 
 ## Gallery
 
@@ -216,7 +234,8 @@ Important Fragment facts:
   * Vendors: 1
   * TBD: 1
 * Released August 30, 2024 at 5 PM EST during alpha 1.3
-* Has the most interiors of any district: 19
+* Reworked and expanded in Beta 1.0, with more than 20 new interiors (it had 19 before)
+* Sub-districts: Highrise, Uptown and Diffract
 * Highrise sector makes up 20% of the district
 * Highrise contains Zephyr, the challenge tower
 * Fragment is likely Verna’s center of business, trade, and finance
@@ -227,6 +246,7 @@ Important Fragment facts:
 
 Important Fragment sites and areas:
 * Zephyr
+* Polaris
 * Legacy Foundation
 * Crest
 * Aven

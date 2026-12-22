@@ -6,6 +6,7 @@ aliases:
   - challenges in downtown
   - dash training
   - advancement alpha
+  - even higher
 tags:
   - missions
   - challenges
@@ -16,8 +17,9 @@ tags:
 
 | Challenge | Difficulty | Teaches / Purpose | Location | Checkpoints | Time | Reward | Requirements / Notes |
 | :---- | ----: | :---- | :---- | ----: | ----: | ----: | :---- |
-| Dash Training | Basic | Learn Dash | Northeast from Riser | 3 | 19.000 | 2 Rank Stars | Unlocks/teaches Dash |
-| The Art of Powerslide | Basic | Learn Powerslide | West from Solar | 3 | 15.000 | 2 Rank Stars | Unlocks/teaches Powerslide |
-| Dropper | Moderate | Learn Dropdown | North from Apollo | 5 | 18.000 | 2 Rank Stars | Unlocks/teaches Dropdown |
-| A Longer Jump | Moderate | Learn Long Jump | West from The Art of Powerslide | 5 | 30.000 | 3 Rank Stars | Rank required: 2 |
-| Advancement Alpha | Tough | Rank cap increase | Northeast from Apollo | 4 | 65.000 | 10 Rank Stars | Rank cap +10 |
+| Dash Training | Basic | Learn Dash | Northeast from Riser | 3 | No limit | 2 Rank Stars | |
+| The Art of Powerslide | Basic | Learn Powerslide | West from Solar | 4 | No limit | 2 Rank Stars | |
+| Dropper | Moderate | Learn Dropdown | North from Apollo | 3 | No limit | 2 Rank Stars | Wall movements disabled |
+| Even Higher | Basic | Learn Coil | In a building south of Derek's building | 4 | No limit | 2 Rank Stars | |
+| A Longer Jump | Tough | Learn Afterboost and Long Jump | West from The Art of Powerslide | 4 | No limit | 3 Rank Stars | No rank needed since Beta 1.0 |
+| Advancement Alpha | Tough | Rank cap increase | Northeast from Apollo | 4 | 65.000 | 10 Rank Stars | Needs Chain since Beta 1.0; Rank cap +10 |

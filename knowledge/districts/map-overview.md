@@ -97,6 +97,9 @@ NPC Area
 Mantra's Hideout
 NPC Area
 
+Quartz Hideout
+NPC Area
+
  DIRWIK
 
 Artemis
@@ -120,8 +123,8 @@ Point of Interest
 The Highpoint
 Point of Interest
 
-Dirwik Coffee Co.
-Point of Interest
+Dirwik Café
+NPC Area
 
 Connor's Workshop
 NPC Area
@@ -151,6 +154,8 @@ Crest
 
 Aven
 Point of Interest
+
+Polaris
 
  STACK
 

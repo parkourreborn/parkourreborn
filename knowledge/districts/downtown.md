@@ -25,7 +25,7 @@ Checkpoints
 ## Info
 * Type: District
 * Located: Center of Verna
-* NPCs: 4 in Total, Vendors: 1, Quest: 1, Tbd: 2, | 3Spawn Regions | 6Time Trials | 5Challenges | 53Checkpoints |
+* NPCs: 4 in Total, Vendors: 2, Quest: 5, Tbd: 2, | 3Spawn Regions | 6Time Trials | 6Challenges | ???Checkpoints |
 
 ## Overview
 
@@ -59,7 +59,7 @@ Corporation
 Derek's Workshop
 NPC Area
 
-Mantra's Hideout
+Quartz Hideout
 NPC Area
 
 ## Trivia
@@ -68,9 +68,7 @@ NPC Area
 
 * Downtown is where players spawn in when they first join the game, as it houses the Tutorial.
 
-* Downtown will be the first entirely completed district, having only a bit of progress left.
-
-* Downtown was the first district to have its title animated. The titles either haven't been animated yet, or were animated later.
+* Downtown was the first district to have its title animated. The other titles were animated later.
 
 * Downtown is the only district that gives 10 rank stars when entering it; the rest only give 5.
 

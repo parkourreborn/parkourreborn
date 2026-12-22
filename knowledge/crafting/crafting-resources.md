@@ -53,6 +53,7 @@ wiki_aliases:
   - bounding fluctuator
   - frame extension unit
   - hook latch
+  - kinetic fabric
   - resources
   - nanotube cable
   - magnetized alloy hook
@@ -65,7 +66,6 @@ wiki_aliases:
   - rail trigger
   - magnetomotive calibrator
   - magnetic coil
-  - kinetic fabric
   - static fuse cable
   - slickwrap
   - work gloves
@@ -78,9 +78,10 @@ wiki_aliases:
 
 <!-- wiki:start page="Crafting" (synced from parkourreborn.wiki by npm run kb:wiki; text between these markers is replaced on every sync) -->
 
-Crafting is the primary mechanic in Reborn that allows players to obtain gear. Resources are either dispersed around the map at fixed spawn locations, or sold by NPC vendors for credits and tokens. Collecting from both of these sources are necessary to craft higher and higher tier gear.
+Crafting is the one of the mechanics in Reborn that allows players to obtain gear. Resources are either dispersed around the map at fixed spawn locations, or sold by NPC vendors for credits and tokens.
 
-NOTE: Not all gears are obtained via crafting. For more information on a gear, view its dedicated page.
+NOTE: Not all gears are obtained via crafting.
+ For obtainment information on a gear, view its dedicated page.
 
 ## Overview
 
@@ -269,19 +270,13 @@ BASECLIMBER ICLIMBER IIDRIFTER IDRIFTER II
  Outer parts can be placed in any order
 
 ### Work Gloves Core
-Type: Resource. Total in the game: 2.
+Type: Resource. Total in the game: 1.
 
 Work Gloves 1
 
 In Dirwik, on a pile of dark gray bricks/slabs next to the crane near PRK Tech.
 
 Nearest checkpoints: Construction Site
-
-Work Gloves 2
-
-In Dirwik, on a glass table on a building between Dirwik Suburbs checkpoint and Dirwik Construction.
-
-Nearest checkpoints: Dirwik Construction • Dirwik Suburbs
 
 ### Duct Tape
 Type: Resource. Total in the game: 2.
@@ -303,19 +298,13 @@ Stock: 1
 Nearest checkpoints: Solar time trial • Cosmic • Solar Vintage
 
 ### Rugged Synthetics
-Type: Resource. Total in the game: 8.
+Type: Resource. Total in the game: 5.
 
 Rugged Synthetics 1
 
 Inside the building where The Art of Powerslide challenge goes through.
 
 Nearest checkpoints: The Art of Powerslide challenge • The Art of Interiors
-
-Rugged Synthetics 2
-
-In an interior of a tall building in the southern part of Fragment, south of Grip time trial.
-
-Nearest checkpoints: Grip time trial • Heartbreak
 
 Rugged Synthetics 3
 
@@ -325,7 +314,7 @@ Nearest checkpoints: Preparation
 
 Rugged Synthetics 4
 
-Bought from Derek for 1,200 or 50 (credits or tokens), stock 4.
+Bought from Derek for 1,200 or 50 (credits or tokens), stock 2.
 
 Nearest checkpoints: Solar time trial • Cosmic • Solar Vintage
 
@@ -547,6 +536,8 @@ Magnetomotive Calibrator 1
 
 Located in a blue storage container on the ground near Apollo, in front of the Appalling building checkpoint.
 
+### Outdated
+
 Springhook
 
  Core (Right Arm)
@@ -640,7 +631,7 @@ Type: Component
  Total: 7
 
 Grappler Mechanisms' [Shop (Stock: 3)]
- Bought from Derek for 2,250 or 30.
+ Bought from Derek for 2,250 credits or 30 tokens.
 
 Grappler Mechanisms 1
  Inside PRK Tech, on top of one of the light beams above the first floor.

@@ -13,6 +13,8 @@ tags:
   - upgrades
 ---
 
+Since Beta 1.0 you get the Springhook and Powered Springhook I through Connor's quests in Dirwik. The recipes below are from before that update, and it is not confirmed that they still work.
+
 ## Base Springhook
 Slot:
 * Core

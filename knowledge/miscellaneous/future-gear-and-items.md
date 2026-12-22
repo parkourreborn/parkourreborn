@@ -6,6 +6,10 @@ aliases:
   - upcoming gear
   - quickbelt
   - planned items
+  - boost belt
+  - dash belt
+  - charge rail
+  - springhook upgrade path
 tags:
   - miscellaneous
   - future
@@ -57,3 +61,13 @@ Possible paths:
 Important:
 * Boost Belt is not Quickbelt.
 * It may be scrapped.
+* How it works is not confirmed. It is not in the Beta 1.0 patch notes.
+
+## Charge Rail
+A Mag Rail path the developers once said they were working on.
+* It is not in the Beta 1.0 patch notes, which added the Bounce Rail as the second Mag Rail path.
+* Whether it is still planned, and how it would work, is not confirmed.
+
+## Second Springhook path
+The Springhook has one known path, Powered Springhook.
+* A second path is not confirmed, and nothing official says what it would do.

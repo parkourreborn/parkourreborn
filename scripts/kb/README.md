@@ -14,7 +14,7 @@ Reborn AI answers game questions from the markdown in `knowledge/`. `scripts/kb/
 
 ## Syncing from the wiki
 
-`scripts/kb/sync-wiki.mjs` reads the wiki through its MediaWiki API (`https://parkourreborn.wiki/w/api.php`). `scripts/kb/wiki-pages.mjs` says which wiki page feeds which doc. Every entry of the wiki's Update Logs also becomes its own doc in `knowledge/updates/`, and the update timeline is rebuilt from them.
+`scripts/kb/sync-wiki.mjs` reads the wiki through its MediaWiki API (`https://parkourreborn.wiki/w/api.php`). `scripts/kb/wiki-pages.mjs` says which wiki page feeds which doc. Every entry of the wiki's Update Logs also becomes its own doc in `knowledge/updates/`, and the update timeline is rebuilt from them. Beta, Alpha and Pre-Alpha entries get their own files (`beta-1-0.md`, `alpha-1-0.md`), and a plain "1.0 patch notes" points to the newest stage with that version.
 
 The sync only writes what it owns, so your own edits are safe:
 
@@ -31,7 +31,7 @@ Useful flags: `node scripts/kb/sync-wiki.mjs --dry` lists what would change with
 
 ### Tool data is not in the KB
 
-Anything a Reborn AI tool fetches live stays out of `knowledge/`, because it changes over time and a KB copy would go stale. That covers techs (the tech list), time-trial medal times and difficulties (the time trials tool), and world records, leaderboards and players' scores (Wasans). The sync keeps the wiki's Movement page up to its abilities and mechanics, cutting everything from the "Gearless" techs tab on (`cutFrom` in `wiki-pages.mjs`), and writes the Races page's trial table with locations only. The wiki's Community Techniques page isn't synced. The KB keeps what no tool knows, like where each trial is: the time trials tool reads trial locations from the district pages in `knowledge/time-trials/`.
+Anything a Reborn AI tool fetches live stays out of `knowledge/`, because it changes over time and a KB copy would go stale. That covers techs (the tech list), which time trials are active and their medal times and difficulties (the time trials tool), this week's races (the weekly races tool, read from the wiki's Races page), and world records, leaderboards and players' scores (Wasans). The sync keeps the wiki's Movement page up to its abilities and mechanics, cutting everything from the "Gearless" techs tab on (`cutFrom` in `wiki-pages.mjs`), and writes the Races page's trial table with locations only. The wiki's Community Techniques page isn't synced. The KB keeps what no tool knows, like where each trial is: the time trials tool reads trial locations from the district pages in `knowledge/time-trials/`.
 
 ## Retrieval eval
 

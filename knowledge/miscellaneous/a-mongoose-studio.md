@@ -46,7 +46,7 @@ A strike indicates an ex-employee. Most employees naturally have playtester too.
 
 * Buq0 (Lead World Designer)
 
-* Highlandyrr (Assistant Manager | World Designer)
+* Highlandyrr (World Designer)
 
 * Umbrel (3D Modeling | Environmental Artist)
 

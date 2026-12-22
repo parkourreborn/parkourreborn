@@ -134,8 +134,6 @@ PrimaryUnlisted
 
 * Before the game had its own custom-made soundtrack, it used Downtown Binary's Aurora Album.
 
-* The full Reborn soundtrack will be released onto Spotify at some point.
-
 * Prior to alpha 1.73 the keybind for 'HIDE UI' in controls is set to KeypadMinus—which does not have a proper icon—and thus showed as an "ERROR" instead.
 
 * The Coffee theme gives a noticeable tint to the white UI characters. Jet Black has a similar tint, but it's less noticeable. Every other UI theme doesn't have a tint effect.

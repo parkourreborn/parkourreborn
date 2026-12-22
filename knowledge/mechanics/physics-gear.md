@@ -38,6 +38,8 @@ tags:
 
 ### Mag Rail
 
+**Before Beta 1.0.** Beta 1.0 reworked the Launch Rail, added the Bounce Rail and changed the Springhook. The Mag Rail and Springhook numbers here were measured before that update and are not confirmed for the current version. The Mag Rail gear page lists what each level does now.
+
 - **Base (no upgrade): mag slap**, only while wallrunning. You are launched along your facing direction, with the camera pitch clamped to between about −17° and +9°, at max(**75**, your flat speed). The wallrun's state is kept.
 - **Launch Rail** (level 1 launches outward at 45°, level 2 at 90°, +1 ammo, and a wallrun charge refilled on use):
   - **Wallrun launch:** away from the wall and in your look direction, at 75 × 1.05 (level 1), × 1.1 (level 2), or × 1.05 to 1.15 by speed (level 3: 1.15 above 30, 1.1 above 28), or your flat speed if higher.

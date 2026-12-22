@@ -14,10 +14,12 @@ tags:
   - overview
 ---
 
-Races are short courses spread across Verna. They are divided into three main types:
+Races are short courses spread across Verna. The types are:
 
-* Time Trials
-* Challenges
-* PvP Races
+* **Time Trials**: fixed courses with bronze, silver, gold and platinum medals.
+* **Weekly Races**: a new set every week for rank 5 and up, with a qualifying time and a leaderboard.
+* **Ability trials**: courses that teach an ability. Since Beta 1.0 they have no time limit and show hints and a ghost.
+* **Advancement challenges** (Alpha, Beta, Gamma): timed courses that raise the rank cap by 10.
+* **PvP Races**: races players start against each other.
 
-Time trials and challenges are fixed courses in the world. PvP races are player-created races against other players.
+Beta 1.0 also added the Collection type, where you collect every point in any order. It is used in weekly races.

@@ -36,12 +36,15 @@ Rank stars are cumulative. A Platinum medal counts as a full rank-up worth of st
 
 Players can teleport to time trials they have interacted with.
 
-There are five difficulty levels:
+There are six difficulty levels:
 
 * Basic
 * Moderate
 * Tough
 * Advanced
 * Insane
+* Extreme
+
+Beta 1.0 added the trials Turbine and Concrete Canyon in Fragment and Cardinal in Dirwik. The patch notes also name "Fractal" and "Hybrid" as new trials, but no trial with those names is known, so they may have been renamed.
 
 Time trials are gearless. They are one of the main places where pure gearless movement, exact route execution, and world record routing matter.

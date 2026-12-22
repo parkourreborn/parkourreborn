@@ -28,21 +28,29 @@ Skins
 * Type: Core
 * Source: Crafting
 * Base Recipe: Work Gloves [x1], Duct Tape [x1], Rugged Synthetics [x3]
-* Store cost: Base: 120, Climber I: 175, Climber II: 210, Drifter I: 175, Drifter II: 210, The Glove is a core gear strapped onto the right arm. When equipped, it affects the user's wall climbing and wall running.
+* Store cost: Base: 120, Climber I: 175, Climber II: 210, Drifter I: 175, Drifter II: 210
 
 ## Overview
 
-There are enough resources to craft two Gloves. One can be upgraded towards the drifter path (up to level 2), and the other towards the climber path (up to level 2). Each Glove can only follow one upgrade path, which cannot be changed once crafted.
+The Glove is a core gear strapped onto the right arm. When equipped, it affects the user's wall climbing and wall running. The Glove has two upgrade paths, Climber and Drifter, each with two upgrade levels. Each Glove can only follow one upgrade path, which cannot be changed once crafted.
 
-The base Glove can be crafted with resources found throughout the map and bought from vendors:
+## Obtainment
 
-1 Work Gloves (middle)
+* Base: Crafting and NPC (read below)
 
-1 Duct Tape (side)
+* Drifter I: Crafting
 
-3 Rugged Synthetics (sides)
+* Drifter II: Crafting
 
-It can also be bought from the store, with the base Glove costing 120, Climber I/Drifter I costing 175, and Climber II/Drifter II costing 210.
+* Climber I: Crafting
+
+* Climber II: Crafting
+
+There are enough resources to get 2 Base Gloves (one through the NPC Solana, and the other through crafting. This means it's possible to get both Climber and Drifter.
+
+### Base Glove - NPC
+
+One of the Base Gloves can be purchased from Solana at the Quartz Runner's Hideout in Downtown for 1,500 credits or 100 tokens. She has one Glove in stock. Players are introduced to Solana and her shop during the First Gear quest. The player must first talk to Charlie, who explains the two gear options available: the Glove and Zipline Hook. The palyer can then speak to Solana, purchase the gear, and equip it from the inventory.
 
 ## Upgrades
 
@@ -93,6 +101,8 @@ The Glove is a very versatile gear, essentially buffing your two main base movem
 * The Legacy skin can be applied to the Glove, resembling the same look as the first glove from PARKOUR Legacy.
 
 * The Glove is the first gear where all of its upgrade levels for both paths are obtainable.
+
+* The Player can have 3 Gloves if they had the 2 Gloves before Beta 1.0.
 
 ## Gallery
 

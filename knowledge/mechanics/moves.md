@@ -278,7 +278,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Aliases:** mag redirect
 - **Kind:** basic
 - **Inputs:** Use Augment (in the air near a wall or object)
-- **Needs:** Launch Rail; airborne and not wallrunning; a 7 × 5 × 7 stud box around you touching geometry; up speed above −100; mag bounce available (refreshed by the ground, coyote time, starting any wallrun or wall climb, any wall jump or bounce, wall boost and wall kick). A press up to 0.15 s early is buffered.
+- **Needs:** Launch Rail before Beta 1.0; since then bouncing is listed under the Bounce Rail, and whether Launch Rail still bounces is unconfirmed. Airborne and not wallrunning; a 7 × 5 × 7 stud box around you touching geometry; up speed above −100; mag bounce available (refreshed by the ground, coyote time, starting any wallrun or wall climb, any wall jump or bounce, wall boost and wall kick). A press up to 0.15 s early is buffered.
 - **Effect:** Points your whole 3D speed in your look direction (augment with a push equal to your flat speed), then sets up speed to max(40, your up speed before). Your flat speed becomes close to your full 3D speed. **While rising, this increases your total speed.** Looking level or slightly down gives the most flat speed.
 - **Speed:** 60 flat, 0 up becomes 60 flat, 40 up; 155 total rising (125 flat, 92 up) becomes about 155 flat, 92 up.
 - **State after:** Unchanged
@@ -303,7 +303,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Aliases:** mag jump
 - **Kind:** basic
 - **Inputs:** Use Augment (aiming at a swing point)
-- **Needs:** Launch Rail; airborne; not near geometry (otherwise you mag bounce); a swing point within 100 (125 at level 2) near your aim.
+- **Needs:** Launch Rail before Beta 1.0; since then pulling to drones is listed under the Bounce Rail, and whether Launch Rail still does it is unconfirmed. Airborne; not near geometry (otherwise you mag bounce); a swing point within 100 (125 at level 2) near your aim.
 - **Effect:** Sets your velocity toward the point.
 - **Speed:** max(75 (85 at level 2), flat speed).
 - **State after:** Falling

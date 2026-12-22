@@ -16,7 +16,13 @@ tags:
 
 <!-- wiki:start page="Update Logs" (synced from parkourreborn.wiki by npm run kb:wiki; text between these markers is replaced on every sync) -->
 
-These are recorded release dates. Each version also has its own patch notes page (for example "Alpha 1.73 Patch Notes"). Alpha and Pre-Alpha are separate stages; the same version number can appear in both. The newest update is Alpha 1.731 (October 17, 2026).
+These are recorded release dates. Each version also has its own patch notes page (for example "Alpha 1.73 Patch Notes"). Beta, Alpha and Pre-Alpha are separate stages; the same version number can appear in more than one. The newest update is Beta 1.0 (December 19, 2026).
+
+## Beta Updates
+
+| Version | Date | Stage |
+| :---- | :---- | :---- |
+| 1.0 | December 19, 2026 | Christmas Beta |
 
 ## Alpha Updates
 

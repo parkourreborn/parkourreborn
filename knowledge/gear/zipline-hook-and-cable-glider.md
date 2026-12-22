@@ -36,10 +36,10 @@ Compound
 ### Source
 
 * Zipline Hook:
- Derek for 2,500 or 100
+ Solana for 500 credits or 50 tokens
 
 * Cable Glider:
- Petra for 15,000 or 200
+ Petra for 15,000 credits or 200 tokens
 
 ### Audio
 
@@ -47,7 +47,7 @@ Compound
 
 ## Overview
 
-The Zipline Hook and Cable Glider are gears that both allow you to ride ziplines, and is necessary to do so. The Zipline Hook is a small metallic hook that can be obtained by Derek for 2,500 or 100, and the Cable Glider is a mechanical version of it obtained by Petra for 15,000 or 200. After a certain threshold, you begin to rapidly gain momentum as you continue to use it. As of now, only the base version and first level of Cable Glider are obtainable.
+The Zipline Hook and Cable Glider are gears that both allow you to ride ziplines, and is necessary to do so. The Zipline Hook is a small metallic hook that can be obtained by Solana for 500 credits or 50 tokens, and the Cable Glider is a mechanical version of it obtained by Petra for 15,000 credits or 200 tokens. After a certain threshold, you begin to rapidly gain momentum as you continue to use it. As of now, only the base version and first level of Cable Glider are obtainable.
 
 ## Upgrades
 
@@ -83,11 +83,13 @@ Although the Zipline Hook isn't as game-changing as most other gear due to being
 
 * Prior to alpha 1.52, no zipline gear could be bought from the store.
 
+* Before beta 1.0, the Zipline Hook was sold by Derek.
+
 ## Gallery
 
-Zipline Hook obtainment from Derek's Shop for 2,500 or 100
+Zipline Hook obtainment from Solana's Shop for 500 credits or 50 tokens
 
-Cable Glider obtainment from Petra's Shop for 15,000 or 200
+Cable Glider obtainment from Petra's Shop for 15,000 credits or 200 tokens
 
 Zipline Hook Model
 
@@ -99,9 +101,9 @@ Cable Glider Model
 
 Zipline Hook and Cable Glider allow the player to ride ziplines.
 
-Zipline Hook can be obtained from Derek for:
-* 2,500 Credits
-* or 100 Tokens
+Zipline Hook can be bought from Solana in the Quartz Hideout (Downtown) for:
+* 500 Credits
+* or 50 Tokens
 
 Cable Glider can be obtained from Petra for:
 * 15,000 Credits

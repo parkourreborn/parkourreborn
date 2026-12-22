@@ -14,18 +14,7 @@ tags:
   - binoculars
 ---
 
-Minimum rank:
-* 5
+Derek's old Discover Landmarks questline (Legacy Foundation, PRK Tech, Apollo, Crystal, The Highpoint, GL Tower and Vertigo) was removed in Beta 1.0.
 
-Reward:
-* Binoculars at the end
-
-| Quest | Task | Reward |
-| :---- | :---- | ----: |
-| Scale Legacy Foundation | Reach top of Legacy Foundation | 100 XP |
-| Scale PRK Tech | Reach top of PRK Tech | 100 XP |
-| Reach the top of Apollo Tower | Reach top of Apollo | 100 XP |
-| Locate Crystal | Visit Crystal building | 100 XP |
-| Locate the Highpoint | Visit The Highpoint | 100 XP |
-| Discover hidden dropoff at GL Tower | Visit GL Tower dropoff location | 100 XP |
-| Reach the top of Vertigo Tower | Reach top of Vertigo | Binoculars |
+* **Binoculars** now come from the Climb Vertigo questline.
+* Derek still gives you the Runner Phone during Julian's Welcome to Verna quest. You need to have finished the A Longer Jump ability trial and show him a long jump.

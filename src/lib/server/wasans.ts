@@ -133,13 +133,17 @@ export const wasans = {
 type IndexedPlayer = { uuid: string; name: string; discordId: string; score: number; rank: number };
 
 // Every player Wasans knows (a few hundred), for turning a name or a Discord
-// id into a player. Two pages of 200 cover today's list with room to grow.
+// id into a player. A page that fails fails the whole list: a player missing
+// from half a list would look like they don't exist.
 export async function playerIndex(): Promise<IndexedPlayer[]> {
-  const pages = await Promise.all([1, 2, 3].map((page) => cached<WasansPlayer[]>(`players?page=${page}&limit=200`, 300).catch(() => null)));
+  const load = (page: number) => cached<WasansPlayer[]>(`players?page=${page}&limit=200`, 300);
+  const first = await load(1);
+  const more = Math.min(5, Math.ceil((first.total ?? 0) / 200)) - 1;
+  const pages = [first, ...await Promise.all(Array.from({ length: Math.max(0, more) }, (_, index) => load(index + 2)))];
   const seen = new Set<string>();
   const players: IndexedPlayer[] = [];
   for (const page of pages) {
-    for (const player of page?.data ?? []) {
+    for (const player of page.data) {
       if (!player.uuid || seen.has(player.uuid)) continue;
       seen.add(player.uuid);
       players.push({
@@ -158,8 +162,9 @@ export async function findPlayer(name: string) {
   const wanted = name.trim().toLowerCase();
   if (!wanted) return null;
   const players = await playerIndex();
+  const plain = wanted.replace(/[^a-z0-9]/g, '');
   return players.find((player) => player.name.toLowerCase() === wanted)
-    ?? players.find((player) => player.name.toLowerCase().replace(/[^a-z0-9]/g, '') === wanted.replace(/[^a-z0-9]/g, ''))
+    ?? (plain ? players.find((player) => player.name.toLowerCase().replace(/[^a-z0-9]/g, '') === plain) : null)
     ?? null;
 }
 
@@ -168,8 +173,13 @@ export async function playerByDiscord(discordId: string) {
   return (await playerIndex()).find((player) => player.discordId === discordId) ?? null;
 }
 
-// Raw world records in the shape /api/wrs has always returned.
+// Raw world records in the shape /api/wrs has always returned, plus how many
+// trials Wasans averages a score over.
 export async function worldRecordsRaw() {
-  const { data, checkedAt } = await wasans.worldRecords();
-  return { raw: { data }, checkedAt };
+  const [{ data, checkedAt }, stats] = await Promise.all([
+    wasans.worldRecords(),
+    wasans.siteStats('30d').catch(() => null),
+  ]);
+  const counted = stats?.data.players?.counted_trials;
+  return { raw: { data, ...(counted ? { counted } : {}) }, checkedAt };
 }

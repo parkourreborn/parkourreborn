@@ -29,13 +29,16 @@ tags:
 * Asylum
 
 ## Main Vendors
-* Derek — Downtown, resources, Runner Phone, Zipline Hook
+* Derek — Downtown, resources, Runner Phone
+* Solana — Downtown, Glove, Zipline Hook
 * Petra — Dirwik, Grappler resources, Cable Glider
-* Connor — Dirwik, Springhook resources
-* Harper — Fragment, Mag Rail resources
+* Connor — Dirwik, Springhook quests and resources
+* Harper — Fragment, Mag Rail resources, Launch Rail III, Bounce Rail
+* ??? — Stack (Foundry), Yank and Swing Grappler III
 
-## Main Quest NPC
+## Main Quest NPCs
 * Julian — Downtown, starts runner progression and deliveries
+* Brokowski — Downtown, movement abilities
 
 ## TBD NPCs
 * Mike — Downtown
@@ -57,3 +60,4 @@ tags:
 * Speedplay: velocity conversion and freerun decision-making
 * Trials: gearless route execution
 * PvP races: racing to dynamic endpoints
+* Weekly races: new races every week with leaderboards, from rank 5
