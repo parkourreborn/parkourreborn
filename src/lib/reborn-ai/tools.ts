@@ -363,6 +363,7 @@ export function createToolkit(viewer: Viewer = null) {
       submissionUrl: record.submissionUrl,
       videoUrl: record.videoUrl,
     })));
+    if (args.trial && !results.length) return { note: noRecord(args.trial) };
     if (results.length || !args.summary) return results;
 
     // No single trial asked about: hand over the whole board plus the
@@ -481,7 +482,9 @@ export function createToolkit(viewer: Viewer = null) {
           .map((row, index) => ({ rank: row.rank ?? index + 1, player: row.player_name, combo: row.combo_count.toLocaleString('en-US'), setOn: day(row.date) })),
       };
     }));
-    suggest(boards.map((board) => ({
+    const [first] = boards;
+    if (boards.length === 1 && !first.top.length) return { category: first.category, note: 'Nobody has a combo in this category on Wasans yet.' };
+    suggest(boards.filter((board) => board.top.length).map((board) => ({
       type: 'leaderboard',
       title: `${board.category} combo leaderboard`,
       subtitle: board.players ? `${board.players} players` : undefined,

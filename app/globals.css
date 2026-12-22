@@ -6384,6 +6384,10 @@ body:has(.hub-page--wide) .analytics-notice {
   gap: 10px;
 }
 
+.tt-row {
+  height: auto;
+}
+
 .tt-import {
   display: flex;
   align-items: flex-end;

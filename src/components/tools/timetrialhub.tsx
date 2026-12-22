@@ -308,7 +308,7 @@ function TrialTimes() {
       <section className="tt-summary">
         <Card className="xp-result xp-result--big tt-average">
           <span>Average Wasans score</span>
-          {recordsLoading ? <Skeleton className="tt-average-skeleton" /> : <strong>{formatWasansScore(average)}</strong>}
+          {recordsLoading ? <Skeleton className="tt-average-skeleton" /> : <strong>{formatWasansScore(recordsError ? null : average)}</strong>}
         </Card>
         <ProfileImport onTimes={fillPbs} onUndo={() => setPbs(beforeImport.current)} />
       </section>
