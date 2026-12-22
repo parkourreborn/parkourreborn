@@ -39,6 +39,8 @@ async function main() {
   await cleanup('aiGaps', 'expiresAt', now);
   await cleanup('discordAuthStates', 'expiresAt', now.toMillis());
   await cleanup('discordLogins', 'expiresAt', now.toMillis());
+  await cleanup('adminAuthStates', 'expiresAtMs', now.toMillis());
+  await cleanup('adminLoginSessions', 'expiresAtMs', now.toMillis());
 }
 
 main().catch((error) => {

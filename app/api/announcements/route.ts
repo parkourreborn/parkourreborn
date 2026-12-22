@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { cdnCache } from '@/lib/server/cache-headers';
 import { getAdminDb } from '@/lib/server/firebase-admin';
 
 export const runtime = 'nodejs';
@@ -23,7 +24,7 @@ export async function GET() {
       .sort((a, b) => b.updatedAt - a.updatedAt || a.id.localeCompare(b.id))
       .map(({ id, title, message }) => ({ id, title, message }));
 
-    return NextResponse.json({ announcements }, { headers: { 'Cache-Control': 'no-store' } });
+    return NextResponse.json({ announcements }, { headers: cdnCache(60, 60) });
   } catch {
     return NextResponse.json({ announcements: [] }, { status: 500, headers: { 'Cache-Control': 'no-store' } });
   }
