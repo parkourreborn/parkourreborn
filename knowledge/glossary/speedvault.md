@@ -15,4 +15,4 @@ tags:
 
 ## Speedvault
 
-A Launch Rail ledge interaction that uses mag bounce into coyote and Powerslide.
+A ledge interaction that uses mag bounce into coyote and Powerslide. Since Beta 1.0, bouncing needs the Bounce Rail.

@@ -55,7 +55,7 @@ With mostly flat speed and little up speed, a powerslide keeps you low and fast 
 **Wall Bounce Flick.** Approach the wall at an angle, start the wall climb (facing within 60° of the wall) holding W, turn the camera so you look along the wall in the direction your speed is travelling, and release within 0.2 s. The angle keeps your vertical up to the 100 cap and stores the excess as along-the-wall speed; the look direction steers more of the result into horizontal. Tables in the Wall Bounce and Flick Physics page.
 *Example:* 150 flat + 40 up at 20°, looking along your direction of travel, gives 124.9 horizontal and 92.2 up, compared with about 31 horizontal and 95 up when bouncing straight on.
 
-**Mag Boing** — Mag Bounce → Wall Bounce → Coyote Time → (Powerslide → Jump). The mag bounce sets 40 up and points your whole speed where you look, so in one input you choose both your approach angle and your upward entry speed. This makes it the best setup for a flick. Starting the wall climb refreshes mag bounce, so you can mag bounce again at the edge of the wall: with level look, your horizontal speed becomes roughly your full 3D speed while your vertical speed is kept (155.2 total becomes about 180 in the the Gear Physics page example).
+**Mag Boing** — Mag Bounce → Wall Bounce → Coyote Time → (Powerslide → Jump). The mag bounce (Bounce Rail, tapped) sets at least 40 up and turns your speed to where you look, so in one input you choose both your approach angle and your upward entry speed. This makes it the best setup for a flick. Every bounce costs 1 ammo, so bouncing again at the edge of the wall needs Bounce Rail II or III.
 
 **Gumpy (Grappler Enhanced Wumpy)** — Grapple → Wall Bounce → Coyote Time, ending with a Slide Jump. Grapple toward the wall: the pull never slows you and gives at least 35 (43.75 or 52.5 with Yank) toward the point, so you hit the wall with much more speed. The wall stores it and the bounce returns it.
 
@@ -76,7 +76,7 @@ With mostly flat speed and little up speed, a powerslide keeps you low and fast 
 
 **Grapple Wavedash** — Grapple → Wall Run → Wall Bounce → Coyote Time, ending with a Slide Jump. As Wavedash, using the grapple to bring more speed into the wallrun.
 
-**Mag Wavedash** — Wall Run → Mag Launch → Mag Bounce → Wall Bounce → Coyote Time, ending with a Slide Jump. A mag launch (75 or more) off the wallrun, then a mag bounce (40 up, speed aimed at the next wall), then the bounce.
+**Mag Wavedash** — Wall Run → Mag Launch → Mag Bounce → Wall Bounce → Coyote Time, ending with a Slide Jump. A mag launch (75 or more) off the wallrun, then a mag bounce (40 up, speed aimed at the next wall), then the bounce. The launch and the bounce are on different Mag Rail paths in Beta 1.0; with the Bounce Rail, bounce off the wallrun instead of launching.
 
 **Pogo** — Wall Run → Coyote Time, ending with a Jump. End the wallrun near the ground with a jump-out (26 up, wallrun speed horizontally, Falling). Either the jump-out happens on the frame you would touch the floor (landing-frame rule, one frame), or the wallrun has already put you on the floor and you jump out within the 0.1 s before it ends (this works at any frame rate). Either way you are grounded while rising at 26 and jump (up to 42), or use another ending.
 
@@ -94,15 +94,17 @@ With mostly flat speed and little up speed, a powerslide keeps you low and fast 
 
 ### Mag Rail family
 
+Bouncing needs the Bounce Rail, and launching off a wallrun or pulling to a drone needs the Launch Rail (the base Mag Rail also launches). Only one can be equipped, so a tech that uses both a mag launch or mag pull and a mag bounce cannot be done the original way in Beta 1.0. With the Bounce Rail, bounce off the wall you are wallrunning on in place of the launch.
+
 **Mag Pogo (Mogo) / Speedvault** — Mag Bounce → Coyote Time → (Powerslide → Jump). A mag bounce next to a ledge sets at least 40 up and aims your speed where you look. The state is unchanged (Falling), so you rise past the ledge and catch coyote time. The bank is roughly sqrt(flat² + up²), so this is a reliable way to bank 40 or more of upward speed.
 
-**Dropdash (Speedvault)** — Mag Bounce → Wall Run → Mag Launch → Mag Bounce → Powerslide. Aim a mag bounce into a wall for a fast wallrun (the entry keeps your full speed along the wall), mag launch off it (75 or more), mag bounce again near the ground or a ledge to aim everything forward (plus 40 up), then powerslide to bank it.
+**Dropdash (Speedvault)** — Mag Bounce → Wall Run → Mag Launch → Mag Bounce → Powerslide. Aim a mag bounce into a wall for a fast wallrun (the entry keeps your full speed along the wall), mag launch off it (75 or more), mag bounce again near the ground or a ledge to aim everything forward (plus 40 up), then powerslide to bank it. The launch and the bounces are on different Mag Rail paths in Beta 1.0; with the Bounce Rail, bounce off the wallrun instead of launching.
 
-**Crossdash** — Mag Bounce → Wall Run. Mag bounce aimed at a wall at an angle: the bounce makes your horizontal speed roughly equal to your full speed, and the wallrun entry keeps all of it along the wall.
+**Crossdash** — Mag Bounce → Wall Run. Mag bounce aimed at a wall at an angle: the bounce turns your speed along your look, and the wallrun entry keeps all of it along the wall.
 
 **Mag Kick** — Mag Bounce → Wall Kick. Mag bounce, then kick off the wall behind you (augment keeps the speed and turns it toward your facing direction; up becomes 28).
 
-**Mag Fall Cancel** — Mag Pull → Mag Bounce. Mag pull toward a swing point (75 or more), then mag bounce near it: up speed is set to at least 40, cancelling the fall.
+**Mag Fall Cancel** — Mag Pull → Mag Bounce. Mag pull toward a swing point (75 or more), then mag bounce near it: up speed is set to at least 40, cancelling the fall. In Beta 1.0 the pull is on the Launch Rail and the bounce on the Bounce Rail, but the Bounce Rail does the same alone: it bounces off a drone within 32 studs and refills your charges.
 
 ### Grappler family
 

@@ -2,6 +2,11 @@
   "_about": "Retrieval checks for npm run kb:eval. Each question must find one of the expected docs (and, if given, a section containing the text) in the top results of the knowledge search. Add a line here whenever Reborn AI misses something it should know.",
   "top": 5,
   "questions": [
+    { "q": "how do swing poles work", "docs": ["mechanics/physics-swing-poles.md", "gameplay/swing-poles.md"] },
+    { "q": "why cant i grab the swingpole", "docs": ["mechanics/physics-swing-poles.md", "gameplay/swing-poles.md"] },
+    { "q": "can launch rail still mag bounce", "docs": ["gear/mag-rail.md", "mechanics/physics-gear.md", "mechanics/moves.md"] },
+    { "q": "how does a charged bounce work", "docs": ["gear/mag-rail.md", "mechanics/physics-gear.md"] },
+    { "q": "does climbing a ladder drain momentum", "docs": ["gameplay/climbables.md", "mechanics/physics-ledges-and-climbing.md"] },
     { "q": "how does coyote time work", "docs": ["mechanics/physics-coyote-time.md"] },
     { "q": "why do i need to tap space to get ct", "docs": ["mechanics/physics-coyote-time.md", "mechanics/physics-jump.md"] },
     { "q": "does the powerslide bank fade", "docs": ["mechanics/physics-slides.md"] },

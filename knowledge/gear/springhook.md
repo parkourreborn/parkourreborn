@@ -143,7 +143,11 @@ Since Beta 1.0 both come from Connor's quests in Dirwik:
 * Springhook: rank 5, bring him 1 Hook Latch and 1 Frame Extension Unit, then pay 9,000 credits or 240 tokens.
 * Powered Springhook I: above rank 8, bring him 1 Tension Compressor.
 
-Beta 1.0 also changed how it feels: launching after a grab is quicker, the launch without a direction goes slightly forward and slightly lower, it works with mantle and allows coyote time, and it no longer grabs from farther away while you move up.
+Beta 1.0 also changed how it feels: launching after a grab is quicker, the launch without a direction goes slightly forward and slightly lower, it works with mantle and allows coyote time, and it no longer grabs from farther away while you move up. The coyote time part means that when you rise past a higher ledge during the launch, you can jump again.
+
+How to use the launch:
+* Hold Ascend while grabbing a ledge and hold a direction: you go at least 40 up and carry over your speed from before the grab, fall speed included.
+* With no direction held you go mostly up, higher the faster you came in.
 
 A second upgrade path next to Powered Springhook is not confirmed. Nothing official says what it is or does.
 

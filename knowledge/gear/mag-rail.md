@@ -8,6 +8,12 @@ aliases:
   - launch rail
   - bounce rail
   - bounce rail i
+  - bounce rail ii
+  - bounce rail iii
+  - launch rail i
+  - launch rail ii
+  - charged bounce
+  - slide launch
   - launch rail iii
   - mag bounce
 tags:
@@ -140,19 +146,31 @@ Mag Dash
 
 Mag Rail is an augment gear on the left arm. Beta 1.0 reworked the Launch Rail and added a second path, the Bounce Rail.
 
-### Launch Rail
-Focus: stronger launches off walls and more control over the angle.
+Only one path can be equipped, and each does its own moves. The Launch Rail can no longer bounce, and the Bounce Rail has no wallrun launch or drone pull. Every version, the base one included, shoots you up pipes and ladders with Use Augment.
 
-* Level 1: aim 25° up or 17.5° down, launch 90° to the side, resets the wallrun angle.
-* Level 2: +14% power, +1 ammo, aim 40° up or 23° down, restores wallrun ammo.
-* Level 3: +9% power (+23% total), aim 50° up or 30° down.
+### Launch Rail
+Focus: launching off wallruns exactly where you look, and pulling toward drones.
+
+* Level 1: launch speed 75, aim 25° up or 17.5° down, launch up to 90° out from the wall, lets you wallrun the same wall again.
+* Level 2: launch speed 80, 2 ammo in total, aim 40° up or 23° down, gives back one wallrun.
+* Level 3: launch speed 86.25, aim 50° up or 30° down.
+* If you are already faster than the launch speed, you keep your speed.
+* In the air, aim at a drone within 100 studs and press Use Augment to pull toward it. It costs no ammo and works once until you are refilled.
 
 ### Bounce Rail
-Focus: bouncing off walls and drones, launching out of slides, gliding up pipes.
+Focus: bouncing off walls and drones, and launching out of slides.
 
-* Level 1: 40° charged bounce angle.
-* Level 2: 50° charged bounce angle, +2 ammo.
-* Level 3: 60° charged bounce angle, +1 ammo (+3 total), slide launches cost no ammo.
+* Tap Use Augment near a wall in the air: you turn toward where you look and go at least 40 up.
+* Hold it for at least 0.2 s and let go: a charged bounce, which launches you exactly where you look with extra speed. Look up for height; looking level gives none.
+* Release it during a slide: a slide launch. Tapped goes high, charged goes further forward.
+* Bouncing off a drone (within 32 studs) refills all your charges, once until you land.
+* Level 1: 1 ammo, charged bounces up to 40°.
+* Level 2: 2 ammo, up to 50°.
+* Level 3: 3 ammo, up to 60°, and slide launches cost no ammo.
+* Ammo refills on the ground, in coyote time, on vaults, ledges, pipes and swing poles. Wall moves do not refill it.
+
+### Which one to pick
+The Launch Rail suits routes with wallruns, since it aims freely and gives a wallrun back. The Bounce Rail suits routes with slides, drones and tall walls, since it turns speed into height and has more ammo.
 
 ### How to get the upgrades
 
@@ -165,7 +183,3 @@ Focus: bouncing off walls and drones, launching out of slides, gliding up pipes.
 | Bounce Rail III | Bounce Rail II | 22 | 25,000 credits or 125 tokens |
 
 Harper in Fragment sells the last four. She takes the lower tier in trade. The developers call this way of getting them temporary.
-
-### Unconfirmed
-
-Before Beta 1.0 the Launch Rail could bounce off walls and pull toward drones. Those abilities are now listed under the Bounce Rail, and it is not confirmed whether the Launch Rail still has them.

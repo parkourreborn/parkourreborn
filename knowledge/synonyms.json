@@ -30,6 +30,8 @@
     ["mag rail", "magrail", "mag", "rail"],
     ["springhook", "spring hook"],
     ["grappler", "grapple", "grappling hook"],
+    ["swing pole", "swing poles", "swingpole", "swingpoles", "pole swing"],
+    ["charged bounce", "charged mag bounce", "hold bounce"],
     ["zipline", "zip line", "zipline hook"],
     ["binoculars", "binos"],
     ["experience", "xp", "exp"],

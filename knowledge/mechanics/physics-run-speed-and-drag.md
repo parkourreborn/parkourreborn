@@ -108,7 +108,8 @@ When you hold a direction on the ground, you do not drop to zero; you are dragge
 ### Slopes
 
 - Surfaces up to 60° count as ground; steeper surfaces are walls. Between 44° and 60° you are grounded but slide automatically.
-- **On slopes steeper than 44° (when not Jumping) you slide automatically** (state Sliding). The slope pushes you downhill at `(1 − cos(angle)) × 75 × 2.616` per second (2.616 = 196.2 / 75, the slide speed scale), and your sideways speed receives slide drag.
+- **On slopes steeper than 44° (when not Jumping) you slide automatically** (state Sliding); some steep props are also marked to start or to block the automatic slide. The slope pushes you downhill at `(1 − cos(angle)) × 75 × 2.616 × 0.65` per second (2.616 = 196.2 / 75, the slide speed scale), up to a downhill speed of 80 plus the same slow extra gain as a normal slide (up to 12, the Powerslide and Slide Physics page). Speed you already had above that is kept.
+- You can steer an automatic slide with WASD at up to 45° per second, but not uphill. Sliding up the slope wears off quickly.
 - The slope push uses a frame time capped at 1/60 s, so **below 60 FPS the automatic slope slide accelerates more slowly** (at 30 FPS, half as fast per second). Above 60 FPS it is unaffected.
 - On an automatic slope slide you can only jump **once per second**.
 - Player-initiated slides (normal slide, coil slide) use separate physics, described in the Powerslide and Slide Physics page.

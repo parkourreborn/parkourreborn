@@ -55,18 +55,18 @@ Abilities also set the state directly. This table is essential for understanding
 | Sets **Jumping** (blocks grounding) | Sets **Falling** (grounding possible) | Leaves the state unchanged |
 |---|---|---|
 | Normal jump (until release or float end) | Releasing jump (at least 0.05 s after jumping) | Wall kick |
-| Starting a wallrun or wall climb | Wall jump, wall bounce, wall boost, pipe jump-off | Mag bounce |
+| Starting a wallrun or wall climb | Wall jump, wall bounce, wall boost, pipe jump-off, swing pole launch | Mag bounce (a charged bounce aimed level or down sets Falling) |
 | Rising while on a wall | Dropdown | Mag slap and mag launch (the wallrun's state is kept) |
 | Vault, vault jump, springboard, Springhook launch | Grapple pull or zip release **in the air** | Dropkick |
 | Grapple pull or zip release **from the ground** while moving up | Zip pull | Powerslide |
-| Mag jump from the ground while moving up | Mag jump in the air | |
+| Bounce Rail slide launch | Mag pull (only possible in the air) | |
 | | Breaking through a fall stopper, leaving a pipe | |
 
 Jumping always turns into Falling on its own once your up speed reaches zero (rule 3 above), so being locked in Jumping only lasts until the top of your arc.
 
 **Effects of being on the ground (including during coyote time):**
 
-- A full refill happens: it refills your jump, wallrun charges, wall climb charges, wall kick, Mag Rail ammo, mag bounce, mag jump and grappler ammo (the grappler only refills when you are not mid-grapple, unless you have Yank III).
+- A full refill happens: it refills your jump, wallrun charges, wall climb charges, wall kick, Mag Rail ammo, mag pull and grappler ammo (the grappler only refills when you are not mid-grapple, unless you have Yank III).
 - The **same-wall restriction** is cleared. Normally you cannot wallrun or climb a wall facing the same direction (within about 5°) twice in a row.
 - The wall kick and jump flags are reset.
 - Run speed can build if you are moving.

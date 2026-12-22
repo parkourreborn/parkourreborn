@@ -8,6 +8,10 @@ aliases:
   - grapple pull
   - mag rail physics
   - mag bounce
+  - charged bounce
+  - slide launch
+  - bounce rail physics
+  - launch rail physics
   - mag launch
   - mag pull
   - glove upgrades
@@ -33,33 +37,71 @@ tags:
 | 80 | 80 (redirected) |
 
 - **Swing (hold on a swing point, or on any surface with Swing II):** you become a rope pendulum with gravity 75 and air drag. Releasing keeps the pendulum velocity. Jumping while swinging releases you with a pull. While attached, you can jump off the ground once.
+- **Cooldown:** after a pull, the grappler is ready again 0.3 s later.
+- **On a pipe or ladder:** pulls you up it without using a charge (the Vault, Ledge Grab and Climbing Physics page).
 - **Charges:** 1 (2 with Yank I or Swing III). Refilled on the ground (Yank III: even while the grapple is in use). With Swing I, swinging on a swing point refills it.
 - **Zip pull (level 4, test-only):** reels you toward the point starting at max(your speeds) + 55, accelerating at 180 per second for at most 1.6 s. Releasing at the end gives augment(look direction × 72 + 46 up).
 
 ### Mag Rail
 
-**Before Beta 1.0.** Beta 1.0 reworked the Launch Rail, added the Bounce Rail and changed the Springhook. The Mag Rail and Springhook numbers here were measured before that update and are not confirmed for the current version. The Mag Rail gear page lists what each level does now.
+The Mag Rail has two upgrade paths, and **only one can be equipped**. The Launch Rail launches off wallruns and pulls toward drones. The Bounce Rail bounces off walls and drones and launches out of slides. **The Launch Rail can no longer bounce, and the Bounce Rail has no wallrun launch or drone pull.** All versions zoop up pipes (the Vault, Ledge Grab and Climbing Physics page).
 
-- **Base (no upgrade): mag slap**, only while wallrunning. You are launched along your facing direction, with the camera pitch clamped to between about −17° and +9°, at max(**75**, your flat speed). The wallrun's state is kept.
-- **Launch Rail** (level 1 launches outward at 45°, level 2 at 90°, +1 ammo, and a wallrun charge refilled on use):
-  - **Wallrun launch:** away from the wall and in your look direction, at 75 × 1.05 (level 1), × 1.1 (level 2), or × 1.05 to 1.15 by speed (level 3: 1.15 above 30, 1.1 above 28), or your flat speed if higher.
-  - **Mag bounce** (in the air, not wallrunning, near geometry):
-    - Requirements: a 7 × 5 × 7 stud box around you touches a wall or object, up speed above −100, and mag bounce is available. A press up to 0.15 s early is buffered and fires when you get close.
-    - `v = augment(velocity, look direction × flat speed)`, then **up speed = max(40, your up speed before the bounce)**.
-    - In practice, your horizontal speed becomes approximately your **entire 3D speed** in your look direction, and your vertical speed is put back. **While rising, this increases your total speed.**
-    - Looking level to slightly down gives the most: the look's downward component cancels the leftover upward part of the augment.
-    - Mag bounce is refreshed by the ground or coyote time, **and** by starting any wallrun or wall climb, any wall jump or wall bounce, a wall boost, or a wall kick.
-  - **Mag jump / mag pull** (in the air, aiming at a swing point within 100, or 125 at level 2): velocity = aim direction × max(75 (85 at level 2), flat speed).
-- **Ammo:** 1 (2 with Launch Rail II). Refilled on the ground.
+**Base (no upgrade): mag slap**, only while wallrunning. You are launched along your facing direction, with the camera pitch clamped to between about −17° and +9°, at max(**75**, your flat speed). The wallrun's state is kept. 1 ammo.
 
-Mag bounce examples:
+**Launch Rail:**
 
-| Before | After (look level) | Total |
+| Level | Launch speed | Aim up | Aim down | Ammo | Extra |
+|---|---|---|---|---|---|
+| I | 75 | 25° | 17.5° | 1 | |
+| II | 80 | 40° | 23° | 2 | Gives back one wallrun |
+| III | 86.25 | 50° | 30° | 2 | Gives back one wallrun |
+
+- **Wallrun launch:** you go exactly where you look, from straight along the wall (your running direction) to 90° out from it, at the launch speed or your flat speed if that is higher. You cannot launch backwards or into the wall.
+- Every level clears the same-wall restriction for wallruns, so you can wallrun the same wall again if you have a wallrun left.
+- **Mag pull (mag jump):** in the air, not wallrunning, aim at a drone within 100: your velocity becomes your aim direction × max(launch speed, flat speed). It uses no ammo, but works once until you are refilled.
+
+**Bounce Rail:**
+
+| Level | Ammo | Charged angle up or down | Slide launch cost |
+|---|---|---|---|
+| I | 1 | 40° | 1 ammo |
+| II | 2 | 50° | 1 ammo |
+| III | 3 | 60° | Free |
+
+- **The bounce happens when you release Use Augment.** Tap for a normal bounce, or hold for at least 0.2 s for a charged bounce. If nothing is in reach when you let go, it still fires if you get close within 0.15 s.
+- **Needs:** in the air, up speed above −100, 1 ammo, and either a wall within about 6 studs around you, or a drone within **32 studs** in clear sight.
+- **Tapped bounce:** turns your speed toward your look direction (the Speed Stores and Converters page), then sets **up speed = max(40, your up speed before)**. It can still add some flat speed when part of your speed was vertical, but less the faster you go. Your state does not change, so it can lead straight into coyote time.
+- **Charged bounce:** ignores your old direction and launches you exactly where you look, up to the charged angle. Flat part = (flat speed + bonus) × cos(angle), with a bonus of 30 ÷ (1 + (flat speed ÷ 75)²). Up part = (flat speed + 30) × sin(angle). **It replaces your up speed**, so looking level gives no height and looking up gives a lot. Aimed level or down, it sets Falling.
+- **Bouncing off a drone refills all of your charges**, once until you land.
+- **Slide launch:** release Use Augment during a powerslide or slide (coyote time counts). It uses your flat speed **from when the slide started**, so it does not fade as the slide slows. Tapped: slightly faster and high, up speed = 35 + half that speed, in the direction you are sliding. Charged: a bit faster and lower, up speed = 10 + half that speed, in your look direction. It sets Jumping.
+- **Refills:** ground, coyote time, vaults, ledge climbs, pipes and swing poles. Wallruns, wall jumps and wall kicks no longer refill it.
+
+Tapped bounce, looking level:
+
+| Before | After | Total |
 |---|---|---|
+| 32 flat, 30 down | 41 flat, 40 up | 43.9 → 57.5 |
 | 60 flat, 0 up | 60 flat, 40 up | 60 → 72.1 |
-| 60 flat, 30 down | 67 flat, 40 up | 67.1 → 78.0 |
-| 124.9 flat, 92.2 up (after a flick) | 153.7 flat, 92.2 up | 155.2 → 179.3 |
-| Same, looking 8° down | 155.2 flat, 92.2 up | 155.2 → 180.6 |
+| 60 flat, 40 up | 67 flat, 40 up | 72.1 → 78.2 |
+| 100 flat, 60 up | 106 flat, 60 up | 116.6 → 121.7 |
+
+Charged bounce, by flat speed before it (flat / up after):
+
+| Flat speed | Looking level | 20° up | 40° up | 60° up (level III) |
+|---|---|---|---|---|
+| 20 | 48 / 0 | 45 / 17 | 37 / 32 | 24 / 43 |
+| 32 | 57 / 0 | 54 / 21 | 44 / 40 | 29 / 54 |
+| 50 | 71 / 0 | 67 / 27 | 54 / 51 | 35 / 69 |
+| 80 | 94 / 0 | 88 / 38 | 72 / 71 | 47 / 95 |
+
+Slide launch (flat / up):
+
+| Speed when the slide started | Tapped | Charged |
+|---|---|---|
+| 26 | 29 / 48 | 32 / 23 |
+| 32 | 35 / 51 | 38 / 26 |
+| 44 | 46 / 57 | 49 / 32 |
+| 60 | 62 / 65 | 63 / 40 |
 
 ### Glove
 

@@ -47,9 +47,9 @@ The character has the states Idle, Running, Walking, Sliding, Jumping, Falling a
 
 ## C4. What abilities do to your state
 
-- **Set Jumping (blocks grounding until your up speed reaches 0):** a jump while the jump key is held, starting a wallrun or wall climb, rising while on a wall, vault, vault jump, springboard, Springhook launch, a grapple pull or zip release that starts from the ground going up, a mag pull from the ground going up.
-- **Set Falling (grounding possible while rising):** releasing jump (at least 0.05 s after jumping), wall jump, wall bounce, wall boost, leaving a pipe (including Climb Jump and the Mag Rail zoop exit at 56 up), dropdown, grapple pull or zip release in the air, zip pull, mag pull in the air, breaking a fall stopper.
-- **Leave the state unchanged:** wall kick, mag bounce, mag slap and mag launch (the wallrun's own state stays), dropkick, powerslide.
+- **Set Jumping (blocks grounding until your up speed reaches 0):** a jump while the jump key is held, starting a wallrun or wall climb, rising while on a wall, vault, vault jump, springboard, Springhook launch, a grapple pull or zip release that starts from the ground going up, a Bounce Rail slide launch.
+- **Set Falling (grounding possible while rising):** releasing jump (at least 0.05 s after jumping), wall jump, wall bounce, wall boost, leaving a pipe (including Climb Jump and the Mag Rail zoop exit at 56 up), dropdown, grapple pull or zip release in the air, mag pull, a swing pole launch, a charged mag bounce aimed level or down, breaking a fall stopper.
+- **Leave the state unchanged:** wall kick, tapped mag bounce, mag slap and mag launch (the wallrun's own state stays), dropkick, powerslide.
 
 ## C5. Coyote time (the Parkour Reborn meaning)
 
@@ -73,7 +73,7 @@ Velocity that an ability sets is applied after that frame's ground check. If an 
 
 ## C8. Refills
 
-Being on the ground by state (including coyote time) refills your jump, wallrun charges (2, or 3 with Drifter Glove I), wall climb charges (1, or 2 with Climber Glove II), wall kick, Mag Rail ammo and mag bounce, mag pull and grappler ammo, and clears the same-wall restriction (you cannot wallrun or climb a wall facing within about 5° of the previous one). A ledge climb and leaving a pipe also refill everything. Mag bounce is also refreshed by starting any wallrun or wall climb, any wall jump or wall bounce, a wall boost and a wall kick.
+Being on the ground by state (including coyote time) refills your jump, wallrun charges (2, or 3 with Drifter Glove I), wall climb charges (1, or 2 with Climber Glove II), wall kick, Mag Rail ammo, mag pull and grappler ammo, and clears the same-wall restriction (you cannot wallrun or climb a wall facing within about 5° of the previous one). A vault, a ledge climb, grabbing or leaving a pipe and **grabbing a swing pole** also refill everything. Wall moves do not refill the Mag Rail.
 
 ## C9. Run speed versus velocity
 
@@ -112,11 +112,13 @@ Being on the ground by state (including coyote time) refills your jump, wallrun 
 - **Bank = sqrt(flat speed² + max(0, up speed)²)** at the moment it starts. Upward speed counts, downward does not. **The bank never decays.**
 - The visible slide speed starts at 1.5 × bank (less if the previous powerslide started under about 0.53 s ago), has no friction for 0.2 s, then loses about 86% per second. You cannot steer.
 - **Slide jump:** jumping while powersliding launches you at max(normal jump flat speed, bank) flat, plus the normal additive jump vertically. **The direction is your movement input limited to within 60° of the slide direction. With no input, only the flat part of the bank is used, so always hold a direction.**
-- It ends when you leave the ground and ledge grace, slow below 8, release Descend after 0.5 s, start another move, or land without Descend held.
+- **Into a slide:** at a low gap or a slope steeper than 30° the powerslide becomes a normal slide at the speed you are really moving then, not at the bank.
+- **Slide (normal, coil):** downhill it never slows down and builds up to 80, plus up to 12 more; WASD steers it 45° per second on slopes of 6° or more, never uphill. It has no bank.
+- A powerslide ends when you leave the ground and ledge grace, slow below 8, release Descend after 0.5 s, start another move, or land without Descend held.
 
 ## C14. Augment (redirect without losing speed)
 
-Grapple pull, wall kick, mag bounce and zip release use: result speed = max(your speed, push speed), pointed between your direction and the push (closer to the push the closer the two speeds are). Slower than the push: you get the push. Faster: you keep your speed and turn toward the push.
+Grapple pull, wall kick and tapped mag bounce use: result speed = max(your speed, push speed), pointed between your direction and the push (closer to the push the closer the two speeds are). Slower than the push: you get the push. Faster: you keep your speed and turn toward the push.
 
 ## C15. Walls: entry
 
@@ -143,11 +145,18 @@ Grapple pull, wall kick, mag bounce and zip release use: result speed = max(your
 
 ## C18. Gear essentials
 
-- **Beta 1.0:** Beta 1.0 reworked the Launch Rail, added the Bounce Rail and changed the Springhook. The Mag Rail and Springhook numbers here were measured before that update and are not confirmed for the current version. Say so when you use them.
+- **One Mag Rail path at a time:** the Launch Rail launches off wallruns and pulls to drones; the Bounce Rail bounces and launches out of slides. Neither does the other's moves, so techs that mix a mag launch or pull with a mag bounce need the Bounce Rail to bounce off the wallrun instead.
 - **Grapple pull:** after a 0.2 s windup plus hook travel (300 studs per second), augment toward the point with 35 (43.75 Yank I, 52.5 Yank III). Range 90. From the ground going up it sets Jumping (ledge grace still allows a jump); in the air it sets Falling.
-- **Mag bounce (Launch Rail):** in the air near geometry (a 7 × 5 × 7 box touches something), up speed above −100: your whole 3D speed is pointed in your look direction, then up speed = max(40, your up speed before). While rising this increases your total speed. State unchanged. A press up to 0.15 s early is buffered.
-- **Mag launch / slap:** only during a wallrun: about 75 (to 86 with upgrades) along your facing, or your flat speed if higher, with up to about 11 up.
-- **Mag pull:** in the air, not near geometry, aiming at a swing point within 100 (125): aim direction × max(75 (85), flat speed).
+- **Mag bounce (Bounce Rail):** in the air, up speed above −100, 1 ammo (1 / 2 / 3 by level), with a wall within about 6 studs or a drone within 32 studs. It fires when you **release** Use Augment. **Tapped:** turns your speed toward your look (C14), then up speed = max(40, your up speed before); state unchanged. **Charged (held 0.2 s or more):** launches you exactly where you look, up to 40° / 50° / 60° by level: (flat + 30 ÷ (1 + (flat ÷ 75)²)) × cos flat, (flat + 30) × sin up. It replaces your up speed. Bouncing off a drone refills everything, once until you land.
+- **Slide launch (Bounce Rail):** released during a powerslide or slide, using your flat speed from when the slide started. Tapped: 35 + half that speed up. Charged: 10 + half that speed up, a little faster, in your look direction. Free at level III. Sets Jumping.
+- **Mag launch (Launch Rail) / slap (base):** only during a wallrun. Slap: max(75, flat speed) along your facing. Launch: exactly where you look, from along the wall to 90° out from it, at max(75 / 80 / 86.25, flat speed), up to 25° / 40° / 50° up. Clears the same-wall restriction; II and III give back one wallrun.
+- **Mag pull (Launch Rail):** in the air, aiming at a drone within 100: aim direction × max(launch speed, flat speed). No ammo, once until refilled.
+- **Springhook launch** (hold Ascend on a ledge grab): at least 40 up, and flat speed = speed before the grab, fall speed included, × 0.6 (0.85 Powered I) + 10. Sets Jumping, but passing a higher surface while rising gives ledge grace again, so you can jump again.
+
+## C18b. Swing poles, pipes and ladders
+
+- **Swing pole** (base kit, no gear): in the air, hold a direction and press Ascend within about 8 studs of the pole. It refills everything, stores your full 3D speed (falling included) and launches you automatically toward where you aim, 8° to 45° up. **Launch speed = max(speed, √((speed + 5)² + 6²) + 3)**, about 8 to 11 faster. State Falling while rising, so coyote time can follow.
+- **Pipes and ladders:** climb at 16 (up to 24 at full momentum), slide down at 36, Mag Rail zoop at 56 (all versions). Climb Leap: 12 to 18 studs, again after 1.05 s, costs 5% momentum. Pausing drains momentum. With a Grappler, Use Augment pulls you up the pipe for free.
 
 ## C19. Frame rate
 

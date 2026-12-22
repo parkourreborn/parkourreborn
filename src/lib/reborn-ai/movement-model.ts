@@ -13,7 +13,7 @@ export type Breakdown = {
 const key = (value: string) => value.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 const marks = /->|=>|→|>|,|\bthen\b|\binto\b|\bfollowed by\b/i;
 const splitter = /\s*(?:->|=>|→|>|,|\bthen into\b|\bthen\b|\binto\b|\bfollowed by\b)\s*/i;
-const settersOfMag = 'the ground, coyote time, starting a wallrun or wall climb, a wall jump or wall bounce, a wall boost or a wall kick';
+const magRefills = 'the ground, coyote time, a vault, a ledge climb, a pipe or a swing pole';
 
 function link(a: KbMove, b: KbMove, before: KbMove | null): string | null {
   const from = a.name;
@@ -44,12 +44,15 @@ function link(a: KbMove, b: KbMove, before: KbMove | null): string | null {
   if (from === 'Air Dash' && to === 'Wall Run') return 'wallrunning during an air dash makes the game jump you off the wall automatically 0.2 s after the air dash (26 up, Falling).';
   if (from === 'Wall Run' && to === 'Wall Run') return 'a wallrun on a different wall face keeps your full speed; the same-wall restriction does not apply.';
   if (from === 'Wall Run' && to === 'Wall Bounce') return 'climbing a wall ahead while the wallrun is still rising (about the first 0.6 s) turns your wallrun speed into stored upward speed for the bounce.';
+  if (from === 'Mag Launch' && to === 'Mag Bounce') return 'the launch is on the Launch Rail and the bounce on the Bounce Rail, and only one can be equipped, so with the Bounce Rail you bounce off the wallrun instead of launching.';
+  if (from === 'Mag Pull' && to === 'Mag Bounce') return 'the pull is on the Launch Rail and the bounce on the Bounce Rail, and only one can be equipped; the Bounce Rail alone can bounce off the drone within 32 studs instead.';
+  if (to === 'Swing Pole') return 'a swing pole is grabbed in the air by holding a direction and pressing Ascend; it stores your whole speed, falling included, and refills your charges.';
   if (from === 'Mag Bounce' && to === 'Wall Bounce') return 'the mag bounce aims your speed at the wall (choosing the approach angle) and gives at least 40 up, which the wall stores for the bounce.';
   if ((from === 'Wall Climb' || from === 'Wall Clutch') && to === 'Wall Bounce') return 'the bounce must come within 0.2 s of touching the wall.';
   if (to === 'Wall Bounce') return `the wall stores the speed you hit it with (speed into the wall is redirected up and along it), so hit it while rising; falling speed is lost. With W held the bounce sends you up, not away from the wall; with every movement key released (a WASDless Wall Bounce) it pushes you backwards off it. ${from} leaves you ${a.vertical ?? 'moving'}.`;
   if (to === 'WASDless Wall Bounce') return `the wall stores the speed you hit it with, and releasing every movement key points the push away from the wall, so the bounce launches you backwards. ${from} leaves you ${a.vertical ?? 'moving'}.`;
   if (to === 'Wall Kick') return 'a wall kick needs an air dash pressed within 0.2 s before it and a wall behind you; it keeps your speed, turns it toward your facing direction and sets 28 up.';
-  if (to === 'Mag Bounce') return `a mag bounce needs geometry near you and an available charge (refreshed by ${settersOfMag}).`;
+  if (to === 'Mag Bounce') return `a mag bounce needs the Bounce Rail, a wall or drone near you and ammo (refilled by ${magRefills}); tapping gives at least 40 up, holding 0.2 s launches you where you look.`;
   if (to === 'Wall Run' && (from === 'Mag Bounce' || from === 'Wall Kick')) return 'the wallrun entry redirects your whole speed along the wall, so the speed from the previous move carries into the wallrun.';
   return null;
 }

@@ -37,7 +37,7 @@ bank = sqrt(horizontal speed² + max(0, up speed)²)
 
 **Visible slide speed:**
 
-- It starts at **1.5 × bank**. If your previous powerslide started less than about 0.53 s earlier, the multiplier is lower: 1.07 at 0.1 s, 1.17 at 0.2 s, 1.27 at 0.3 s, 1.37 at 0.4 s and 1.5 from 0.53 s onward.
+- It starts at **1.5 × bank**. If your previous powerslide started less than about 0.53 s earlier, the multiplier is lower: 1.07 at 0.1 s, 1.17 at 0.2 s, 1.27 at 0.3 s, 1.37 at 0.4 s and 1.5 from 0.53 s onward. A powerslide that starts again from the same Descend press (you never let go of the key) gets no multiplier.
 - There is no friction for the first 0.2 s. After that, the speed is divided by (1 + 2 × dt) every 1/60 s, losing about 86% per second.
 - WASD is ignored while powersliding: you cannot steer, and you face the slide direction.
 
@@ -56,7 +56,7 @@ bank = sqrt(horizontal speed² + max(0, up speed)²)
 
 **Why the bank can feel like it fades.** The slide you see slows down considerably, but the number the jump uses (the bank) does not change. A slide jump after 1 s gives exactly the same launch as one after 0.1 s, as long as the slide has not ended.
 
-**Powerslide into slide-under or slide.** Every 1/60 s the game checks a box 0.25 s of travel ahead of you. If there is a low obstacle (it blocks at head height but not at foot height), or the ground becomes steeper than 30°, the powerslide converts into a normal slide at speed max(min(bank + 8 if it was an obstacle, 32), bank).
+**Powerslide into slide-under or slide.** Every 1/60 s the game checks 0.25 s of travel ahead of you. If there is a low gap (blocked at body height, with room for the slide collider underneath), or the ground is steeper than 30°, the powerslide turns into a normal slide. The slide starts at **the speed you are really moving at that moment** (the slide speed you see), not at the bank and without a bonus. Go in early, while the powerslide is still fast.
 
 **Powerslide into dropdown.** Powersliding toward an edge triggers dropdown, provided your speed is under 48 or your bank is 34 or less.
 
@@ -64,22 +64,33 @@ bank = sqrt(horizontal speed² + max(0, up speed)²)
 
 The normal slide is a separate system from the powerslide.
 
-**How a slide starts:** a powerslide meeting a low obstacle or a steep slope (as above), or **landing while coiled with Descend held** while moving faster than 6 (a coil slide).
+**How a slide starts:** a powerslide meeting a low gap or a slope steeper than 30° (as above), or **landing while coiled with Descend held** (a coil slide). You need to be moving faster than 12, or at least 8 to slide under something.
 
 **Physics (fixed 60 Hz):**
 
-- The slide speed starts at your speed when the slide began.
-- Downhill acceleration: 75 × sin(slope angle) × (how directly you point downhill), capped at 300.
+- The slide speed starts at your speed when the slide began, measured along the ground.
+- Downhill acceleration: 75 × sin(slope angle) × (how directly you point downhill). It only pushes you up to a speed of **80**.
 - Friction: 5 + 0.35 × slide speed, per second.
-- Your direction gradually turns toward downhill, faster on steeper slopes and the longer you have been heading downhill.
+- **Going downhill, friction can hold your speed but never lowers it.** Whatever speed you bring onto a slope, you keep until the slope ends.
+- **Slow extra gain:** sliding downhill also adds up to 8 per second × how directly you point downhill × sin(slope angle), up to **12 in total per slide**. It counts on top of the limit of 80, so a long steep slide ends at about 91.
+- **Steering:** on slopes of 6° or more, WASD turns the slide at up to 45° per second. You cannot steer uphill. Without input your direction slowly turns toward downhill, faster on steeper slopes.
 - On slopes of 6° or more it presses you onto the ground so that small bumps do not launch you.
 - There is no bank: a jump from a slide is a normal jump using your current flat speed.
 
-**Top speed on slopes** (where downhill acceleration equals friction): 10° gives 22.9, 15° gives 41.2, 20° gives 59.0, 30° gives 92.9 and 44° gives 134.6.
+Speed on a straight downhill slide:
 
-**Infinite slide.** On any slope steeper than about 6°, the slide never drops below the end speed of 8 while you hold Descend, so it continues indefinitely. Below about 6° it slows to a stop.
+| Slope | Start at 20: after 1 s / 3 s / long | Start at 50: after 1 s / 3 s / long | Start at 100 |
+|---|---|---|---|
+| 5° | 20 / 20 / 20 | 50 / 50 / 50 | stays 100 |
+| 10° | 22.0 / 24.5 / 26.6 | 50 / 50 / 50 | stays 100 |
+| 15° | 28.0 / 37.6 / 43.5 | 50 / 50 / 50 | stays 100 |
+| 20° | 33.9 / 50.5 / 59.0 | 55.0 / 61.0 / 63.2 | stays 100 |
+| 30° | 45.0 / 74.9 / 91.4 | 66.1 / 85.3 / 91.4 | stays 100 |
+| 44° | 58.6 / 91.4 / 91.4 | 79.7 / 91.4 / 91.4 | stays 100 |
 
-**On flat ground:**
+**Infinite slide.** Because a downhill slide never slows down, it continues for as long as the slope does while you hold Descend, even on gentle slopes.
+
+**On flat ground** (or uphill, where the slope slows you as well):
 
 | Starting speed | Drops below 8 after | Distance |
 |---|---|---|
@@ -88,7 +99,9 @@ The normal slide is a separate system from the powerslide.
 | 50 | 3.03 s | 76 |
 | 80 | 4.12 s | 146 |
 
-**A slide ends when:** speed is 3 or less on a slope under 44°; you are off the ground for 0.12 s; you are airborne for more than 0.3 s; you jump; you release Descend; or your actual speed drops below 8.
+**A slide ends when:** speed is 3 or less on a slope under 44°; you are off the ground for 0.12 s; you jump; you release Descend; or your actual speed drops below 8.
+
+**Chain:** the chain timer does not run down while you slide on ground of 44° or steeper.
 
 ### Slide landing
 

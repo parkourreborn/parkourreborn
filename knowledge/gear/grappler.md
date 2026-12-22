@@ -202,7 +202,8 @@ There are enough resources to craft two Grapplers. One can go Yank and one can g
 ### Base Grappler
 Effects:
 * pulls the user toward any object it is fired at,
-* can swing on grapple points and ziplines.
+* can swing on grapple points and ziplines,
+* on a pipe or ladder, Use Augment pulls you up it without using a charge.
 
 ### Yank Grappler
 Focus: stronger, faster pull.

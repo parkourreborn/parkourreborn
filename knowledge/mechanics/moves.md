@@ -58,7 +58,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 ## Use Augment
 - **Aliases:** augment key, useaugment
 - **Kind:** input
-- **Effect:** Grappler: tap to pull, hold on a swing point to swing. Mag Rail: during a wallrun, mag launch; in the air near geometry, mag bounce; in the air aiming at a swing point away from geometry, mag pull; on a pipe, zoop up at 56.
+- **Effect:** Grappler: tap to pull, hold on a swing point to swing. on a pipe, pull yourself up it. Base Mag Rail: during a wallrun, mag slap. Launch Rail: during a wallrun, mag launch; in the air aiming at a drone, mag pull. Bounce Rail: in the air near a wall or drone, mag bounce (hold 0.2 s for a charged one); in a slide, slide launch. Any Mag Rail: on a pipe, zoop up at 56.
 - **Rules:** C18
 
 ## Attack
@@ -112,11 +112,11 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Kind:** basic
 - **Inputs:** Forward or backward while holding onto a climbable (pipe or ladder)
 - **Needs:** a pipe or ladder within 7.5 studs horizontally.
-- **Effect:** Attaches you to the climbable and refills all charges. Holding forward climbs at 16 per second (up to 18.4 after holding it for a while); holding backward, or Descend, slides you down at about 36 per second. Grabbing while falling faster than 75 keeps you sliding down while slowing. At the top you climb onto the ledge if there is room.
+- **Effect:** Attaches you to the climbable and refills all charges. Holding forward climbs at 16 per second (up to 18.4 after holding it for a while, or 24 at full momentum); climbing drains a little momentum and pausing drains it fast; holding backward, or Descend, slides you down at about 36 per second. Grabbing while falling faster than 75 keeps you sliding down while slowing. At the top you climb onto the ledge if there is room.
 - **State after:** Attached
 - **Vertical after:** varies
 - **Refreshes:** everything (C8), on grab and on leaving.
-- **Leads into:** Climb Leap, Climb Jump, Mag Rail zoop (56 up, Falling, can catch coyote time), Ledge Grab at the top.
+- **Leads into:** Climb Leap, Climb Jump, Mag Rail zoop (56 up, Falling, can catch coyote time), a Grappler pull up the pipe (Use Augment, costs no charge), Ledge Grab at the top.
 - **Rules:** C8
 
 ## Climb Jump
@@ -124,7 +124,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Kind:** basic
 - **Inputs:** Ascend (while climbing, not facing the climbable, or at its top)
 - **Effect:** Jumps you off the climbable with a wall jump in your camera direction. If you are facing the climbable, Ascend does a Climb Leap instead.
-- **Speed:** 28 flat and 26 up.
+- **Speed:** 28 flat and 26 up. Jumping off within 0.1 s of grabbing at 24 or more flat speed keeps your horizontal speed.
 - **State after:** Falling
 - **Vertical after:** rising
 - **Refreshes:** everything (leaving a pipe).
@@ -135,7 +135,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Aliases:** pipe leap, pipe hop
 - **Kind:** basic
 - **Inputs:** Ascend (while climbing, facing the climbable)
-- **Effect:** Leaps you 16 studs up the climbable over about 1.5 s while staying attached. There is a 2.5 s cooldown between leaps.
+- **Effect:** Leaps you 12 studs up the climbable (up to 18 at full momentum) over about 1.5 s while staying attached. You can leap again after 1.05 s. Each leap costs 5% of your momentum bar, so it is best near the top.
 - **State after:** Attached
 - **Vertical after:** rising
 
@@ -144,7 +144,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Kind:** basic
 - **Inputs:** Descend (in the air)
 - **Needs:** airborne, up speed above −15, not in another move.
-- **Effect:** Raises your character 1.5 studs over 0.15 s and uses the low collider, so you clear obstacles and reach slightly higher. If the coil ends while you are still in the air, you are lowered 1.5 studs again over 0.15 s. Landing while coiled with Descend held and moving faster than 6 starts a Slide (coil slide).
+- **Effect:** Raises your character 1.5 studs over 0.1 s and uses the low collider, so you clear obstacles and reach slightly higher. If the coil ends while you are still in the air, you are lowered 1.5 studs again over 0.1 s. Landing while coiled with Descend held and moving faster than 12 starts a Slide (coil slide).
 - **State after:** Unchanged
 - **Vertical after:** kept
 - **Leads into:** Dropkick (Attack while coiling), Slide (coil slide), Coil Trimp (a buffered jump on landing fires before the coil notices you landed, so the 1.5-stud lowering keeps your feet in the floor's grounding band while you rise; release jump and you are grounded again while rising).
@@ -255,7 +255,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Kind:** basic
 - **Inputs:** Ascend (near a ledge, or automatic at the top of a wall climb)
 - **Needs:** a ledge top up to about 5 studs above your waist (7, or 8 with Powered Springhook, when rising slower than 24 or wallrunning with a Springhook); falling slower than 75 (112.5 / 120 / 127.5 with Springhook / Powered I / Powered II).
-- **Effect:** Pauses physics and pulls you onto the ledge over 0.51 s (run speed 12) to 0.32 s (run speed 32). **Refills all charges.** You leave in Running, moving along the ledge at your run speed if holding a direction. With a Springhook, holding Ascend launches you instead, feeding your speed before the grab (including fall speed) into the launch.
+- **Effect:** Pauses physics and pulls you onto the ledge over 0.51 s (run speed 12) to 0.32 s (run speed 32). **Refills all charges.** You leave in Running, moving along the ledge at your run speed if holding a direction. With a Springhook, holding Ascend launches you instead: at least 40 up, and your speed before the grab (fall speed included) × 0.6 (0.85 with Powered I) + 10 forward. With no direction held you go mostly up. During that launch, passing a higher surface lets you jump again.
 - **State after:** Ground
 - **Vertical after:** not rising
 - **Refreshes:** everything (C8).
@@ -275,40 +275,42 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Rules:** C11, C12
 
 ## Mag Bounce
-- **Aliases:** mag redirect
+- **Aliases:** mag redirect, bounce rail bounce, tapped bounce, charged bounce
 - **Kind:** basic
-- **Inputs:** Use Augment (in the air near a wall or object)
-- **Needs:** Launch Rail before Beta 1.0; since then bouncing is listed under the Bounce Rail, and whether Launch Rail still bounces is unconfirmed. Airborne and not wallrunning; a 7 × 5 × 7 stud box around you touching geometry; up speed above −100; mag bounce available (refreshed by the ground, coyote time, starting any wallrun or wall climb, any wall jump or bounce, wall boost and wall kick). A press up to 0.15 s early is buffered.
-- **Effect:** Points your whole 3D speed in your look direction (augment with a push equal to your flat speed), then sets up speed to max(40, your up speed before). Your flat speed becomes close to your full 3D speed. **While rising, this increases your total speed.** Looking level or slightly down gives the most flat speed.
-- **Speed:** 60 flat, 0 up becomes 60 flat, 40 up; 155 total rising (125 flat, 92 up) becomes about 155 flat, 92 up.
+- **Inputs:** Use Augment (in the air near a wall or drone; it fires when you release the key)
+- **Needs:** **Bounce Rail** (the Launch Rail and base Mag Rail cannot bounce); in the air; up speed above −100; 1 ammo (1 / 2 / 3 at level I / II / III); a wall within about 6 studs or a drone within 32 studs. If nothing is in reach on release, it still fires within 0.15 s.
+- **Effect:** **Tapped:** turns your speed toward your look direction and sets up speed to max(40, your up speed before). **Charged (held 0.2 s or more):** launches you exactly where you look, up to 40° / 50° / 60° up by level, with a speed bonus, replacing your up speed. Bouncing off a drone refills everything, once until you land.
+- **Speed:** tapped: 60 flat, 0 up becomes 60 flat, 40 up; 60 flat, 40 up becomes 67 flat, 40 up. Charged from 50 flat: 71 flat looking level, 54 flat and 51 up at 40°, 35 flat and 69 up at 60°.
 - **State after:** Unchanged
 - **Vertical after:** rising
+- **Refreshes:** nothing at a wall; everything at a drone.
 - **Leads into:** Wall Bounce (sets the approach angle and 40 up, Mag Boing), Coyote Time (Mag Pogo), Wall Run (full speed along the wall, Crossdash), Wall Kick (Mag Kick).
+- **Mistakes:** charging and looking level throws away your up speed; wall moves do not refill the ammo.
 - **Rules:** C14, C16, C18
 
 ## Mag Launch
 - **Aliases:** mag slap, wallrun launch
 - **Kind:** basic
 - **Inputs:** Use Augment (during a wallrun)
-- **Needs:** Mag Rail; wallrunning; Mag Rail ammo (1, or 2 with Launch Rail II).
-- **Effect:** Ends the wallrun and launches you. Base Mag Rail: along your facing with the camera pitch limited to about −17° to +9°. Launch Rail: outward from the wall at an angle toward your look (wider at level 2), and Launch Rail II refills one wallrun charge.
-- **Speed:** max(75, flat speed) base; 75 × 1.05 (Launch Rail I), × 1.1 (Launch Rail II), × 1.05 to 1.15 by speed (level 3); up to about 11 up.
+- **Needs:** base Mag Rail or Launch Rail (the Bounce Rail bounces instead); wallrunning; Mag Rail ammo (1, or 2 with Launch Rail II and III).
+- **Effect:** Ends the wallrun and launches you. Base Mag Rail: along your facing with the camera pitch limited to about −17° to +9°. Launch Rail: exactly where you look, from along the wall to 90° out from it, up to 25° / 40° / 50° up or 17.5° / 23° / 30° down by level. It clears the same-wall restriction, and levels II and III give back one wallrun.
+- **Speed:** the larger of your flat speed and 75 (base and Launch Rail I), 80 (II) or 86.25 (III).
 - **State after:** Unchanged
 - **Vertical after:** varies
 - **Mistakes:** launching while the wallrun is still rising keeps the wallrun's Jumping state, which blocks coyote time until your apex.
-- **Leads into:** Mag Bounce, Wall Bounce, Wall Run.
+- **Leads into:** Wall Run (the same wall again is allowed with Launch Rail), Wall Bounce.
 - **Rules:** C18
 
 ## Mag Pull
 - **Aliases:** mag jump
 - **Kind:** basic
 - **Inputs:** Use Augment (aiming at a swing point)
-- **Needs:** Launch Rail before Beta 1.0; since then pulling to drones is listed under the Bounce Rail, and whether Launch Rail still does it is unconfirmed. Airborne; not near geometry (otherwise you mag bounce); a swing point within 100 (125 at level 2) near your aim.
+- **Needs:** Launch Rail; in the air and not wallrunning; a drone (swing point) within 100 near your aim. It uses no ammo, but works once until you are refilled.
 - **Effect:** Sets your velocity toward the point.
-- **Speed:** max(75 (85 at level 2), flat speed).
+- **Speed:** the larger of your flat speed and 75 / 80 / 86.25 (Launch Rail I / II / III).
 - **State after:** Falling
 - **Vertical after:** varies
-- **Leads into:** Mag Bounce near the point (Mag Fall Cancel).
+- **Leads into:** Coyote Time, Wall Run. A Mag Bounce near the point (Mag Fall Cancel) needs the other Mag Rail path; the Bounce Rail alone can bounce off the drone instead.
 - **Rules:** C18
 
 ## Mantle
@@ -327,7 +329,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Kind:** basic
 - **Inputs:** Descend (on the ground or in coyote time)
 - **Needs:** Powerslide unlocked; on the ground by state or within ledge grace; moving faster than 8; cooldown 1 s after the last powerslide ended (cleared by being airborne past ledge grace).
-- **Effect:** Stores the **bank** = sqrt(flat² + max(0, up)²) and slides you forward at 1.5 × bank, losing about 86% per second after the first 0.2 s. You cannot steer. **Jumping during it launches you at the bank horizontally (slide jump)** in your input direction within 60° of the slide direction, with a normal additive jump vertically. Converts into a Slide at a low obstacle or a slope steeper than 30°, and into a Dropdown at an edge.
+- **Effect:** Stores the **bank** = sqrt(flat² + max(0, up)²) and slides you forward at 1.5 × bank, losing about 86% per second after the first 0.2 s. You cannot steer. **Jumping during it launches you at the bank horizontally (slide jump)** in your input direction within 60° of the slide direction, with a normal additive jump vertically. Turns into a Slide at a low gap or a slope steeper than 30° (keeping the speed you have at that moment, not the bank), and into a Dropdown at an edge.
 - **Speed:** bank 32 slides 48 at first, 26.6 after 0.5 s, 9.9 after 1 s; the bank stays 32.
 - **State after:** Unchanged
 - **Vertical after:** kept
@@ -340,12 +342,12 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Aliases:** Coil Slide, Infinite Slide
 - **Kind:** basic
 - **Inputs:** Descend (held)
-- **Needs:** started by a powerslide meeting a low obstacle or a slope steeper than 30°, or by landing while coiled with Descend held and moving faster than 6.
-- **Effect:** A separate slide with real slope physics (fixed 60 Hz): downhill acceleration 75 × sin(slope), friction 5 + 0.35 × speed per second, turning toward downhill. On slopes steeper than about 6° it never stops while Descend is held (infinite slide). Jumping from it is a normal jump using your current flat speed; there is no bank.
-- **Speed:** top speed 22.9 at 10°, 41.2 at 15°, 59 at 20°, 92.9 at 30°, 134.6 at 44°; on flat ground 50 drops below 8 after about 3 s.
+- **Needs:** started by a powerslide meeting a low gap or a slope steeper than 30°, or by landing while coiled with Descend held and moving faster than 12.
+- **Effect:** A separate slide with real slope physics (fixed 60 Hz): downhill acceleration 75 × sin(slope) up to a speed of 80, plus a slow extra gain of up to 12. **Downhill it never loses speed**, so it continues for as long as the slope does (infinite slide). WASD steers it at up to 45° per second on slopes of 6° or more, but not uphill. On flat ground friction slows it. Jumping from it is a normal jump using your current flat speed; there is no bank.
+- **Speed:** starting at 20, a long slide builds to about 27 at 10°, 44 at 15°, 59 at 20° and 91 at 30° or steeper; a faster entry is kept. On flat ground 50 drops below 8 after about 3 s.
 - **State after:** Ground
 - **Vertical after:** not rising
-- **Mistakes:** releasing Descend, jumping, or being airborne for more than 0.3 s ends it.
+- **Mistakes:** releasing Descend, jumping, or being off the ground for 0.12 s ends it.
 
 ## Springboard
 - **Aliases:** springboard jump
@@ -367,6 +369,21 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Vertical after:** varies
 - **Rules:** C18
 
+## Swing Pole
+- **Aliases:** swingpole, pole swing, swing pole launch, swing off a pole
+- **Kind:** basic
+- **Inputs:** A movement direction + Ascend (in the air near a swing pole); aim with the camera
+- **Needs:** nothing equipped or unlocked. In the air (not in coyote time), holding a movement direction, falling slower than 125, not coiling or in another move; the pole roughly in front of you within 8 studs (a little more at speed).
+- **Effect:** Grabs the pole, **refills all charges**, stores your full 3D speed (falling speed included) and launches you automatically where you aim, between 8° and 45° up.
+- **Speed:** max(speed, √((speed + 5)² + 6²) + 3): 20 becomes 29, 32 becomes 40, 60 becomes 68, 100 becomes 108.
+- **State after:** Falling
+- **Vertical after:** rising
+- **Stores / Uses:** stores your 3D speed and returns it in the launch.
+- **Refreshes:** everything (C8).
+- **Leads into:** Coyote Time on a ledge past the pole, another Swing Pole, Wall Run, Wall Bounce.
+- **Mistakes:** not holding a direction (you will not grab); coiling before the grab; expecting to choose when to let go (the launch is automatic, you only choose the aim).
+- **Rules:** C5, C8, C18
+
 ## Vault
 - **Aliases:** none
 - **Kind:** basic
@@ -387,7 +404,6 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **State after:** Falling
 - **Vertical after:** rising
 - **Stores / Uses:** uses the stored wall speed.
-- **Refreshes:** mag bounce.
 - **Leads into:** Coyote Time (Boing), Wall Kick with an air dash (Bounce Kick), Mag Bounce.
 - **Mistakes:** hitting the wall while falling wastes the falling share; releasing every movement key turns it into a WASDless Wall Bounce that sends you away from the wall; facing more than 60° off the wall when pressing Ascend gives a wallrun instead of a climb.
 - **Rules:** C15, C16
@@ -402,7 +418,6 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **State after:** Jumping
 - **Vertical after:** rising
 - **Stores / Uses:** stores the wall speed.
-- **Refreshes:** mag bounce (on start).
 - **Leads into:** Wall Bounce, Ledge Grab, Wall Climb Boost (if air dashing).
 - **Rules:** C15
 
@@ -415,7 +430,6 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Speed:** 40.6 (run speed 12) to 50.5 (run speed 32) up, rising 11 to 17 studs; 52 to 60 up (18 to 24 studs) with Climber Glove I.
 - **State after:** Falling
 - **Vertical after:** rising
-- **Refreshes:** mag bounce.
 - **Leads into:** Coyote Time at the top of the wall (Wumpy), Wall Kick (Boost Kick).
 - **Mistakes:** not looking up or pressing after 0.25 s makes the boost fail.
 - **Rules:** C17
@@ -440,7 +454,6 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Speed:** 26 up (about 4.5 studs higher).
 - **State after:** Falling
 - **Vertical after:** rising
-- **Refreshes:** mag bounce.
 - **Leads into:** Coyote Time (rising in Falling: Wall Run Wumpy, Pogo), Wall Run, Wall Climb.
 - **Rules:** C4, C15
 
@@ -453,7 +466,7 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Speed:** push 18 (run speed 12) to 30 (run speed 24 or more); 28 up (about 5.2 studs higher).
 - **State after:** Unchanged
 - **Vertical after:** rising
-- **Refreshes:** mag bounce; the air dash cooldown becomes 1 s.
+- **Refreshes:** nothing; the air dash cooldown becomes 1 s.
 - **Leads into:** Coyote Time (Wall Kick Wumpy; on the landing frame, Kogo), Wall Run (Gravity Kick).
 - **Rules:** C7, C14, C17
 
@@ -466,7 +479,6 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **Speed:** flat speed kept; peak about 3.5 studs above the start.
 - **State after:** Jumping
 - **Vertical after:** rising
-- **Refreshes:** mag bounce (on start).
 - **Leads into:** Wall Jump (Wall Run Wumpy, Pogo), Mag Launch, Wall Run on the next face (Corner Cut), Wall Climb on a wall ahead (Wavedash).
 - **Rules:** C15
 
@@ -516,7 +528,6 @@ One entry for every step name used on the tech list (inputs, basics, concepts, t
 - **State after:** Falling
 - **Vertical after:** rising
 - **Stores / Uses:** uses the stored wall speed.
-- **Refreshes:** mag bounce.
 - **Leads into:** Coyote Time on a ledge behind you (Wall Bounce Slide), or off the floor on the landing frame (Bogo).
 - **Mistakes:** holding any movement key makes it a normal Wall Bounce that sends you up.
 - **Rules:** C15, C16

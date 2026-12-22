@@ -115,8 +115,8 @@ A wall climb started while air dash is active. It allows a wall boost. While you
 
 | Resource | Base | Upgrade | Refilled by |
 |---|---|---|---|
-| Wallrun | 2 | 3 (Drifter I) | Ground or coyote time, ledge climb, leaving a pipe |
+| Wallrun | 2 | 3 (Drifter I) | Ground or coyote time, vault, ledge climb, grabbing or leaving a pipe, swing pole |
 | Wall climb | 1 | 2 (Climber II) | Same |
 | Wall kick | 1 | — | Same |
 | Same-wall restriction | — | — | Cleared by ground or coyote time |
-| Mag bounce | 1 use | — | Ground or coyote time, **and** starting any wallrun or wall climb, any wall jump or wall bounce, wall boost, wall kick |
+| Mag Rail ammo | 1 | 2 (Launch Rail II and III, Bounce Rail II), 3 (Bounce Rail III) | Same, plus vaults and swing poles. Wall moves do not refill it |
